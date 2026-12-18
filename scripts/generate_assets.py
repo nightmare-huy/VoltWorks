@@ -282,6 +282,7 @@ def make_icon() -> None:
     draw.line((55, 55, 85, 55), fill=rgba("#D19A45"), width=8)
     draw.line((171, 201, 201, 201), fill=rgba("#D19A45"), width=8)
     image.save(MAIN / "assets/voltworks/icon.png")
+    image.save(MAIN / "voltworks.png")
     image.resize((128, 128), Image.Resampling.NEAREST).save(ROOT / "icon.png")
 
 

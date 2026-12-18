@@ -146,7 +146,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
             lit = false;
             return;
         }
-        int extracted = vuStorage.extractVU(VoltageTier.LV, recipe.energy, false);
+        int extracted = vuStorage.consumeVU(recipe.energy);
         if (extracted != recipe.energy) {
             lit = false;
             return;

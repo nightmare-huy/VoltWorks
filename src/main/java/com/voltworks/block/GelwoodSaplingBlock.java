@@ -53,7 +53,9 @@ public final class GelwoodSaplingBlock extends Block implements BonemealableBloc
         if (level.getBlockState(top.above()).canBeReplaced()) {
             level.setBlock(top.above(), Registration.GELWOOD_LEAVES.get().defaultBlockState(), 3);
         }
-        level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+        if (level.getBlockState(pos).getBlock() == this) {
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+        }
     }
 
     @Override

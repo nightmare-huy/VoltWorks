@@ -49,6 +49,22 @@ jobs:
             echo "::error::$line"
           done
           exit 1
+      - name: Smoke test dedicated server
+        if: success()
+        run: |
+          set +e
+          timeout 120s ./gradlew runServer --no-daemon > server.log 2>&1
+          grep -E 'Done \(|ERROR|Exception|Failed|error:' server.log | head -100 | while IFS= read -r line; do
+            echo "::error::$line"
+          done
+          if grep -q 'Done (' server.log; then
+            echo 'Dedicated server reached Done'
+            exit 0
+          fi
+          tail -100 server.log | while IFS= read -r line; do
+            echo "::error::SERVER $line"
+          done
+          exit 1
       - name: Upload mod jar
         if: success()
         uses: actions/upload-artifact@v4

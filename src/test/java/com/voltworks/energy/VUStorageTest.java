@@ -70,6 +70,15 @@ class VUStorageTest {
     }
 
     @Test
+    void internalConsumptionWorksWithoutExternalExtraction() {
+        VUStorage machine = new VUStorage(100, VoltageTier.LV, true, false);
+        machine.setStoredVU(20);
+        assertEquals(0, machine.extractVU(20, false));
+        assertEquals(3, machine.consumeVU(3));
+        assertEquals(17, machine.getStoredVU());
+    }
+
+    @Test
     void lvExposesItsPacketAndDisplayName() {
         assertEquals(32, VoltageTier.LV.getMaxPacketVU());
         assertEquals("LV", VoltageTier.LV.getDisplayName());

@@ -91,6 +91,18 @@ public final class VUStorage implements IVUStorage {
         return extracted;
     }
 
+    /** Internal machine consumption is independent of external extraction permission. */
+    public int consumeVU(int amount) {
+        if (amount <= 0) {
+            return 0;
+        }
+        int consumed = Math.min(Math.min(amount, maxOutputTier.getMaxPacketVU()), storedVU);
+        if (consumed > 0) {
+            storedVU -= consumed;
+        }
+        return consumed;
+    }
+
     /** Sets charge for NBT loading; values above capacity are safely clamped. */
     public void setStoredVU(int storedVU) {
         if (storedVU < 0) {
