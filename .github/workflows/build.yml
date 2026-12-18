@@ -25,7 +25,18 @@ jobs:
       - name: Make wrapper executable
         run: chmod +x gradlew
       - name: Run unit tests and DataGen
-        run: ./gradlew test runData --no-daemon
+        id: verify
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          ./gradlew test runData --no-daemon 2>&1 | tee verify.log
+      - name: Publish compiler diagnostics
+        if: failure() && steps.verify.outcome == 'failure'
+        run: |
+          grep -E 'error:|FAILURE:|What went wrong|Execution failed|Exception' verify.log | head -100 | while IFS= read -r line; do
+            echo "::error::$line"
+          done
+          exit 1
       - name: Build mod
         run: ./gradlew build --no-daemon
       - name: Upload mod jar
