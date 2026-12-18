@@ -1,0 +1,10 @@
+.gradle/
+build/
+run/
+run-data/
+.venv/
+.tools/
+*.iml
+.idea/
+out/
+.DS_Store
