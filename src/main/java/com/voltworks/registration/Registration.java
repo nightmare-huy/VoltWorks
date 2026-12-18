@@ -168,7 +168,7 @@ public final class Registration {
                     TIN_PLATE, BRONZE_PLATE, ELECTRONIC_CIRCUIT, RE_BATTERY)) {
                 event.accept(entry);
             }
-        } else if (event.getTabKey() == CreativeModeTabs.TOOLS) {
+        } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(WRENCH);
             event.accept(TREE_TAP);
         }
