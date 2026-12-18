@@ -113,8 +113,9 @@ public final class VoltNetworkManager {
                     LazyOptional<IVUStorage> capability = blockEntity.getCapability(VUCapability.VU_STORAGE, side);
                     if (capability.isPresent()) {
                         IVUStorage storage = capability.orElseThrow(() -> new IllegalStateException("Empty VU capability"));
+                        IVUStorage view = storage instanceof SideStorageView ? storage : new SideStorageView(storage, side);
                         endpoints.putIfAbsent(new EndpointKey(endpointPos, side),
-                                new VoltNetwork.Endpoint(new SideStorageView(storage, side), endpointPos));
+                                new VoltNetwork.Endpoint(view, endpointPos));
                     }
                 }
             }

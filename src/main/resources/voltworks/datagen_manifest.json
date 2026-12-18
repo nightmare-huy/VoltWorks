@@ -915,6 +915,13 @@
         "voltworks:tin_ingot"
       ]
     },
+    "data/forge/tags/items/ores/tin.json": {
+      "replace": false,
+      "values": [
+        "voltworks:tin_ore",
+        "voltworks:deepslate_tin_ore"
+      ]
+    },
     "data/forge/tags/items/plates/bronze.json": {
       "replace": false,
       "values": [

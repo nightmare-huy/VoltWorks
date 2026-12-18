@@ -2,6 +2,7 @@ package com.voltworks.block.entity;
 
 import com.voltworks.energy.IVUStorage;
 import com.voltworks.energy.IVUSideStorage;
+import com.voltworks.energy.SideStorageView;
 import com.voltworks.energy.VUStorage;
 import com.voltworks.energy.VoltageTier;
 import com.voltworks.energy.VUCapability;
@@ -15,10 +16,14 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 /** Common VU capability provider for Voltworks block entities. */
 public abstract class VoltBlockEntity extends BlockEntity implements IVUSideStorage {
     protected final VUStorage vuStorage;
     private LazyOptional<IVUStorage> vuCapability;
+    private final Map<Direction, LazyOptional<IVUStorage>> sideCapabilities = new EnumMap<>(Direction.class);
 
     protected VoltBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, VUStorage storage) {
         super(type, pos, state);
@@ -97,7 +102,11 @@ public abstract class VoltBlockEntity extends BlockEntity implements IVUSideStor
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
         if (capability == VUCapability.VU_STORAGE) {
-            return vuCapability.cast();
+            if (side == null) {
+                return vuCapability.cast();
+            }
+            return sideCapabilities.computeIfAbsent(side, direction ->
+                    LazyOptional.of(() -> (IVUStorage) new SideStorageView(this, direction))).cast();
         }
         return super.getCapability(capability, side);
     }
@@ -106,12 +115,15 @@ public abstract class VoltBlockEntity extends BlockEntity implements IVUSideStor
     public void invalidateCaps() {
         super.invalidateCaps();
         vuCapability.invalidate();
+        sideCapabilities.values().forEach(LazyOptional::invalidate);
+        sideCapabilities.clear();
     }
 
     @Override
     public void reviveCaps() {
         super.reviveCaps();
         vuCapability = LazyOptional.of(() -> this);
+        sideCapabilities.clear();
     }
 
     @Override
