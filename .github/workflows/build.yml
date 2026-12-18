@@ -44,9 +44,9 @@ jobs:
       - name: Publish regeneration diagnostics
         if: always() && steps.regen.outcome == 'failure'
         run: |
-          tail -200 regen.log
-          git diff --stat || true
-          git diff --name-only || true
+          tail -200 regen.log | while IFS= read -r line; do echo "::error::REGEN $line"; done
+          git diff --name-only | while IFS= read -r line; do echo "::error::REGENERATED FILE CHANGED $line"; done
+          exit 1
       - name: Run unit tests
         id: unit
         run: |
