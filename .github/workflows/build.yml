@@ -32,11 +32,21 @@ jobs:
       - name: Install preview dependencies
         run: python3 -m pip install Pillow==13.0.0
       - name: Regenerate and validate committed assets
+        id: regen
         run: |
-          python3 scripts/generate_assets.py
-          python3 scripts/visual_report.py
-          python3 scripts/validate_assets.py
-          git diff --exit-code
+          set -o pipefail
+          {
+            python3 scripts/generate_assets.py
+            python3 scripts/visual_report.py
+            python3 scripts/validate_assets.py
+            git diff --exit-code
+          } 2>&1 | tee regen.log
+      - name: Publish regeneration diagnostics
+        if: always() && steps.regen.outcome == 'failure'
+        run: |
+          tail -200 regen.log
+          git diff --stat || true
+          git diff --name-only || true
       - name: Run unit tests
         id: unit
         run: |
