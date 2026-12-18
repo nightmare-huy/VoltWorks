@@ -35,6 +35,7 @@ public class MachineMenu extends AbstractContainerMenu {
         this.data = data;
         checkContainerSize(container, type.isGenerator() || type.isBatBox() ? 2 : 3);
         checkContainerDataCount(data, MachineBlockEntity.DATA_COUNT);
+        addDataSlots(data);
         this.machineSlotCount = type.isGenerator() || type.isBatBox() ? 2 : 3;
         addMachineSlots();
         addPlayerSlots(playerInventory);

@@ -1402,7 +1402,7 @@
       "time": 160,
       "type": "voltworks:compressor"
     },
-    "data/voltworks/recipes/compressor/four_copper_dust_to_minecraft:copper_block.json": {
+    "data/voltworks/recipes/compressor/four_copper_dust_to_minecraft_copper_block.json": {
       "energy": 12,
       "input": {
         "item": "voltworks:copper_dust"
@@ -1414,7 +1414,7 @@
       "time": 160,
       "type": "voltworks:compressor"
     },
-    "data/voltworks/recipes/compressor/four_gold_dust_to_minecraft:gold_block.json": {
+    "data/voltworks/recipes/compressor/four_gold_dust_to_minecraft_gold_block.json": {
       "energy": 12,
       "input": {
         "item": "voltworks:gold_dust"
@@ -1426,7 +1426,7 @@
       "time": 160,
       "type": "voltworks:compressor"
     },
-    "data/voltworks/recipes/compressor/four_iron_dust_to_minecraft:iron_block.json": {
+    "data/voltworks/recipes/compressor/four_iron_dust_to_minecraft_iron_block.json": {
       "energy": 12,
       "input": {
         "item": "voltworks:iron_dust"

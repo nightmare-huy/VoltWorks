@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import math
 import random
+import shutil
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -385,6 +386,7 @@ def smelting(result: str, inputs: list[str]) -> None:
 
 
 def machine_recipe(kind: str, name: str, source: str, result: str, count: int = 1, input_count: int = 1, energy: int = 8, time: int = 200) -> None:
+    name = name.replace(":", "_").replace("/", "_")
     dump(f"data/voltworks/recipes/{kind}/{name}.json", {
         "type": f"voltworks:{kind}", "input": item(source), "input_count": input_count,
         "result": item(result) | ({"count": count} if count != 1 else {}), "energy": energy, "time": time})
@@ -478,6 +480,9 @@ def write_manifest() -> None:
 
 
 def main() -> None:
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True, exist_ok=True)
     make_block_textures()
     make_item_textures()
     make_gui("machine_gui", "#42B7C7")

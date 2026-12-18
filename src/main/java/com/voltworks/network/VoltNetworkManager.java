@@ -98,7 +98,7 @@ public final class VoltNetworkManager {
         }
 
         private void transfer(Set<BlockPos> network) {
-            Map<BlockPos, VoltNetwork.Endpoint> endpoints = new LinkedHashMap<>();
+            Map<EndpointKey, VoltNetwork.Endpoint> endpoints = new LinkedHashMap<>();
             for (BlockPos cablePos : network) {
                 for (Direction direction : Direction.values()) {
                     BlockPos endpointPos = cablePos.relative(direction);
@@ -113,7 +113,7 @@ public final class VoltNetworkManager {
                     LazyOptional<IVUStorage> capability = blockEntity.getCapability(VUCapability.VU_STORAGE, side);
                     if (capability.isPresent()) {
                         IVUStorage storage = capability.orElseThrow(() -> new IllegalStateException("Empty VU capability"));
-                        endpoints.putIfAbsent(endpointPos,
+                        endpoints.putIfAbsent(new EndpointKey(endpointPos, side),
                                 new VoltNetwork.Endpoint(new SideStorageView(storage, side), endpointPos));
                     }
                 }
@@ -127,6 +127,9 @@ public final class VoltNetworkManager {
                     }
                 }
             }
+        }
+
+        private record EndpointKey(BlockPos pos, Direction side) {
         }
     }
 }
