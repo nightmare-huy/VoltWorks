@@ -26,39 +26,31 @@ jobs:
         run: chmod +x gradlew
       - name: Run unit tests and DataGen
         id: verify
-        continue-on-error: true
         run: |
           set -o pipefail
           ./gradlew test runData --no-daemon 2>&1 | tee verify.log
-      - name: Publish compiler diagnostics
-        if: failure() && steps.verify.outcome == 'failure'
+      - name: Publish test diagnostics
+        if: always() && steps.verify.outcome == 'failure'
         run: |
-          grep -E 'error:|FAILURE:|What went wrong|Execution failed|Exception' verify.log | head -100 | while IFS= read -r line; do
+          grep -E 'error:|FAILURE:|What went wrong|Execution failed|Exception|Caused by' verify.log | head -100 | while IFS= read -r line; do
             echo "::error::$line"
           done
           exit 1
       - name: Build mod
         id: assemble
-        continue-on-error: true
+        if: success()
         run: |
           set -o pipefail
           ./gradlew build --no-daemon 2>&1 | tee build.log
       - name: Publish build diagnostics
-        if: failure() && steps.assemble.outcome == 'failure'
+        if: always() && steps.assemble.outcome == 'failure'
         run: |
           grep -E 'error:|FAILURE:|What went wrong|Execution failed|Exception|Caused by' build.log | head -100 | while IFS= read -r line; do
             echo "::error::$line"
           done
           exit 1
-      - name: Inspect build outputs
-        run: |
-          find build -maxdepth 3 -type f 2>&1 | head -80 | while IFS= read -r line; do
-            echo "::notice::OUTPUT $line"
-          done
-          tail -60 build.log | while IFS= read -r line; do
-            echo "::notice::GRADLE $line"
-          done
       - name: Upload mod jar
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: voltworks-${{ github.sha }}

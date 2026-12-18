@@ -24,7 +24,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.ContainerData;
+import net.minecraft.world.inventory.ContainerData;
 
 public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEntity implements Container {
     public static final int SLOT_COUNT = 4;
