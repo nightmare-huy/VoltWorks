@@ -52,6 +52,8 @@ jobs:
       - name: Smoke test dedicated server
         if: success()
         run: |
+          mkdir -p run
+          echo 'eula=true' > run/eula.txt
           set +e
           timeout 120s ./gradlew runServer --no-daemon > server.log 2>&1
           grep -E 'Done \(|ERROR|Exception|Failed|error:' server.log | head -100 | while IFS= read -r line; do
