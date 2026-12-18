@@ -29,10 +29,15 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         int y = (height - imageHeight) / 2;
         graphics.blit(texture, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
 
-        int energyWidth = menu.getMaxVU() <= 0 ? 0 : (int) (154.0F * menu.getStoredVU() / menu.getMaxVU());
-        graphics.fill(x + 11, y + 53, x + 11 + energyWidth, y + 58, 0xFF55C77A);
+        int energyWidth = menu.getMaxVU() <= 0 ? 0
+                : Math.max(0, Math.min(154, (int) (154.0F * menu.getStoredVU() / menu.getMaxVU())));
+        int energyColor = menu.getMachineType().isBatBox() ? 0xFF62B982 : 0xFF6E9EAA;
+        graphics.fill(x + 11, y + 53, x + 11 + energyWidth, y + 58, energyColor);
+        for (int tick = 15; tick < 154; tick += 15) {
+            graphics.fill(x + 11 + tick, y + 57, x + 12 + tick, y + 58, 0xFF33464F);
+        }
         if (menu.getMaxProgress() > 0) {
-            int progressWidth = menu.getProgress() * 24 / menu.getMaxProgress();
+            int progressWidth = Math.max(0, Math.min(24, menu.getProgress() * 24 / menu.getMaxProgress()));
             graphics.blit(texture, x + 52, y + 35, 176, 0, progressWidth, 8, 256, 256);
         }
     }

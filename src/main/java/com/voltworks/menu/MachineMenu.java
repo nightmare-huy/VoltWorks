@@ -50,7 +50,11 @@ public class MachineMenu extends AbstractContainerMenu {
     }
 
     private void addMachineSlots() {
-        if (type.isGenerator() || type.isBatBox()) {
+        if (type.isBatBox()) {
+            // Top slot charges a battery; bottom slot discharges one into the BatBox.
+            addSlot(new MachineSlot(container, 0, 26, 35, 0));
+            addSlot(new MachineSlot(container, 1, 26, 62, 1));
+        } else if (type.isGenerator()) {
             addSlot(new MachineSlot(container, 0, 26, 35, 0));
             addSlot(new MachineSlot(container, 1, 116, 35, 1));
         } else {

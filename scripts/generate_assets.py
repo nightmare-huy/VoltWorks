@@ -5,10 +5,12 @@ No third-party art is used. Run with: .venv/bin/python scripts/generate_assets.p
 """
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import random
 import shutil
+import struct
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -24,16 +26,43 @@ def rgba(hex_color: str, alpha: int = 255) -> tuple[int, int, int, int]:
     return tuple(int(value[i:i + 2], 16) for i in (0, 2, 4)) + (alpha,)
 
 
-def noise(base: str, seed: int, amount: int = 18, size: int = 16) -> Image.Image:
+def noise(base: str, seed: int, amount: int = 10, size: int = 16) -> Image.Image:
+    """Subtle, deterministic pixel clusters instead of flat computer noise."""
     rng = random.Random(seed)
     color = rgba(base)
     image = Image.new("RGBA", (size, size), color)
     pixels = image.load()
     for y in range(size):
         for x in range(size):
-            delta = rng.randint(-amount, amount)
+            cluster = rng.randint(-amount, amount) // 2
+            delta = cluster + (1 if (x + y) % 5 == 0 else 0)
             pixels[x, y] = tuple(max(0, min(255, c + delta)) for c in color[:3]) + (255,)
     return image
+
+
+def shade(color: str, factor: float) -> str:
+    values = rgba(color)[:3]
+    return "#" + "".join(f"{max(0, min(255, round(c * factor))):02X}" for c in values)
+
+
+def pixel_text(draw: ImageDraw.ImageDraw, text: str, x: int, y: int, color: str) -> None:
+    """Tiny original 3x5 font for physical LV markings on the block."""
+    glyphs = {
+        "L": ("100", "100", "100", "100", "111"),
+        "V": ("101", "101", "101", "101", "010"),
+        "O": ("111", "101", "101", "101", "111"),
+        "U": ("101", "101", "101", "101", "111"),
+        "T": ("111", "010", "010", "010", "010"),
+    }
+    cursor = x
+    for char in text:
+        glyph = glyphs.get(char)
+        if glyph:
+            for row, line in enumerate(glyph):
+                for col, bit in enumerate(line):
+                    if bit == "1":
+                        draw.point((cursor + col, y + row), fill=rgba(color))
+        cursor += 4
 
 
 def save(image: Image.Image, group: str, name: str) -> None:
@@ -46,98 +75,137 @@ def outline(draw: ImageDraw.ImageDraw, points, color="#101820", width=1) -> None
     draw.line(points + [points[0]], fill=rgba(color), width=width, joint="curve")
 
 
-def metal_base(seed: int, accent: str = "#42B7C7") -> tuple[Image.Image, ImageDraw.ImageDraw]:
-    image = noise("#38434D", seed, 13)
+def metal_base(seed: int, accent: str = "#6E9EAA") -> tuple[Image.Image, ImageDraw.ImageDraw]:
+    """Dark industrial steel with a top-left light and physical fasteners."""
+    image = noise("#35434E", seed, 9)
     draw = ImageDraw.Draw(image)
-    draw.rectangle((0, 0, 15, 15), outline=rgba("#151D25"), width=1)
-    draw.line((1, 1, 14, 1), fill=rgba("#65727B"))
-    draw.line((1, 14, 14, 14), fill=rgba("#202A32"))
+    draw.rectangle((0, 0, 15, 15), outline=rgba("#111A22"), width=1)
+    draw.line((1, 1, 14, 1), fill=rgba("#82939C"))
+    draw.line((1, 1, 1, 14), fill=rgba("#687B86"))
+    draw.line((2, 14, 14, 14), fill=rgba("#17232C"))
+    draw.line((14, 2, 14, 14), fill=rgba("#202E38"))
+    draw.rectangle((3, 3, 12, 12), fill=rgba("#2B3943"), outline=rgba("#17232C"))
+    draw.line((4, 4, 11, 4), fill=rgba("#52656F"))
     for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)):
-        draw.rectangle((x, y, x + 1, y + 1), fill=rgba("#A0ABB0"))
-        draw.point((x, y), fill=rgba("#E1E7E5"))
-    draw.rectangle((4, 4, 11, 11), outline=rgba("#202B34"))
+        draw.point((x + 1, y + 1), fill=rgba("#101920"))
+        draw.rectangle((x, y, x + 1, y + 1), fill=rgba("#91A1A7"))
+        draw.point((x, y), fill=rgba("#D2DCD9"))
+    for y in (5, 7, 9):
+        draw.line((4, y, 6, y), fill=rgba("#15212A"))
+        draw.point((4, y - 1), fill=rgba("#71838B"))
     draw.line((5, 12, 10, 12), fill=rgba(accent))
+    draw.point((11, 12), fill=rgba(shade(accent, 0.65)))
     return image, draw
 
 
 def machine_front(kind: str, lit: bool) -> Image.Image:
     accents = {
-        "solid_fuel_generator": "#F29A38", "batbox": "#55C77A",
-        "electric_furnace": "#E46F45", "macerator": "#78B7D0",
-        "extractor": "#B78ADE", "compressor": "#8FA7B5",
+        "solid_fuel_generator": "#D88435", "batbox": "#62B982",
+        "electric_furnace": "#C96543", "macerator": "#6E9FB5",
+        "extractor": "#9B78B0", "compressor": "#8299A5",
     }
     image, draw = metal_base(sum(ord(c) for c in kind) + (100 if lit else 0), accents[kind])
-    accent = accents[kind] if lit else "#53616A"
-    # Recessed front panel and a unique industrial pictogram.
-    draw.rectangle((3, 3, 12, 12), fill=rgba("#26333C"), outline=rgba("#111920"))
+    accent = accents[kind] if lit else "#46565F"
+    # A deep, beveled service panel makes off/on silhouettes readable at 16px.
+    draw.rectangle((3, 3, 12, 12), fill=rgba("#1D2A33" if not lit else "#26343B"), outline=rgba("#0D161D"))
+    draw.line((4, 4, 11, 4), fill=rgba("#52636B"))
+    draw.line((4, 11, 11, 11), fill=rgba("#111B22"))
     if kind == "solid_fuel_generator":
         draw.polygon([(7, 3), (10, 7), (9, 11), (5, 11), (4, 8)], fill=rgba(accent))
-        draw.polygon([(7, 6), (8, 8), (7, 10), (6, 8)], fill=rgba("#FFE09A" if lit else "#75848A"))
+        draw.polygon([(7, 6), (8, 8), (7, 10), (6, 8)], fill=rgba("#F5D28A" if lit else "#53636A"))
+        if lit:
+            for y in (7, 9):
+                draw.line((4, y, 5, y), fill=rgba("#F2B35E"))
+                draw.line((10, y, 11, y), fill=rgba("#F2B35E"))
     elif kind == "batbox":
-        draw.rectangle((5, 5, 10, 11), outline=rgba(accent), width=1)
-        draw.rectangle((6, 4, 9, 4), fill=rgba(accent))
-        draw.line((6, 7, 9, 7), fill=rgba(accent))
-        draw.line((6, 9, 9, 9), fill=rgba(accent))
-        # Output port arrow, rotated with the block facing.
-        draw.polygon([(12, 7), (15, 7), (15, 5), (15, 9)], fill=rgba(accent))
+        # The front is the sole output: recessed port, arrow and physical LV mark.
+        draw.rectangle((4, 4, 10, 11), outline=rgba(accent))
+        draw.rectangle((11, 6, 14, 10), fill=rgba("#101920"), outline=rgba(accent))
+        draw.polygon([(12, 8), (14, 8), (14, 6), (15, 8), (14, 10), (14, 9), (12, 9)], fill=rgba(accent))
+        pixel_text(draw, "LV", 4, 6, "#B9E2C5" if lit else "#82968D")
+        draw.line((5, 10, 9, 10), fill=rgba(accent))
     elif kind == "electric_furnace":
         draw.rectangle((5, 5, 10, 11), outline=rgba(accent))
-        draw.line((6, 7, 9, 7), fill=rgba(accent))
+        for y in (7, 9):
+            draw.line((6, y, 9, y), fill=rgba("#F2C276" if lit else accent))
         draw.polygon([(7, 8), (9, 10), (7, 11), (6, 9)], fill=rgba("#FFD37A" if lit else accent))
+        if lit:
+            draw.point((5, 6), fill=rgba("#F5B56D"))
+            draw.point((10, 10), fill=rgba("#F5B56D"))
     elif kind == "macerator":
         for angle in (0, 90, 180, 270):
             rad = math.radians(angle)
             x = 8 + int(round(math.cos(rad) * 4))
             y = 8 + int(round(math.sin(rad) * 4))
             draw.line((8, 8, x, y), fill=rgba(accent), width=2)
-        draw.ellipse((6, 6, 9, 9), fill=rgba("#D5E2E5" if lit else accent))
+        draw.ellipse((6, 6, 9, 9), fill=rgba("#C4D5D8" if lit else accent))
+        if lit:
+            draw.point((8, 4), fill=rgba("#A8D5E0"))
+            draw.point((8, 12), fill=rgba("#A8D5E0"))
     elif kind == "extractor":
         draw.polygon([(8, 3), (11, 8), (10, 11), (6, 11), (5, 8)], fill=rgba(accent))
-        draw.ellipse((6, 7, 9, 10), fill=rgba("#E4C7FF" if lit else "#65747C"))
+        draw.ellipse((6, 7, 9, 10), fill=rgba("#D8B9E8" if lit else "#52636B"))
+        if lit:
+            draw.point((8, 5), fill=rgba("#E7D2EF"))
+            draw.point((7, 12), fill=rgba("#A98BBB"))
     else:
         draw.line((5, 5, 11, 5), fill=rgba(accent), width=2)
         draw.line((8, 5, 8, 11), fill=rgba(accent), width=2)
         draw.polygon([(5, 10), (11, 10), (8, 13)], fill=rgba(accent))
-    # Status lamp and ventilation slots.
-    draw.rectangle((12, 2, 13, 3), fill=rgba("#69F0A0" if lit else "#35434A"))
+        if lit:
+            draw.line((5, 7, 11, 7), fill=rgba("#C0D0D5"))
+            draw.point((8, 9), fill=rgba("#E0E8E6"))
+    # Status lamp: green when active, dark oxidized steel when idle.
+    draw.rectangle((12, 2, 13, 3), fill=rgba("#101920"))
+    draw.point((12, 2), fill=rgba("#A2F0B5" if lit else "#35434A"))
+    draw.point((13, 3), fill=rgba("#4C8B64" if lit else "#202D34"))
     for y in (5, 7, 9):
-        draw.line((2, y, 3, y), fill=rgba("#82909A"))
+        draw.line((2, y, 3, y), fill=rgba("#71838B"))
     return image
 
 
 def make_block_textures() -> None:
-    for name, base, ore in (("tin_ore", "#777D80", "#B9D4D2"), ("deepslate_tin_ore", "#3E464D", "#A9C7C9")):
-        image = noise(base, 10 + len(name), 22)
+    for name, base, ore in (("tin_ore", "#68747A", "#A9C2C0"), ("deepslate_tin_ore", "#343F48", "#91AFB2")):
+        image = noise(base, 10 + len(name), 15)
         draw = ImageDraw.Draw(image)
         rng = random.Random(name)
-        for _ in range(8):
+        for _ in range(7):
             x, y = rng.randint(1, 12), rng.randint(1, 12)
+            draw.rectangle((x + 1, y + 1, min(14, x + 3), min(14, y + 3)), fill=rgba(shade(ore, 0.55)))
             draw.rectangle((x, y, min(14, x + 2), min(14, y + 2)), fill=rgba(ore))
-            draw.point((x, y), fill=rgba("#E5F2ED"))
+            draw.point((x, y), fill=rgba("#D4E2DC"))
+            draw.point((min(14, x + 2), min(14, y + 2)), fill=rgba(shade(ore, 0.65)))
         save(image, "block", name)
-    for name, color in (("tin_block", "#A9C7C9"), ("bronze_block", "#B87845"), ("coal_block", "#343A40")):
+    for name, color in (("tin_block", "#91AAA9"), ("bronze_block", "#A96F42"), ("coal_block", "#30383E")):
         image, draw = metal_base(50 + len(name), color)
-        draw.rectangle((3, 3, 12, 12), fill=rgba(color), outline=rgba("#202830"))
-        for i in range(3, 13, 3):
-            draw.line((i, 4, i, 11), fill=rgba("#D5E0DD", 100))
+        draw.rectangle((3, 3, 12, 12), fill=rgba(color), outline=rgba("#17232B"))
+        draw.line((4, 4, 11, 4), fill=rgba(shade(color, 1.35)))
+        draw.line((4, 11, 11, 11), fill=rgba(shade(color, 0.55)))
+        for i in range(4, 12, 3):
+            draw.line((i, 5, i, 10), fill=rgba(shade(color, 1.15)))
         save(image, "block", name)
-    image = noise("#6B4930", 71, 20)
+    image = noise("#624632", 71, 14)
     draw = ImageDraw.Draw(image)
     for x in (2, 5, 9, 13):
-        draw.line((x, 0, x + 1, 15), fill=rgba("#3E2B22"))
-        draw.line((x + 1, 1, x + 1, 14), fill=rgba("#A37345"))
+        draw.line((x, 0, x + 1, 15), fill=rgba("#352820"))
+        draw.line((x + 1, 1, x + 1, 14), fill=rgba("#98704B"))
+        draw.point((x + 1, 3), fill=rgba("#B08A5C"))
     save(image, "block", "gelwood_log")
-    image = noise("#A47A4C", 72, 12)
+    image = noise("#98734D", 72, 9)
     draw = ImageDraw.Draw(image)
     for radius in (2, 5, 7):
-        draw.ellipse((8 - radius, 8 - radius, 8 + radius, 8 + radius), outline=rgba("#5C3D29"))
+        draw.ellipse((8 - radius, 8 - radius, 8 + radius, 8 + radius), outline=rgba("#513A2A"))
+    draw.ellipse((7, 7, 9, 9), fill=rgba("#B18A5B"))
     save(image, "block", "gelwood_log_top")
-    image = noise("#315F3B", 73, 28)
+    image = noise("#2E553A", 73, 20)
     draw = ImageDraw.Draw(image)
     rng = random.Random(73)
-    for _ in range(35):
+    for _ in range(28):
         x, y = rng.randrange(16), rng.randrange(16)
-        draw.point((x, y), fill=rgba(rng.choice(["#5C8B4D", "#214C32", "#79A85B"])))
+        color = rng.choice(["#4E7D49", "#1E432E", "#6B9455", "#36643D"])
+        draw.rectangle((x, y, min(15, x + 1), min(15, y + 1)), fill=rgba(color))
+        if x < 14 and y < 14:
+            draw.point((x, y), fill=rgba(shade(color, 1.2)))
     save(image, "block", "gelwood_leaves")
     image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
@@ -145,12 +213,14 @@ def make_block_textures() -> None:
     for points in ([(8, 8), (3, 4), (5, 2), (8, 5)], [(8, 7), (13, 3), (14, 6), (9, 9)], [(8, 11), (3, 8), (4, 12)]):
         draw.polygon(points, fill=rgba("#4F8A4B"), outline=rgba("#234C32"))
     save(image, "block", "gelwood_sapling")
-    for name, accent in (("copper_cable", "#D47B45"), ("insulated_cable", "#34454F")):
-        image = noise("#27333B", 90 + len(name), 8)
+    for name, accent in (("copper_cable", "#B96F42"), ("insulated_cable", "#2D3B44")):
+        image = noise("#25323A", 90 + len(name), 6)
         draw = ImageDraw.Draw(image)
-        draw.rectangle((0, 5, 15, 10), fill=rgba("#161E24"), outline=rgba("#101519"))
+        draw.rectangle((0, 5, 15, 10), fill=rgba("#121C23"), outline=rgba("#0D151B"))
+        draw.line((0, 6, 15, 6), fill=rgba("#53656E"))
         draw.line((0, 7, 15, 7), fill=rgba(accent), width=2)
-        draw.line((0, 9, 15, 9), fill=rgba("#E2A15E" if name == "copper_cable" else "#52717B"))
+        draw.line((0, 9, 15, 9), fill=rgba("#D18A57" if name == "copper_cable" else "#49616B"))
+        draw.point((3, 7), fill=rgba("#E0B07B" if name == "copper_cable" else "#789099"))
         save(image, "block", name)
     image, draw = metal_base(101, "#D19A45")
     draw.rectangle((4, 4, 11, 11), fill=rgba("#53616A"), outline=rgba("#202A32"))
@@ -158,12 +228,19 @@ def make_block_textures() -> None:
         draw.line((x, 5, x + 2, 10), fill=rgba("#D19A45"))
     save(image, "block", "basic_machine_casing")
     for name in ("machine_side", "machine_top", "machine_bottom"):
-        image, draw = metal_base(110 + len(name), "#42B7C7")
+        image, draw = metal_base(110 + len(name), "#6E9EAA")
         if name == "machine_top":
             for x in (5, 8, 11):
-                draw.line((x, 4, x, 11), fill=rgba("#1E2A32"), width=2)
+                draw.line((x, 4, x, 11), fill=rgba("#14212A"), width=2)
+                draw.point((x - 1, 4), fill=rgba("#71858E"))
+        if name == "machine_side":
+            # Shared input-side styling; the BatBox front alone has the LV port.
+            draw.rectangle((7, 5, 11, 10), fill=rgba("#1A2730"), outline=rgba("#101920"))
+            for y in (6, 8, 10):
+                draw.line((8, y, 10, y), fill=rgba("#5E747E"))
         if name == "machine_bottom":
-            draw.rectangle((4, 4, 11, 11), fill=rgba("#27333B"))
+            draw.rectangle((4, 4, 11, 11), fill=rgba("#202D35"))
+            draw.line((5, 5, 10, 5), fill=rgba("#40515A"))
         save(image, "block", name)
     for kind in ("solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor"):
         for state in ("off", "on"):
@@ -244,44 +321,70 @@ def make_item_textures() -> None:
 def make_gui(name: str, accent: str) -> None:
     image = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle((0, 0, 175, 165), radius=3, fill=rgba("#26333C"), outline=rgba("#101820"), width=2)
-    draw.rectangle((3, 3, 172, 162), outline=rgba("#53636D"))
+    # Vanilla-like industrial frame: dark recess, cool bevel and restrained accent.
+    draw.rounded_rectangle((0, 0, 175, 165), radius=3, fill=rgba("#26343D"), outline=rgba("#0E171E"), width=2)
+    draw.rectangle((3, 3, 172, 162), outline=rgba("#62747D"))
+    draw.line((5, 4, 170, 4), fill=rgba("#83949A"))
     draw.line((5, 16, 170, 16), fill=rgba(accent))
-    draw.rectangle((10, 52, 165, 59), fill=rgba("#111A20"), outline=rgba("#71818A"))
-    for x, y in ((26, 35), (116, 35), (71, 62)):
-        draw.rectangle((x - 1, y - 1, x + 17, y + 17), fill=rgba("#17232B"), outline=rgba("#71818A"))
-        draw.line((x, y, x + 16, y), fill=rgba("#101820"))
+    draw.line((5, 17, 170, 17), fill=rgba(shade(accent, 0.55)))
+    draw.rectangle((10, 52, 165, 59), fill=rgba("#0E181F"), outline=rgba("#71838B"))
+    draw.line((11, 53, 164, 53), fill=rgba("#33464F"))
+    for x in range(15, 165, 15):
+        draw.point((x, 57), fill=rgba("#52666F"))
+
+    def slot(x: int, y: int) -> None:
+        draw.rectangle((x - 1, y - 1, x + 17, y + 17), fill=rgba("#111C23"), outline=rgba("#75868D"))
+        draw.line((x, y, x + 16, y), fill=rgba("#0A1218"))
+        draw.line((x, y, x, y + 16), fill=rgba("#0A1218"))
+        draw.line((x + 1, y + 16, x + 16, y + 16), fill=rgba("#40545E"))
+        draw.line((x + 16, y + 1, x + 16, y + 16), fill=rgba("#40545E"))
+
+    machine_slots = [(26, 35), (116, 35), (71, 62)] if name == "machine_gui" else [(26, 35), (26, 62)]
+    for x, y in machine_slots:
+        slot(x, y)
     for row in range(3):
         for col in range(9):
-            x, y = 8 + col * 18, 84 + row * 18
-            draw.rectangle((x - 1, y - 1, x + 17, y + 17), fill=rgba("#17232B"), outline=rgba("#53636D"))
+            slot(8 + col * 18, 84 + row * 18)
     for col in range(9):
-        x, y = 8 + col * 18, 142
-        draw.rectangle((x - 1, y - 1, x + 17, y + 17), fill=rgba("#17232B"), outline=rgba("#53636D"))
+        slot(8 + col * 18, 142)
     # Progress arrow sprite lives outside the visible 176x166 panel.
+    draw.rectangle((176, 0, 199, 7), fill=rgba("#17242C"))
     draw.polygon([(176, 2), (190, 2), (190, 0), (198, 4), (190, 8), (190, 6), (176, 6)], fill=rgba(accent))
+    draw.line((178, 3, 189, 3), fill=rgba(shade(accent, 1.25)))
     save(image, "gui", name)
     icon = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     d = ImageDraw.Draw(icon)
     if name == "machine_gui":
         d.polygon([(9, 1), (3, 9), (7, 9), (5, 15), (13, 6), (9, 6)], fill=rgba(accent), outline=rgba("#101820"))
+        d.point((8, 5), fill=rgba("#D5E4DF"))
     else:
-        d.rectangle((3, 3, 12, 13), outline=rgba(accent), width=2)
+        d.rectangle((3, 3, 12, 13), fill=rgba("#24333B"), outline=rgba(accent), width=2)
         d.line((5, 6, 10, 6), fill=rgba(accent), width=2)
         d.line((5, 9, 10, 9), fill=rgba(accent), width=2)
+        pixel_text(d, "LV", 5, 5, "#C4E2CA")
     save(icon, "gui", f"icon_{name.split('_')[0]}")
 
 
 def make_icon() -> None:
-    image = Image.new("RGBA", (256, 256), rgba("#17232B"))
+    image = Image.new("RGBA", (256, 256), rgba("#17242C"))
     draw = ImageDraw.Draw(image)
     for i in range(0, 256, 16):
-        draw.line((i, 0, i, 255), fill=rgba("#22333D"))
-        draw.line((0, i, 255, i), fill=rgba("#22333D"))
-    draw.rounded_rectangle((28, 28, 228, 228), radius=24, fill=rgba("#38434D"), outline=rgba("#42B7C7"), width=8)
-    draw.polygon([(145, 42), (70, 142), (122, 142), (90, 214), (190, 102), (137, 102)], fill=rgba("#55C77A"), outline=rgba("#101820"))
-    draw.line((55, 55, 85, 55), fill=rgba("#D19A45"), width=8)
-    draw.line((171, 201, 201, 201), fill=rgba("#D19A45"), width=8)
+        draw.line((i, 0, i, 255), fill=rgba("#20313A"))
+        draw.line((0, i, 255, i), fill=rgba("#20313A"))
+    draw.rounded_rectangle((24, 24, 232, 232), radius=22, fill=rgba("#101920"), outline=rgba("#0B1217"), width=8)
+    draw.rounded_rectangle((32, 32, 224, 224), radius=18, fill=rgba("#35454F"), outline=rgba("#78909A"), width=5)
+    draw.line((48, 48, 208, 48), fill=rgba("#91A3A8"), width=5)
+    draw.line((48, 48, 48, 208), fill=rgba("#687E88"), width=5)
+    draw.line((48, 208, 208, 208), fill=rgba("#1B2932"), width=6)
+    for x, y in ((48, 48), (208, 48), (48, 208), (208, 208)):
+        draw.rectangle((x - 5, y - 5, x + 5, y + 5), fill=rgba("#1A272F"), outline=rgba("#9AACAF"))
+        draw.point((x - 2, y - 2), fill=rgba("#D2DCD8"))
+    draw.polygon([(145, 42), (70, 142), (122, 142), (90, 214), (190, 102), (137, 102)],
+                 fill=rgba("#62B982"), outline=rgba("#101820"))
+    draw.polygon([(145, 42), (70, 142), (122, 142), (137, 102)], fill=rgba("#83C99A"))
+    draw.line((55, 55, 85, 55), fill=rgba("#C98550"), width=8)
+    draw.line((171, 201, 201, 201), fill=rgba("#C98550"), width=8)
+    pixel_text(draw, "LV", 103, 176, "#D4E5D8")
     image.save(MAIN / "assets/voltworks/icon.png")
     image.save(MAIN / "voltworks.png")
     image.resize((128, 128), Image.Resampling.NEAREST).save(ROOT / "icon.png")
@@ -480,20 +583,58 @@ def write_manifest() -> None:
     manifest.write_text(json.dumps({"files": files}, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
+def _nbt_name(value: str) -> bytes:
+    encoded = value.encode("utf-8")
+    return struct.pack(">H", len(encoded)) + encoded
+
+
+def _nbt_tag(kind: int, name: str, payload: bytes) -> bytes:
+    return bytes([kind]) + _nbt_name(name) + payload
+
+
+def _nbt_int_list(name: str, values: list[int]) -> bytes:
+    return _nbt_tag(9, name, bytes([3]) + struct.pack(">i", len(values)) +
+                    b"".join(struct.pack(">i", value) for value in values))
+
+
+def _nbt_compound_list(name: str, values: list[bytes]) -> bytes:
+    return _nbt_tag(9, name, bytes([10]) + struct.pack(">i", len(values)) + b"".join(values))
+
+
+def write_empty_gametest_template() -> None:
+    """Write an original 3x3x3 air structure for Forge 47 GameTests."""
+    blocks = []
+    for z in range(3):
+        for y in range(3):
+            for x in range(3):
+                blocks.append(_nbt_int_list("pos", [x, y, z]) +
+                              _nbt_tag(3, "state", struct.pack(">i", 0)) + b"\0")
+    palette = _nbt_tag(8, "Name", _nbt_name("minecraft:air")) + b"\0"
+    root = _nbt_tag(10, "", _nbt_int_list("size", [3, 3, 3]) +
+                    _nbt_compound_list("entities", []) +
+                    _nbt_compound_list("blocks", blocks) +
+                    _nbt_compound_list("palette", [palette]) +
+                    _nbt_tag(3, "DataVersion", struct.pack(">i", 3120)) + b"\0")
+    destination = MAIN / "data/voltworks/structures/empty3x3x3.nbt"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(gzip.compress(root, compresslevel=9, mtime=0))
+
+
 def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True, exist_ok=True)
     make_block_textures()
     make_item_textures()
-    make_gui("machine_gui", "#42B7C7")
-    make_gui("batbox_gui", "#55C77A")
+    make_gui("machine_gui", "#6E9EAA")
+    make_gui("batbox_gui", "#62B982")
     make_icon()
     make_models_and_states()
     make_lang()
     make_recipes()
     make_loot_and_tags()
     make_worldgen()
+    write_empty_gametest_template()
     write_manifest()
     print(f"Generated Voltworks assets in {MAIN} and starting data in {OUT}")
 

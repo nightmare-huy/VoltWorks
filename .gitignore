@@ -8,3 +8,5 @@ run-data/
 .idea/
 out/
 .DS_Store
+__pycache__/
+*.pyc

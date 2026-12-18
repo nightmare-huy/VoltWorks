@@ -79,6 +79,16 @@ class VUStorageTest {
     }
 
     @Test
+    void largeBuffersStillRespectLvPacketAndCapacity() {
+        VUStorage storage = new VUStorage(40_000);
+        storage.setStoredVU(39_990);
+        assertEquals(10, storage.receiveVU(VoltageTier.LV, 32, false));
+        assertEquals(40_000, storage.getStoredVU());
+        assertEquals(32, storage.extractVU(VoltageTier.LV, 32, false));
+        assertEquals(39_968, storage.getStoredVU());
+    }
+
+    @Test
     void lvExposesItsPacketAndDisplayName() {
         assertEquals(32, VoltageTier.LV.getMaxPacketVU());
         assertEquals("LV", VoltageTier.LV.getDisplayName());

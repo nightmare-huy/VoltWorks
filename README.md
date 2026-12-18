@@ -16,7 +16,8 @@ Voltworks — технологический мод для **Minecraft 1.20.1 / 
 - `AbstractContainerMenu` + `AbstractContainerScreen`, high/low 16-bit синхронизация VU и прогресса.
 - Процедурные оригинальные текстуры 16×16, `on/off` фасады, GUI 256×256 и иконка. Сторонние ассеты не копировались.
 - DataGen manifest provider для blockstates, моделей, рецептов, loot tables, тегов, `en_us`/`ru_ru` и worldgen.
-- JUnit 5 tests для VU, GUI codec и сети; CI с тестами, DataGen, сборкой JAR и dedicated-server smoke test.
+- JUnit 5 tests для VU, high/low `ContainerData` и сети; Forge GameTests проверяют реальные тики генератора, кабелей, BatBox, mechanisms, recipes и wrench.
+- CI отдельно запускает `test`, `runData`, `build`, `runGameTestServer` и dedicated-server smoke test, проверяет логи на missing assets/broken recipes.
 
 ## Сборка
 
@@ -36,15 +37,16 @@ JSON и текстуры можно полностью перегенериро�
 python3 -m venv .venv
 .venv/bin/pip install Pillow
 .venv/bin/python scripts/generate_assets.py
+.venv/bin/python scripts/visual_report.py
 python3 scripts/validate_assets.py
 ./gradlew runData
 ```
 
-`scripts/generate_assets.py` создаёт оригинальный пиксель-арт и JSON. `src/main/resources/voltworks/datagen_manifest.json` является детерминированным manifest для Java `DataProvider`; `GatherDataEvent` записывает его через `CachedOutput` в `src/generated/resources`.
+`scripts/generate_assets.py` создаёт оригинальный пиксель-арт, JSON и NBT-шаблон GameTests. `scripts/visual_report.py` создаёт изометрические превью блоков, сетку предметов и полноразмерные GUI с заполненными шкалами; все увеличения используют Nearest Neighbor. Готовые изображения лежат в `docs/screenshots/` и являются **генерированными превью, а не скриншотами gameplay**. `src/main/resources/voltworks/datagen_manifest.json` является детерминированным manifest для Java `DataProvider`; `GatherDataEvent` записывает его через `CachedOutput` в `src/generated/resources`.
 
 ## Запуск клиентской игры и настоящие скриншоты
 
-GitHub Actions может собирать мод и запускать headless dedicated server, но **не может показать клиентский рендер Minecraft или сделать настоящие скриншоты игры**. Сгенерированные PNG в репозитории — это текстуры/GUI/иконка, а не скриншоты gameplay.
+GitHub Actions может собирать мод и запускать headless dedicated server. Сгенерированные PNG в `docs/screenshots/` — это явно подписанные asset-превью, а не скриншоты gameplay. Для настоящих скриншотов нужен клиентский рендер; локальный checklist остаётся ниже.
 
 Для настоящих скриншотов запустите клиент локально:
 
@@ -63,4 +65,4 @@ GitHub Actions может собирать мод и запускать headless
 
 ## CI
 
-`.github/workflows/build.yml` запускается на `push`, `pull_request` и `workflow_dispatch`: Java 17 Temurin, Gradle cache, asset validation, `test runData`, `build`, dedicated-server smoke test и artifact `build/libs/*.jar`.
+`.github/workflows/build.yml` запускается на `push`, `pull_request` и `workflow_dispatch`: Java 17 Temurin, Gradle cache, regeneration/asset validation, отдельные `test`, `runData`, `build`, Forge GameTests, dedicated-server smoke test, log verification и artifacts JAR/logs/visual previews.

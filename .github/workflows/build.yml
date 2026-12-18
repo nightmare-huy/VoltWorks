@@ -11,6 +11,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -22,19 +23,43 @@ jobs:
           cache: gradle
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
       - name: Make wrapper executable
         run: chmod +x gradlew
-      - name: Validate generated assets
-        run: python3 scripts/validate_assets.py
-      - name: Run unit tests and DataGen
-        id: verify
+      - name: Install preview dependencies
+        run: python3 -m pip install Pillow==13.0.0
+      - name: Regenerate and validate committed assets
+        run: |
+          python3 scripts/generate_assets.py
+          python3 scripts/visual_report.py
+          python3 scripts/validate_assets.py
+          git diff --exit-code
+      - name: Run unit tests
+        id: unit
         run: |
           set -o pipefail
-          ./gradlew test runData --no-daemon 2>&1 | tee verify.log
-      - name: Publish test diagnostics
-        if: always() && steps.verify.outcome == 'failure'
+          ./gradlew test --no-daemon 2>&1 | tee unit.log
+      - name: Publish unit test diagnostics
+        if: always() && steps.unit.outcome == 'failure'
         run: |
-          grep -E 'error:|FAILURE:|What went wrong|Execution failed|Exception|Caused by' verify.log | head -100 | while IFS= read -r line; do
+          grep -E 'error:|FAILURE:|What went wrong|Execution failed|Exception|Caused by|FAILED' unit.log | head -100 | while IFS= read -r line; do
+            echo "::error::$line"
+          done
+          exit 1
+      - name: Run DataGen
+        id: datagen
+        if: success()
+        run: |
+          set -o pipefail
+          ./gradlew runData --no-daemon 2>&1 | tee datagen.log
+      - name: Publish DataGen diagnostics
+        if: always() && steps.datagen.outcome == 'failure'
+        run: |
+          grep -E 'error:|FAILURE:|What went wrong|Execution failed|Exception|Caused by|FAILED' datagen.log | head -100 | while IFS= read -r line; do
             echo "::error::$line"
           done
           exit 1
@@ -47,11 +72,32 @@ jobs:
       - name: Publish build diagnostics
         if: always() && steps.assemble.outcome == 'failure'
         run: |
-          grep -E 'error:|FAILURE:|What went wrong|Execution failed|Exception|Caused by' build.log | head -100 | while IFS= read -r line; do
+          grep -E 'error:|FAILURE:|What went wrong|Execution failed|Exception|Caused by|FAILED' build.log | head -100 | while IFS= read -r line; do
+            echo "::error::$line"
+          done
+          exit 1
+      - name: Run Forge GameTests in a Minecraft world
+        id: gametest
+        if: success()
+        run: |
+          set +e
+          timeout 240s ./gradlew runGameTestServer --no-daemon > gametest.log 2>&1
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ]; then
+            tail -160 gametest.log
+            exit "$status"
+          fi
+          grep -E 'GameTest|Game test|game test|Game tests|Voltworks' gametest.log | head -80 || true
+      - name: Publish GameTest diagnostics
+        if: always() && steps.gametest.outcome == 'failure'
+        run: |
+          grep -E 'error:|FAILURE:|What went wrong|Execution failed|Exception|Caused by|FAILED|GameTest' gametest.log | head -140 | while IFS= read -r line; do
             echo "::error::$line"
           done
           exit 1
       - name: Smoke test dedicated server
+        id: server
         if: success()
         run: |
           mkdir -p run
@@ -59,17 +105,22 @@ jobs:
           touch run/server.properties
           set +e
           timeout 120s ./gradlew runServer --no-daemon > server.log 2>&1
-          grep -E 'ERROR|Exception|Failed|error:' server.log | head -100 | while IFS= read -r line; do
-            echo "::error::$line"
-          done
+          status=$?
+          set -e
           if grep -q 'Done (' server.log; then
             echo 'Dedicated server reached Done'
             exit 0
           fi
-          tail -100 server.log | while IFS= read -r line; do
-            echo "::error::SERVER $line"
+          tail -120 server.log
+          exit "${status:-1}"
+      - name: Check game logs for asset and recipe errors
+        if: success()
+        run: |
+          logs=()
+          for log in unit.log datagen.log build.log gametest.log server.log run/logs/latest.log run-data/logs/latest.log; do
+            if [ -f "$log" ]; then logs+=("$log"); fi
           done
-          exit 1
+          python3 scripts/check_game_logs.py "${logs[@]}"
       - name: Upload mod jar
         if: success()
         uses: actions/upload-artifact@v4
@@ -77,3 +128,20 @@ jobs:
           name: voltworks-${{ github.sha }}
           path: build/libs/*.jar
           if-no-files-found: error
+      - name: Upload visual previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voltworks-visual-previews-${{ github.sha }}
+          path: docs/screenshots/*.png
+          if-no-files-found: warn
+      - name: Upload diagnostics logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voltworks-logs-${{ github.sha }}
+          path: |
+            *.log
+            run/logs/latest.log
+            run-data/logs/latest.log
+          if-no-files-found: warn

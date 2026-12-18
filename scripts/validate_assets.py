@@ -2,6 +2,7 @@
 """Dependency-free sanity checks for generated Voltworks resources."""
 from __future__ import annotations
 
+import gzip
 import json
 import re
 import struct
@@ -26,6 +27,14 @@ def main() -> None:
         assert size == expected, f"{path}: expected {expected}, got {size}"
     assert png_size(MAIN / "assets/voltworks/icon.png") == (256, 256)
     assert png_size(MAIN / "voltworks.png") == (256, 256)
+
+    template = MAIN / "data/voltworks/structures/empty3x3x3.nbt"
+    assert template.exists(), f"Missing GameTest structure: {template}"
+    assert gzip.decompress(template.read_bytes()).startswith(b"\x0a\x00\x00"), "Invalid NBT GameTest structure"
+    for name in ("blocks-isometric.png", "items-grid.png", "machine-gui.png", "batbox-gui.png"):
+        preview = ROOT / "docs/screenshots" / name
+        assert preview.exists(), f"Missing committed visual preview: {preview}"
+        assert png_size(preview)[0] >= 256 and png_size(preview)[1] >= 256, f"Preview is too small: {preview}"
 
     json_files = list(GEN.rglob("*.json"))
     for path in json_files:
