@@ -55,9 +55,7 @@ jobs:
       - name: Publish unit test diagnostics
         if: always() && steps.unit.outcome == 'failure'
         run: |
-          grep -E 'error:|FAILURE:|What went wrong|Execution failed|Exception|Caused by|FAILED' unit.log | head -100 | while IFS= read -r line; do
-            echo "::error::$line"
-          done
+          tail -220 unit.log | while IFS= read -r line; do echo "::error::UNIT $line"; done
           exit 1
       - name: Run DataGen
         id: datagen
@@ -68,9 +66,7 @@ jobs:
       - name: Publish DataGen diagnostics
         if: always() && steps.datagen.outcome == 'failure'
         run: |
-          grep -E 'error:|FAILURE:|What went wrong|Execution failed|Exception|Caused by|FAILED' datagen.log | head -100 | while IFS= read -r line; do
-            echo "::error::$line"
-          done
+          tail -220 datagen.log | while IFS= read -r line; do echo "::error::DATAGEN $line"; done
           exit 1
       - name: Build mod
         id: assemble
@@ -81,9 +77,7 @@ jobs:
       - name: Publish build diagnostics
         if: always() && steps.assemble.outcome == 'failure'
         run: |
-          grep -E 'error:|FAILURE:|What went wrong|Execution failed|Exception|Caused by|FAILED' build.log | head -100 | while IFS= read -r line; do
-            echo "::error::$line"
-          done
+          tail -220 build.log | while IFS= read -r line; do echo "::error::BUILD $line"; done
           exit 1
       - name: Run Forge GameTests in a Minecraft world
         id: gametest
@@ -101,9 +95,7 @@ jobs:
       - name: Publish GameTest diagnostics
         if: always() && steps.gametest.outcome == 'failure'
         run: |
-          grep -E 'error:|FAILURE:|What went wrong|Execution failed|Exception|Caused by|FAILED|GameTest' gametest.log | head -140 | while IFS= read -r line; do
-            echo "::error::$line"
-          done
+          tail -260 gametest.log | while IFS= read -r line; do echo "::error::GAMETEST $line"; done
           exit 1
       - name: Smoke test dedicated server
         id: server
