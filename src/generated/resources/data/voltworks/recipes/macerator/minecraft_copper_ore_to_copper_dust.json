@@ -1,0 +1,13 @@
+{
+  "type": "voltworks:macerator",
+  "input": {
+    "item": "minecraft:copper_ore"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:copper_dust",
+    "count": 2
+  },
+  "energy": 8,
+  "time": 160
+}

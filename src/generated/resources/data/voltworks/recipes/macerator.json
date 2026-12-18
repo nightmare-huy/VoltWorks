@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "CMC",
+    " E "
+  ],
+  "key": {
+    "P": {
+      "item": "voltworks:iron_plate"
+    },
+    "C": {
+      "item": "voltworks:copper_cable"
+    },
+    "M": {
+      "item": "voltworks:iron_plate"
+    },
+    "E": {
+      "item": "voltworks:electronic_circuit"
+    }
+  },
+  "result": {
+    "item": "voltworks:macerator"
+  }
+}

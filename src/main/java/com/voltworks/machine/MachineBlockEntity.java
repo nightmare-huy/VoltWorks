@@ -1,12 +1,14 @@
 package com.voltworks.machine;
 
 import com.voltworks.block.MachineBlock;
+import com.voltworks.energy.VUData;
 import com.voltworks.energy.VUStorage;
 import com.voltworks.energy.VoltageTier;
 import com.voltworks.item.BatteryItem;
 import com.voltworks.registration.Registration;
 import com.voltworks.recipe.MachineRecipe;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -48,10 +50,10 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
         @Override
         public int get(int index) {
             return switch (index) {
-                case 0 -> high(getStoredVU());
-                case 1 -> low(getStoredVU());
-                case 2 -> high(getMaxVU());
-                case 3 -> low(getMaxVU());
+                case 0 -> VUData.high(getStoredVU());
+                case 1 -> VUData.low(getStoredVU());
+                case 2 -> VUData.high(getMaxVU());
+                case 3 -> VUData.low(getMaxVU());
                 case 4 -> progress;
                 case 5 -> maxProgress;
                 case 6 -> lit ? 1 : 0;
@@ -261,6 +263,15 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
         return type;
     }
 
+    @Override
+    protected boolean canExtractFrom(Direction side) {
+        if (type.isBatBox()) {
+            Direction outputFace = getBlockState().getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING);
+            return side == outputFace && super.canExtractFrom(side);
+        }
+        return super.canExtractFrom(side);
+    }
+
     public ContainerData getContainerData() {
         return containerData;
     }
@@ -271,14 +282,6 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
 
     public Component getDisplayName() {
         return Component.translatable(getBlockState().getBlock().getDescriptionId());
-    }
-
-    private static int high(int value) {
-        return (value >>> 16) & 0xFFFF;
-    }
-
-    private static int low(int value) {
-        return value & 0xFFFF;
     }
 
     @Override

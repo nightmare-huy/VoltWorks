@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "voltworks:block/copper_cable"
+    }
+  }
+}

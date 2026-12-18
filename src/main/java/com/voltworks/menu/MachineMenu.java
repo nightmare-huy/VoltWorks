@@ -1,6 +1,7 @@
 package com.voltworks.menu;
 
 import com.voltworks.block.MachineBlock;
+import com.voltworks.energy.VUData;
 import com.voltworks.machine.MachineBlockEntity;
 import com.voltworks.machine.MachineType;
 import com.voltworks.registration.Registration;
@@ -105,11 +106,11 @@ public class MachineMenu extends AbstractContainerMenu {
     }
 
     public int getStoredVU() {
-        return combine(data.get(0), data.get(1));
+        return VUData.combine(data.get(0), data.get(1));
     }
 
     public int getMaxVU() {
-        return combine(data.get(2), data.get(3));
+        return VUData.combine(data.get(2), data.get(3));
     }
 
     public int getProgress() {
@@ -126,10 +127,6 @@ public class MachineMenu extends AbstractContainerMenu {
 
     public MachineType getMachineType() {
         return type;
-    }
-
-    private static int combine(int high, int low) {
-        return ((high & 0xFFFF) << 16) | (low & 0xFFFF);
     }
 
     private final class MachineSlot extends Slot {

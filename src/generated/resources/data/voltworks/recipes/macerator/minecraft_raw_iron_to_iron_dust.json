@@ -1,0 +1,13 @@
+{
+  "type": "voltworks:macerator",
+  "input": {
+    "item": "minecraft:raw_iron"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:iron_dust",
+    "count": 2
+  },
+  "energy": 8,
+  "time": 160
+}

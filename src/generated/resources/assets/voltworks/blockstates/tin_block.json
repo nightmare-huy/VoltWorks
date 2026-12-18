@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "voltworks:block/tin_block"
+    }
+  }
+}

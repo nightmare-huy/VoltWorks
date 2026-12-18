@@ -1,0 +1,12 @@
+{
+  "type": "voltworks:compressor",
+  "input": {
+    "item": "voltworks:iron_dust"
+  },
+  "input_count": 4,
+  "result": {
+    "item": "minecraft:iron_block"
+  },
+  "energy": 12,
+  "time": 160
+}

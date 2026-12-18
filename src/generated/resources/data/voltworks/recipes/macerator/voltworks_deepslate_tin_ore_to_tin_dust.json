@@ -1,0 +1,13 @@
+{
+  "type": "voltworks:macerator",
+  "input": {
+    "item": "voltworks:deepslate_tin_ore"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:tin_dust",
+    "count": 2
+  },
+  "energy": 8,
+  "time": 160
+}

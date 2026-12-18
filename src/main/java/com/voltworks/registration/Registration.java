@@ -17,6 +17,7 @@ import com.voltworks.recipe.MachineRecipeSerializer;
 import com.voltworks.world.GelwoodTreeFeature;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
@@ -28,6 +29,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.registries.DeferredRegister;
@@ -150,6 +152,26 @@ public final class Registration {
             () -> new GelwoodTreeFeature(NoneFeatureConfiguration.CODEC));
 
     private Registration() {
+    }
+
+    public static void buildCreativeModeTabContents(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            for (RegistryObject<Item> entry : java.util.List.of(TIN_ORE_ITEM, DEEPSLATE_TIN_ORE_ITEM, TIN_BLOCK_ITEM,
+                    BRONZE_BLOCK_ITEM, COAL_BLOCK_ITEM, BASIC_MACHINE_CASING_ITEM, GELWOOD_LOG_ITEM, GELWOOD_LEAVES_ITEM,
+                    GELWOOD_SAPLING_ITEM, COPPER_CABLE_ITEM, INSULATED_CABLE_ITEM, GENERATOR_ITEM, BATBOX_ITEM,
+                    ELECTRIC_FURNACE_ITEM, MACERATOR_ITEM, EXTRACTOR_ITEM, COMPRESSOR_ITEM)) {
+                event.accept(entry);
+            }
+        } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            for (RegistryObject<Item> entry : java.util.List.of(RAW_TIN, TIN_INGOT, BRONZE_INGOT, RUBBER, STICKY_RESIN,
+                    COPPER_DUST, TIN_DUST, IRON_DUST, GOLD_DUST, BRONZE_DUST, COAL_DUST, IRON_PLATE, COPPER_PLATE,
+                    TIN_PLATE, BRONZE_PLATE, ELECTRONIC_CIRCUIT, RE_BATTERY)) {
+                event.accept(entry);
+            }
+        } else if (event.getTabKey() == CreativeModeTabs.TOOLS) {
+            event.accept(WRENCH);
+            event.accept(TREE_TAP);
+        }
     }
 
     public static void register(IEventBus bus) {

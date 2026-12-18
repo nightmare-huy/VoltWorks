@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "voltworks:tin_ore"
+  },
+  "result": {
+    "item": "voltworks:tin_ingot"
+  },
+  "experience": 0.2,
+  "cookingtime": 200
+}

@@ -1,0 +1,12 @@
+{
+  "type": "voltworks:compressor",
+  "input": {
+    "item": "voltworks:tin_dust"
+  },
+  "input_count": 4,
+  "result": {
+    "item": "voltworks:tin_block"
+  },
+  "energy": 12,
+  "time": 160
+}

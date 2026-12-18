@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "voltworks:copper_cable",
+    "voltworks:insulated_cable"
+  ]
+}

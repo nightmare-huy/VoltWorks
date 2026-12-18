@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PCP",
+    "R R",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "voltworks:iron_plate"
+    },
+    "C": {
+      "item": "voltworks:copper_cable"
+    },
+    "R": {
+      "item": "voltworks:rubber"
+    }
+  },
+  "result": {
+    "item": "voltworks:re_battery"
+  }
+}
