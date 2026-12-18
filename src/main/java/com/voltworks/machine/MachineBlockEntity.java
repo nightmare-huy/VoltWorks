@@ -264,6 +264,15 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
     }
 
     @Override
+    protected boolean canReceiveFrom(Direction side) {
+        if (type.isBatBox()) {
+            Direction outputFace = getBlockState().getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING);
+            return side != outputFace && super.canReceiveFrom(side);
+        }
+        return super.canReceiveFrom(side);
+    }
+
+    @Override
     protected boolean canExtractFrom(Direction side) {
         if (type.isBatBox()) {
             Direction outputFace = getBlockState().getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING);
