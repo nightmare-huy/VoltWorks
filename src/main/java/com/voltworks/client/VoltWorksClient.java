@@ -1,0 +1,21 @@
+package com.voltworks.client;
+
+import com.voltworks.VoltWorks;
+import com.voltworks.menu.MachineMenu;
+import com.voltworks.registration.Registration;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+
+@Mod.EventBusSubscriber(modid = VoltWorks.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public final class VoltWorksClient {
+    private VoltWorksClient() {
+    }
+
+    @SubscribeEvent
+    public static void onClientSetup(FMLClientSetupEvent event) {
+        MenuScreens.register(Registration.MACHINE_MENU.get(), MachineScreen::new);
+    }
+}

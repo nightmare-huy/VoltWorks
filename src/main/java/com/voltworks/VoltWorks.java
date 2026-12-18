@@ -1,6 +1,10 @@
 package com.voltworks;
 
 import com.voltworks.energy.VUCapability;
+import com.voltworks.network.VoltNetworkManager;
+import com.voltworks.registration.Registration;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
@@ -9,7 +13,9 @@ public final class VoltWorks {
     public static final String MOD_ID = "voltworks";
 
     public VoltWorks() {
-        FMLJavaModLoadingContext.get().getModEventBus()
-                .addListener(VUCapability::registerCapabilities);
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+        Registration.register(modBus);
+        modBus.addListener(VUCapability::registerCapabilities);
+        MinecraftForge.EVENT_BUS.addListener(VoltNetworkManager::onLevelTick);
     }
 }

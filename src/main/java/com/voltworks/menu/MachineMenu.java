@@ -1,0 +1,154 @@
+package com.voltworks.menu;
+
+import com.voltworks.block.MachineBlock;
+import com.voltworks.machine.MachineBlockEntity;
+import com.voltworks.machine.MachineType;
+import com.voltworks.registration.Registration;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.SimpleContainerData;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.Container;
+import net.minecraft.world.ContainerData;
+import com.voltworks.item.BatteryItem;
+
+public class MachineMenu extends AbstractContainerMenu {
+    private final MachineType type;
+    private final Container container;
+    private final ContainerData data;
+    private final int machineSlotCount;
+
+    public MachineMenu(int id, Inventory playerInventory, MachineBlockEntity blockEntity) {
+        this(id, playerInventory, blockEntity.getMachineType(), blockEntity, blockEntity.getContainerData());
+    }
+
+    private MachineMenu(int id, Inventory playerInventory, MachineType type, Container container, ContainerData data) {
+        super(Registration.MACHINE_MENU.get(), id);
+        this.type = type;
+        this.container = container;
+        this.data = data;
+        checkContainerSize(container, type.isGenerator() || type.isBatBox() ? 2 : 3);
+        checkContainerDataCount(data, MachineBlockEntity.DATA_COUNT);
+        this.machineSlotCount = type.isGenerator() || type.isBatBox() ? 2 : 3;
+        addMachineSlots();
+        addPlayerSlots(playerInventory);
+    }
+
+    public static MachineMenu createClient(int id, Inventory playerInventory, FriendlyByteBuf buffer) {
+        BlockPos pos = buffer.readBlockPos();
+        MachineType type = playerInventory.player.level().getBlockState(pos).getBlock() instanceof MachineBlock block
+                ? block.getMachineType() : MachineType.ELECTRIC_FURNACE;
+        return new MachineMenu(id, playerInventory, type, new SimpleContainer(MachineBlockEntity.SLOT_COUNT),
+                new SimpleContainerData(MachineBlockEntity.DATA_COUNT));
+    }
+
+    private void addMachineSlots() {
+        if (type.isGenerator() || type.isBatBox()) {
+            addSlot(new MachineSlot(container, 0, 26, 35, 0));
+            addSlot(new MachineSlot(container, 1, 116, 35, 1));
+        } else {
+            addSlot(new MachineSlot(container, 0, 26, 35, 0));
+            addSlot(new MachineSlot(container, 1, 116, 35, 1));
+            addSlot(new MachineSlot(container, 2, 71, 62, 2));
+        }
+    }
+
+    private void addPlayerSlots(Inventory inventory) {
+        for (int row = 0; row < 3; row++) {
+            for (int column = 0; column < 9; column++) {
+                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18));
+            }
+        }
+        for (int column = 0; column < 9; column++) {
+            addSlot(new Slot(inventory, column, 8 + column * 18, 142));
+        }
+    }
+
+    @Override
+    public ItemStack quickMoveStack(Player player, int index) {
+        if (index < 0 || index >= slots.size()) {
+            return ItemStack.EMPTY;
+        }
+        Slot slot = slots.get(index);
+        if (!slot.hasItem()) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack stack = slot.getItem();
+        ItemStack original = stack.copy();
+        if (index < machineSlotCount) {
+            if (!moveItemStackTo(stack, machineSlotCount, slots.size(), true)) {
+                return ItemStack.EMPTY;
+            }
+        } else if (!moveItemStackTo(stack, 0, machineSlotCount, false)) {
+            return ItemStack.EMPTY;
+        }
+        if (stack.isEmpty()) {
+            slot.set(ItemStack.EMPTY);
+        } else {
+            slot.setChanged();
+        }
+        if (stack.getCount() == original.getCount()) {
+            return ItemStack.EMPTY;
+        }
+        slot.onTake(player, stack);
+        return original;
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return container.stillValid(player);
+    }
+
+    public int getStoredVU() {
+        return combine(data.get(0), data.get(1));
+    }
+
+    public int getMaxVU() {
+        return combine(data.get(2), data.get(3));
+    }
+
+    public int getProgress() {
+        return data.get(4);
+    }
+
+    public int getMaxProgress() {
+        return data.get(5);
+    }
+
+    public boolean isLit() {
+        return data.get(6) != 0;
+    }
+
+    public MachineType getMachineType() {
+        return type;
+    }
+
+    private static int combine(int high, int low) {
+        return ((high & 0xFFFF) << 16) | (low & 0xFFFF);
+    }
+
+    private final class MachineSlot extends Slot {
+        private final int machineIndex;
+
+        private MachineSlot(Container container, int index, int x, int y, int machineIndex) {
+            super(container, index, x, y);
+            this.machineIndex = machineIndex;
+        }
+
+        @Override
+        public boolean mayPlace(ItemStack stack) {
+            if (type.isBatBox() || (type.isGenerator() && machineIndex == 1) || machineIndex == 2) {
+                return stack.getItem() instanceof BatteryItem;
+            }
+            if (!type.isGenerator() && machineIndex == 1) {
+                return false;
+            }
+            return true;
+        }
+    }
+}
