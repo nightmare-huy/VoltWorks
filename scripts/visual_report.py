@@ -24,13 +24,7 @@ GREEN = "#62B982"
 
 
 def font(size: int) -> ImageFont.ImageFont:
-    candidates = (
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-        "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
-    )
-    for candidate in candidates:
-        if Path(candidate).exists():
-            return ImageFont.truetype(candidate, size)
+    # Do not use host fonts: CI and developer machines must produce identical PNGs.
     try:
         return ImageFont.load_default(size=size)
     except TypeError:
