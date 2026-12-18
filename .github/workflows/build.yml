@@ -38,7 +38,18 @@ jobs:
           done
           exit 1
       - name: Build mod
-        run: ./gradlew build --no-daemon
+        id: assemble
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          ./gradlew build --no-daemon 2>&1 | tee build.log
+      - name: Publish build diagnostics
+        if: failure() && steps.assemble.outcome == 'failure'
+        run: |
+          grep -E 'error:|FAILURE:|What went wrong|Execution failed|Exception|Caused by' build.log | head -100 | while IFS= read -r line; do
+            echo "::error::$line"
+          done
+          exit 1
       - name: Upload mod jar
         uses: actions/upload-artifact@v4
         with:
