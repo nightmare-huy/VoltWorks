@@ -15,7 +15,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
-import net.minecraft.world.SimpleContainerData;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -23,8 +22,10 @@ import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.inventory.ContainerData;
+
 
 public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEntity implements Container {
     public static final int SLOT_COUNT = 4;
@@ -104,8 +105,8 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
         chargeBattery(items.get(BATTERY_SLOT));
         if (burnTime <= 0 && getStoredVU() < getMaxVU()) {
             ItemStack fuel = items.get(FUEL_SLOT);
-            int fuelValue = level.getFuelValues().getInt(fuel.getItem());
-            if (!fuel.isEmpty() && fuelValue > 0) {
+            Integer fuelValue = AbstractFurnaceBlockEntity.getFuel().get(fuel.getItem());
+            if (!fuel.isEmpty() && fuelValue != null && fuelValue > 0) {
                 fuel.shrink(1);
                 burnTime = fuelValue;
                 maxBurnTime = fuelValue;

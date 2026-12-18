@@ -33,7 +33,7 @@ public final class MachineRecipeSerializer implements RecipeSerializer<MachineRe
     public MachineRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
         Ingredient input = Ingredient.fromNetwork(buffer);
         int inputCount = buffer.readVarInt();
-        ItemStack output = buffer.readItemStack();
+        ItemStack output = buffer.readItem();
         int energy = buffer.readVarInt();
         int time = buffer.readVarInt();
         return new MachineRecipe(id, typeSupplier.get(), this, input, inputCount, output, energy, time);
@@ -43,7 +43,7 @@ public final class MachineRecipeSerializer implements RecipeSerializer<MachineRe
     public void toNetwork(FriendlyByteBuf buffer, MachineRecipe recipe) {
         recipe.getInput().toNetwork(buffer);
         buffer.writeVarInt(recipe.getInputCount());
-        buffer.writeItemStack(recipe.getOutput());
+        buffer.writeItem(recipe.getOutput());
         buffer.writeVarInt(recipe.getEnergyPerTick());
         buffer.writeVarInt(recipe.getProcessTime());
     }

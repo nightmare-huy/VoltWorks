@@ -15,6 +15,9 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         super(menu, inventory, title);
         this.imageWidth = 176;
         this.imageHeight = 166;
+        this.titleLabelX = 8;
+        this.titleLabelY = 6;
+        this.inventoryLabelX = 8;
         this.inventoryLabelY = 72;
         this.texture = new ResourceLocation(VoltWorks.MOD_ID,
                 menu.getMachineType().isBatBox() ? "textures/gui/batbox_gui.png" : "textures/gui/machine_gui.png");
@@ -36,8 +39,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, 8, 6, 0xE8E8E8, false);
-        graphics.drawString(font, inventory.getDisplayName(), inventoryLabelX, inventoryLabelY, 0xE8E8E8, false);
+        super.renderLabels(graphics, mouseX, mouseY);
         String energy = menu.getStoredVU() + " / " + menu.getMaxVU() + " VU";
         graphics.drawString(font, energy, 8, 20, 0xA8D8FF, false);
     }
