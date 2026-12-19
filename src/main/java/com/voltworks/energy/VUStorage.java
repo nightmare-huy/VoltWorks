@@ -21,7 +21,9 @@ public final class VUStorage implements IVUStorage {
 
     public VUStorage(int maxVU, VoltageTier maxInputTier, VoltageTier maxOutputTier,
                      boolean canReceive, boolean canExtract) {
-        if (maxVU <= 0) {
+        // A zero buffer is legal only for inert machines (boilers, tanks and
+        // hatches carry no charge); anything that can move VU needs room.
+        if (maxVU < 0 || (maxVU == 0 && (canReceive || canExtract))) {
             throw new IllegalArgumentException("Capacity must be positive");
         }
         this.maxVU = maxVU;
@@ -116,7 +118,7 @@ public final class VUStorage implements IVUStorage {
      * runtime). Stored charge above a reduced capacity is clamped down.
      */
     public void setCapacity(int newCapacity) {
-        if (newCapacity <= 0) {
+        if (newCapacity < 0 || (newCapacity == 0 && (canReceive || canExtract))) {
             throw new IllegalArgumentException("Capacity must be positive");
         }
         this.maxVU = newCapacity;
