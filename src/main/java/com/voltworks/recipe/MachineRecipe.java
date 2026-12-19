@@ -23,15 +23,24 @@ public final class MachineRecipe implements Recipe<Container> {
     private final ItemStack output;
     private final int energyPerTick;
     private final int processTime;
+    /** Empty for regular machines; "plate"/"wire"/"rod" pins the recipe to a
+     * Metal Former mode so only the active mode's recipes can match. */
+    private final String mode;
 
     public MachineRecipe(ResourceLocation id, RecipeType<MachineRecipe> type, RecipeSerializer<MachineRecipe> serializer,
                          Ingredient input, int inputCount, ItemStack output, int energyPerTick, int processTime) {
-        this(id, type, serializer, input, inputCount, null, output, energyPerTick, processTime);
+        this(id, type, serializer, input, inputCount, null, output, energyPerTick, processTime, "");
     }
 
     public MachineRecipe(ResourceLocation id, RecipeType<MachineRecipe> type, RecipeSerializer<MachineRecipe> serializer,
                          Ingredient input, int inputCount, Ingredient input2, ItemStack output,
                          int energyPerTick, int processTime) {
+        this(id, type, serializer, input, inputCount, input2, output, energyPerTick, processTime, "");
+    }
+
+    public MachineRecipe(ResourceLocation id, RecipeType<MachineRecipe> type, RecipeSerializer<MachineRecipe> serializer,
+                         Ingredient input, int inputCount, Ingredient input2, ItemStack output,
+                         int energyPerTick, int processTime, String mode) {
         this.id = id;
         this.type = type;
         this.serializer = serializer;
@@ -41,6 +50,11 @@ public final class MachineRecipe implements Recipe<Container> {
         this.output = output;
         this.energyPerTick = Math.max(1, energyPerTick);
         this.processTime = Math.max(1, processTime);
+        this.mode = mode == null ? "" : mode;
+    }
+
+    public String getMode() {
+        return mode;
     }
 
     @Override

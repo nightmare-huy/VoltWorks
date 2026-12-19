@@ -1,0 +1,14 @@
+{
+  "type": "voltworks:metal_former",
+  "input": {
+    "item": "voltworks:iron_plate"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:iron_wire",
+    "count": 2
+  },
+  "energy": 8,
+  "time": 120,
+  "mode": "wire"
+}

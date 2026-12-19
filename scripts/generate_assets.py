@@ -291,6 +291,9 @@ MV_GLYPHS = {
     "flame": [(8, 4), (7, 5), (8, 5), (9, 5), (7, 6), (8, 6), (9, 6),
               (6, 7), (7, 7), (9, 7), (10, 7), (6, 8), (7, 8), (8, 8), (9, 8), (10, 8),
               (7, 9), (8, 9), (9, 9), (8, 10)],
+    "hammer": [(4, 5), (5, 5), (6, 5), (7, 5), (8, 5), (9, 5), (10, 5), (11, 5),
+               (4, 6), (7, 6), (8, 6), (11, 6), (7, 7), (8, 7), (7, 8), (8, 8),
+               (7, 9), (8, 9), (7, 10), (8, 10)],
 }
 
 
@@ -397,7 +400,8 @@ def make_block_textures() -> None:
     save(draw_mfe_front(lit=True), "block", "mfe_front_on")
     save(draw_geothermal_front(), "block", "geothermal_front")
     for kind, name in (("gear", "mv_macerator"), ("press", "mv_compressor"), ("drop", "mv_extractor"),
-                       ("coil", "mv_electric_furnace"), ("flame", "electric_blast_furnace")):
+                       ("coil", "mv_electric_furnace"), ("flame", "electric_blast_furnace"),
+                       ("hammer", "metal_former")):
         save(draw_mv_front(kind, lit=False), "block", f"{name}_front_off")
         save(draw_mv_front(kind, lit=True), "block", f"{name}_front_on")
     save(draw_solar_top(), "block", "solar_top")
@@ -824,6 +828,35 @@ def draw_gold_wire() -> Image.Image:
     return image
 
 
+def draw_wire(dark: str, main: str, light: str) -> Image.Image:
+    """Coiled metal wire: same silhouette as the gold coil, own palette."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((3, 2, 12, 13), fill=rgba(dark))
+    for y in range(3, 13, 2):
+        draw.line([(4, y), (11, y)], fill=rgba(main))
+        draw.point((4, y), fill=rgba(light))
+        draw.point((11, y + 1), fill=rgba(dark))
+    draw.line([(7, 3), (7, 12)], fill=rgba(light))
+    draw.line([(8, 3), (8, 12)], fill=rgba(main))
+    draw.rectangle((2, 4, 3, 11), fill=rgba(dark))
+    draw.rectangle((12, 4, 13, 11), fill=rgba(dark))
+    return image
+
+
+def draw_rod(dark: str, main: str, light: str) -> Image.Image:
+    """Straight metal rod: chamfered caps, bright highlight stripe."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((5, 1, 10, 3), fill=rgba(dark))
+    draw.rectangle((5, 12, 10, 14), fill=rgba(dark))
+    draw.rectangle((6, 3, 9, 12), fill=rgba(main))
+    draw.line([(7, 3), (7, 12)], fill=rgba(light))
+    draw.point((8, 4), fill=rgba(light))
+    draw.point((8, 11), fill=rgba(dark))
+    return image
+
+
 def draw_adv_circuit() -> Image.Image:
     """Advanced circuit: green board, gold pads, black chip."""
     image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
@@ -936,6 +969,15 @@ def make_item_textures() -> None:
     save(draw_carbon("mesh"), "item", "carbon_mesh")
     save(draw_carbon("plate"), "item", "carbon_plate")
     save(draw_gold_wire(), "item", "gold_wire")
+    save(draw_wire("#7A4A20", "#B87333", "#E0A468"), "item", "copper_wire")
+    save(draw_wire("#5A5F63", "#A0A5AA", "#D5DADD"), "item", "iron_wire")
+    save(draw_wire("#7F858A", "#C8CDD2", "#EDF1F4"), "item", "aluminum_wire")
+    save(draw_wire("#4A5055", "#7E868C", "#B9C0C5"), "item", "steel_wire")
+    save(draw_rod("#5A5F63", "#A0A5AA", "#D5DADD"), "item", "iron_rod")
+    save(draw_rod("#7A4A20", "#B87333", "#E0A468"), "item", "copper_rod")
+    save(draw_rod("#4A5055", "#7E868C", "#B9C0C5"), "item", "steel_rod")
+    save(draw_rod("#7F858A", "#C8CDD2", "#EDF1F4"), "item", "aluminum_rod")
+    save(draw_rod("#35383D", "#868B94", "#C4C9D1"), "item", "titanium_rod")
     save(draw_adv_circuit(), "item", "advanced_circuit")
     save(draw_rotor(advanced=False), "item", "steel_turbine_rotor")
     save(draw_rotor(advanced=True), "item", "titanium_carbon_turbine_rotor")
@@ -1058,7 +1100,8 @@ def make_models_and_states() -> None:
     simple = ["tin_ore", "deepslate_tin_ore", "tin_block", "bronze_block", "coal_block", "basic_machine_casing", "gelwood_leaves",
               "nickel_ore", "deepslate_nickel_ore", "aluminum_ore", "steel_block", "aluminum_block", "mv_machine_casing", "cupronickel_heating_coil"]
     machines = ["solid_fuel_generator", "batbox", "mfe", "electric_furnace", "macerator", "extractor", "compressor",
-                "mv_macerator", "mv_compressor", "mv_extractor", "mv_electric_furnace", "electric_blast_furnace"]
+                "mv_macerator", "mv_compressor", "mv_extractor", "mv_electric_furnace", "electric_blast_furnace",
+                "metal_former"]
     for name in simple:
         dump(f"assets/voltworks/blockstates/{name}.json", {"variants": {"": {"model": f"voltworks:block/{name}"}}})
         dump(f"assets/voltworks/models/block/{name}.json", model("minecraft:block/cube_all", {"all": f"voltworks:block/{name}"}))
@@ -1168,6 +1211,8 @@ def make_models_and_states() -> None:
                    "steel_dust", "steel_ingot", "steel_plate", "invar_dust", "invar_ingot", "invar_plate",
                    "aluminum_dust", "aluminum_ingot", "aluminum_plate", "titanium_dust", "titanium_ingot",
                    "titanium_plate", "carbon_fiber", "carbon_mesh", "carbon_plate", "gold_wire",
+                   "copper_wire", "iron_wire", "aluminum_wire", "steel_wire",
+                   "iron_rod", "copper_rod", "steel_rod", "aluminum_rod", "titanium_rod",
                    "advanced_circuit", "steel_turbine_rotor", "titanium_carbon_turbine_rotor"]
     for name in item_models:
         dump(f"assets/voltworks/models/item/{name}.json", model("minecraft:item/generated", {"layer0": f"voltworks:item/{name}"}))
@@ -1180,18 +1225,12 @@ EN = {
     "gold_cable": "Gold Cable (Uninsulated)", "insulated_gold_cable": "Insulated Gold Cable",
     "transformer": "Transformer",
     "mfe": "MV MFE",
-    "mv_macerator": "MV дробилка",
-    "mv_compressor": "MV пресс",
-    "mv_extractor": "MV экстрактор",
-    "mv_electric_furnace": "MV электропечь",
-    "electric_blast_furnace": "Электродоменная печь",
     "mv_macerator": "MV Macerator",
     "mv_compressor": "MV Compressor",
     "mv_extractor": "MV Extractor",
     "mv_electric_furnace": "MV Electric Furnace",
     "electric_blast_furnace": "Electric Blast Furnace",
-    "geothermal_generator": "Геотермальный генератор",
-    "solar_panel": "Солнечная панель MV",
+    "metal_former": "Metal Former",
     "geothermal_generator": "Geothermal Generator",
     "solar_panel": "MV Solar Panel", "solid_fuel_generator": "Solid Fuel Generator", "batbox": "LV BatBox",
     "electric_furnace": "Electric Furnace", "macerator": "Macerator", "extractor": "Extractor", "compressor": "Compressor", "raw_tin": "Raw Tin", "tin_ingot": "Tin Ingot",
@@ -1212,6 +1251,10 @@ EN = {
     "titanium_dust": "Titanium Dust", "titanium_ingot": "Titanium Ingot", "titanium_plate": "Titanium Plate",
     "carbon_fiber": "Carbon Fiber", "carbon_mesh": "Carbon Mesh", "carbon_plate": "Carbon Plate",
     "gold_wire": "Gold Wire", "advanced_circuit": "Advanced Circuit",
+    "copper_wire": "Copper Wire", "iron_wire": "Iron Wire",
+    "aluminum_wire": "Aluminum Wire", "steel_wire": "Steel Wire",
+    "iron_rod": "Iron Rod", "copper_rod": "Copper Rod", "steel_rod": "Steel Rod",
+    "aluminum_rod": "Aluminum Rod", "titanium_rod": "Titanium Rod",
     "steel_turbine_rotor": "Steel Turbine Rotor", "titanium_carbon_turbine_rotor": "Titanium-Carbon Turbine Rotor",
 }
 RU = {
@@ -1240,6 +1283,14 @@ RU = {
     "carbon_fiber": "Углеродное волокно", "carbon_mesh": "Углеродная сетка", "carbon_plate": "Углеродная пластина",
     "gold_wire": "Золотая проволока", "advanced_circuit": "Продвинутая схема",
     "steel_turbine_rotor": "Стальной ротор турбины", "titanium_carbon_turbine_rotor": "Титан-углеродный ротор турбины",
+    "copper_wire": "Медная проволока", "iron_wire": "Железная проволока",
+    "aluminum_wire": "Алюминиевая проволока", "steel_wire": "Стальная проволока",
+    "iron_rod": "Железный стержень", "copper_rod": "Медный стержень", "steel_rod": "Стальной стержень",
+    "aluminum_rod": "Алюминиевый стержень", "titanium_rod": "Титановый стержень",
+    "mv_macerator": "MV дробилка", "mv_compressor": "MV пресс", "mv_extractor": "MV экстрактор",
+    "mv_electric_furnace": "MV электропечь", "electric_blast_furnace": "Электродоменная печь",
+    "metal_former": "Металлоформовщик",
+    "geothermal_generator": "Геотермальный генератор", "solar_panel": "Солнечная панель MV",
 }
 
 # UI strings: messages, tooltips, GUI labels (locale -> key -> text).
@@ -1284,6 +1335,11 @@ UI = {
         "gui.voltworks.batch.n": "Batch x%s",
         "gui.voltworks.batch.tooltip": "Batch smelts8 /16 /64 items in one work cycle",
         "gui.voltworks.batch.tooltip2": "Not enough VU? Smelts only what is paid for",
+        "gui.voltworks.form.plate": "Plate",
+        "gui.voltworks.form.wire": "Wire",
+        "gui.voltworks.form.rod": "Rod",
+        "gui.voltworks.form.tooltip": "Forming mode: plate, wire or rod",
+        "gui.voltworks.form.tooltip2": "Only recipes of the active mode run",
         "guide.voltworks.title": "VoltWorks Manual",
         "guide.voltworks.toc": "Contents",
         "guide.voltworks.c1.t": "Energy and Volt Units",
@@ -1354,6 +1410,11 @@ UI = {
         "gui.voltworks.batch.n": "Пакет x%s",
         "gui.voltworks.batch.tooltip": "Пакет плавит8 /16 /64 предмета за один цикл",
         "gui.voltworks.batch.tooltip2": "Не хватает VU? Плавится только оплаченное",
+        "gui.voltworks.form.plate": "Пластина",
+        "gui.voltworks.form.wire": "Проволока",
+        "gui.voltworks.form.rod": "Стержень",
+        "gui.voltworks.form.tooltip": "Режим формовки: пластина, проволока или стержень",
+        "gui.voltworks.form.tooltip2": "Работают только рецепты активного режима",
         "guide.voltworks.title": "Руководство VoltWorks",
         "guide.voltworks.toc": "Содержание",
         "guide.voltworks.c1.t": "Энергия и вольт-единицы",
@@ -1416,13 +1477,15 @@ def smelting(result: str, inputs: list[str]) -> None:
             "type": "minecraft:smelting", "ingredient": item(source), "result": item(result), "experience": 0.2, "cookingtime": 200})
 
 
-def machine_recipe(kind: str, name: str, source: str, result: str, count: int = 1, input_count: int = 1, energy: int = 8, time: int = 200, input2: dict | None = None) -> None:
+def machine_recipe(kind: str, name: str, source: str, result: str, count: int = 1, input_count: int = 1, energy: int = 8, time: int = 200, input2: dict | None = None, mode: str = "") -> None:
     name = name.replace(":", "_").replace("/", "_")
     payload = {
         "type": f"voltworks:{kind}", "input": item(source), "input_count": input_count,
         "result": item(result) | ({"count": count} if count != 1 else {}), "energy": energy, "time": time}
     if input2 is not None:
         payload["input2"] = input2
+    if mode:
+        payload["mode"] = mode
     dump(f"data/voltworks/recipes/{kind}/{name}.json", payload)
 
 
@@ -1460,6 +1523,10 @@ def make_recipes() -> None:
          ["SCS", "ACA", "CBC"], {"S": "voltworks:steel_plate", "C": "voltworks:copper_cable",
                                  "A": "voltworks:advanced_circuit",
                                  "B": "voltworks:cupronickel_heating_coil"}))
+    dump("data/voltworks/recipes/metal_former.json", shaped("metal_former", ["SCS", "AMA", "CLC"],
+         {"S": "voltworks:steel_plate", "C": "voltworks:copper_cable",
+          "A": "voltworks:advanced_circuit", "M": "voltworks:mv_machine_casing",
+          "L": "voltworks:compressor"}))
     dump("data/voltworks/recipes/basic_machine_casing.json", shaped("basic_machine_casing", ["PPP", "P P", "PPP"], {"P": "voltworks:iron_plate"}))
     dump("data/voltworks/recipes/electronic_circuit.json", shaped("electronic_circuit", [" C ", "RPR", " C "], {"C": "voltworks:copper_cable", "R": "minecraft:redstone", "P": "voltworks:iron_plate"}))
     dump("data/voltworks/recipes/re_battery.json", shaped("re_battery", ["PCP", "R R", "PPP"], {"P": "voltworks:iron_plate", "C": "voltworks:copper_cable", "R": "voltworks:rubber"}))
@@ -1576,6 +1643,36 @@ def make_recipes() -> None:
          shaped("titanium_carbon_turbine_rotor", ["TCT", "M M", "TCT"],
                 {"T": "voltworks:titanium_plate", "C": "voltworks:carbon_plate", "M": "voltworks:carbon_mesh"}))
 
+    # Metal Former: mode-pinned recipes. Plates mirror the compressor, wires
+    # come from plates, rods from ingots; the GUI mode picks the active set.
+    mf_plates = [("minecraft:iron_ingot", "voltworks:iron_plate"),
+                 ("minecraft:copper_ingot", "voltworks:copper_plate"),
+                 ("voltworks:tin_ingot", "voltworks:tin_plate"),
+                 ("voltworks:bronze_ingot", "voltworks:bronze_plate"),
+                 ("voltworks:steel_ingot", "voltworks:steel_plate"),
+                 ("voltworks:nickel_ingot", "voltworks:nickel_plate"),
+                 ("voltworks:invar_ingot", "voltworks:invar_plate"),
+                 ("voltworks:aluminum_ingot", "voltworks:aluminum_plate"),
+                 ("voltworks:titanium_ingot", "voltworks:titanium_plate")]
+    for source, plate in mf_plates:
+        machine_recipe("metal_former", f"{source.replace(':', '_')}_to_{plate.replace(':', '_')}",
+                       source, plate, 1, 1, 8, 120, mode="plate")
+    mf_wires = [("voltworks:copper_plate", "voltworks:copper_wire"),
+                ("voltworks:iron_plate", "voltworks:iron_wire"),
+                ("voltworks:aluminum_plate", "voltworks:aluminum_wire"),
+                ("voltworks:steel_plate", "voltworks:steel_wire")]
+    for source, wire in mf_wires:
+        machine_recipe("metal_former", f"{source.replace(':', '_')}_to_{wire.replace(':', '_')}",
+                       source, wire, 2, 1, 8, 120, mode="wire")
+    mf_rods = [("minecraft:iron_ingot", "voltworks:iron_rod"),
+               ("minecraft:copper_ingot", "voltworks:copper_rod"),
+               ("voltworks:steel_ingot", "voltworks:steel_rod"),
+               ("voltworks:aluminum_ingot", "voltworks:aluminum_rod"),
+               ("voltworks:titanium_ingot", "voltworks:titanium_rod")]
+    for source, rod in mf_rods:
+        machine_recipe("metal_former", f"{source.replace(':', '_')}_to_{rod.replace(':', '_')}",
+                       source, rod, 2, 1, 8, 120, mode="rod")
+
 
 def loot(name: str, drop: str | None = None) -> None:
     dump(f"data/voltworks/loot_tables/blocks/{name}.json", {"type": "minecraft:block", "pools": [{
@@ -1585,7 +1682,7 @@ def loot(name: str, drop: str | None = None) -> None:
 
 def make_loot_and_tags() -> None:
     blocks = ["tin_ore", "deepslate_tin_ore", "tin_block", "bronze_block", "coal_block", "basic_machine_casing", "gelwood_sapling", "gelwood_log", "gelwood_leaves", "copper_cable", "insulated_cable", "gold_cable", "insulated_gold_cable", "transformer", "mfe", "geothermal_generator", "solar_panel",
-              "mv_macerator", "mv_compressor", "mv_extractor", "mv_electric_furnace", "electric_blast_furnace", "solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor",
+              "mv_macerator", "mv_compressor", "mv_extractor", "mv_electric_furnace", "electric_blast_furnace", "metal_former", "solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor",
               "nickel_ore", "deepslate_nickel_ore", "aluminum_ore", "steel_block", "aluminum_block", "mv_machine_casing", "cupronickel_heating_coil"]
     for name in blocks:
         drop = "voltworks:raw_tin" if name in ("tin_ore", "deepslate_tin_ore") else "voltworks:raw_nickel" if name in ("nickel_ore", "deepslate_nickel_ore") else "voltworks:raw_aluminum" if name == "aluminum_ore" else "voltworks:basic_machine_casing" if name in ("solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor") else None

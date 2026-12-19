@@ -1,0 +1,13 @@
+{
+  "type": "voltworks:metal_former",
+  "input": {
+    "item": "minecraft:iron_ingot"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:iron_plate"
+  },
+  "energy": 8,
+  "time": 120,
+  "mode": "plate"
+}

@@ -1,0 +1,14 @@
+{
+  "type": "voltworks:metal_former",
+  "input": {
+    "item": "voltworks:steel_ingot"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:steel_rod",
+    "count": 2
+  },
+  "energy": 8,
+  "time": 120,
+  "mode": "rod"
+}

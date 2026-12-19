@@ -550,6 +550,42 @@
         }
       }
     },
+    "assets/voltworks/blockstates/metal_former.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/metal_former_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/metal_former_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/metal_former_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/metal_former_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/metal_former_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/metal_former_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/metal_former_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/metal_former_front_on",
+          "y": 270
+        }
+      }
+    },
     "assets/voltworks/blockstates/mfe.json": {
       "variants": {
         "facing=east,lit=false": {
@@ -865,6 +901,8 @@
       "block.voltworks.aluminum_ingot": "Aluminum Ingot",
       "block.voltworks.aluminum_ore": "Aluminum Ore",
       "block.voltworks.aluminum_plate": "Aluminum Plate",
+      "block.voltworks.aluminum_rod": "Aluminum Rod",
+      "block.voltworks.aluminum_wire": "Aluminum Wire",
       "block.voltworks.basic_machine_casing": "Basic Machine Casing",
       "block.voltworks.batbox": "LV BatBox",
       "block.voltworks.batpack": "BatPack",
@@ -882,6 +920,8 @@
       "block.voltworks.copper_cable": "Copper Cable (Uninsulated)",
       "block.voltworks.copper_dust": "Copper Dust",
       "block.voltworks.copper_plate": "Copper Plate",
+      "block.voltworks.copper_rod": "Copper Rod",
+      "block.voltworks.copper_wire": "Copper Wire",
       "block.voltworks.cupronickel_heating_coil": "Cupronickel Heating Coil",
       "block.voltworks.deepslate_nickel_ore": "Deepslate Nickel Ore",
       "block.voltworks.deepslate_tin_ore": "Deepslate Tin Ore",
@@ -905,7 +945,10 @@
       "block.voltworks.invar_plate": "Invar Plate",
       "block.voltworks.iron_dust": "Iron Dust",
       "block.voltworks.iron_plate": "Iron Plate",
+      "block.voltworks.iron_rod": "Iron Rod",
+      "block.voltworks.iron_wire": "Iron Wire",
       "block.voltworks.macerator": "Macerator",
+      "block.voltworks.metal_former": "Metal Former",
       "block.voltworks.mfe": "MV MFE",
       "block.voltworks.mining_drill": "Mining Drill",
       "block.voltworks.multi_tool": "Electric Multi-Tool",
@@ -932,7 +975,9 @@
       "block.voltworks.steel_dust": "Steel Dust",
       "block.voltworks.steel_ingot": "Steel Ingot",
       "block.voltworks.steel_plate": "Steel Plate",
+      "block.voltworks.steel_rod": "Steel Rod",
       "block.voltworks.steel_turbine_rotor": "Steel Turbine Rotor",
+      "block.voltworks.steel_wire": "Steel Wire",
       "block.voltworks.sticky_resin": "Sticky Resin",
       "block.voltworks.tin_block": "Block of Tin",
       "block.voltworks.tin_dust": "Tin Dust",
@@ -943,6 +988,7 @@
       "block.voltworks.titanium_dust": "Titanium Dust",
       "block.voltworks.titanium_ingot": "Titanium Ingot",
       "block.voltworks.titanium_plate": "Titanium Plate",
+      "block.voltworks.titanium_rod": "Titanium Rod",
       "block.voltworks.transformer": "Transformer",
       "block.voltworks.tree_tap": "Tree Tap",
       "block.voltworks.voltworks_manual": "VoltWorks Manual",
@@ -952,6 +998,11 @@
       "gui.voltworks.batch.single": "Single",
       "gui.voltworks.batch.tooltip": "Batch smelts8 /16 /64 items in one work cycle",
       "gui.voltworks.batch.tooltip2": "Not enough VU? Smelts only what is paid for",
+      "gui.voltworks.form.plate": "Plate",
+      "gui.voltworks.form.rod": "Rod",
+      "gui.voltworks.form.tooltip": "Forming mode: plate, wire or rod",
+      "gui.voltworks.form.tooltip2": "Only recipes of the active mode run",
+      "gui.voltworks.form.wire": "Wire",
       "guide.voltworks.c1.p1": "Volt Units (VU) are the energy of Voltworks. Machines store VU in buffers and spend it every tick while working.",
       "guide.voltworks.c1.p2": "The LV tier moves at most32 VU per tick. Feeding an LV machine or cable more - for example MV at128 VU/t - overloads it: cables burn and machines explode.",
       "guide.voltworks.c1.p3": "Watch the bar in every machine GUI. An empty buffer stalls production until energy returns.",
@@ -987,6 +1038,8 @@
       "item.voltworks.aluminum_ingot": "Aluminum Ingot",
       "item.voltworks.aluminum_ore": "Aluminum Ore",
       "item.voltworks.aluminum_plate": "Aluminum Plate",
+      "item.voltworks.aluminum_rod": "Aluminum Rod",
+      "item.voltworks.aluminum_wire": "Aluminum Wire",
       "item.voltworks.basic_machine_casing": "Basic Machine Casing",
       "item.voltworks.batbox": "LV BatBox",
       "item.voltworks.batpack": "BatPack",
@@ -1004,6 +1057,8 @@
       "item.voltworks.copper_cable": "Copper Cable (Uninsulated)",
       "item.voltworks.copper_dust": "Copper Dust",
       "item.voltworks.copper_plate": "Copper Plate",
+      "item.voltworks.copper_rod": "Copper Rod",
+      "item.voltworks.copper_wire": "Copper Wire",
       "item.voltworks.cupronickel_heating_coil": "Cupronickel Heating Coil",
       "item.voltworks.deepslate_nickel_ore": "Deepslate Nickel Ore",
       "item.voltworks.deepslate_tin_ore": "Deepslate Tin Ore",
@@ -1027,7 +1082,10 @@
       "item.voltworks.invar_plate": "Invar Plate",
       "item.voltworks.iron_dust": "Iron Dust",
       "item.voltworks.iron_plate": "Iron Plate",
+      "item.voltworks.iron_rod": "Iron Rod",
+      "item.voltworks.iron_wire": "Iron Wire",
       "item.voltworks.macerator": "Macerator",
+      "item.voltworks.metal_former": "Metal Former",
       "item.voltworks.mfe": "MV MFE",
       "item.voltworks.mining_drill": "Mining Drill",
       "item.voltworks.multi_tool": "Electric Multi-Tool",
@@ -1054,7 +1112,9 @@
       "item.voltworks.steel_dust": "Steel Dust",
       "item.voltworks.steel_ingot": "Steel Ingot",
       "item.voltworks.steel_plate": "Steel Plate",
+      "item.voltworks.steel_rod": "Steel Rod",
       "item.voltworks.steel_turbine_rotor": "Steel Turbine Rotor",
+      "item.voltworks.steel_wire": "Steel Wire",
       "item.voltworks.sticky_resin": "Sticky Resin",
       "item.voltworks.tin_block": "Block of Tin",
       "item.voltworks.tin_dust": "Tin Dust",
@@ -1065,6 +1125,7 @@
       "item.voltworks.titanium_dust": "Titanium Dust",
       "item.voltworks.titanium_ingot": "Titanium Ingot",
       "item.voltworks.titanium_plate": "Titanium Plate",
+      "item.voltworks.titanium_rod": "Titanium Rod",
       "item.voltworks.transformer": "Transformer",
       "item.voltworks.tree_tap": "Tree Tap",
       "item.voltworks.voltworks_manual": "VoltWorks Manual",
@@ -1113,6 +1174,8 @@
       "block.voltworks.aluminum_ingot": "Алюминиевый слиток",
       "block.voltworks.aluminum_ore": "Алюминиевая руда",
       "block.voltworks.aluminum_plate": "Алюминиевая пластина",
+      "block.voltworks.aluminum_rod": "Алюминиевый стержень",
+      "block.voltworks.aluminum_wire": "Алюминиевая проволока",
       "block.voltworks.basic_machine_casing": "Базовый корпус механизма",
       "block.voltworks.batbox": "LV BatBox",
       "block.voltworks.batpack": "BatPack",
@@ -1130,10 +1193,13 @@
       "block.voltworks.copper_cable": "Медный кабель (неизолированный)",
       "block.voltworks.copper_dust": "Медная пыль",
       "block.voltworks.copper_plate": "Медная пластина",
+      "block.voltworks.copper_rod": "Медный стержень",
+      "block.voltworks.copper_wire": "Медная проволока",
       "block.voltworks.cupronickel_heating_coil": "Нагревательная спираль из купроникеля",
       "block.voltworks.deepslate_nickel_ore": "Глубокосланцевая никелевая руда",
       "block.voltworks.deepslate_tin_ore": "Глубокосланцевая оловянная руда",
       "block.voltworks.diamond_drill": "Алмазный бур",
+      "block.voltworks.electric_blast_furnace": "Электродоменная печь",
       "block.voltworks.electric_furnace": "Электропечь",
       "block.voltworks.electronic_circuit": "Электросхема",
       "block.voltworks.energy_upgrade": "Энергоапгрейд",
@@ -1141,6 +1207,7 @@
       "block.voltworks.gelwood_leaves": "Листва гевеи",
       "block.voltworks.gelwood_log": "Древесина гевеи",
       "block.voltworks.gelwood_sapling": "Саженец гевеи",
+      "block.voltworks.geothermal_generator": "Геотермальный генератор",
       "block.voltworks.gold_cable": "Золотой кабель (неизолированный)",
       "block.voltworks.gold_dust": "Золотая пыль",
       "block.voltworks.gold_wire": "Золотая проволока",
@@ -1151,10 +1218,17 @@
       "block.voltworks.invar_plate": "Инварная пластина",
       "block.voltworks.iron_dust": "Железная пыль",
       "block.voltworks.iron_plate": "Железная пластина",
+      "block.voltworks.iron_rod": "Железный стержень",
+      "block.voltworks.iron_wire": "Железная проволока",
       "block.voltworks.macerator": "Дробитель",
+      "block.voltworks.metal_former": "Металлоформовщик",
       "block.voltworks.mfe": "MV MFE",
       "block.voltworks.mining_drill": "Шахтёрский бур",
       "block.voltworks.multi_tool": "Электро-мультитул",
+      "block.voltworks.mv_compressor": "MV пресс",
+      "block.voltworks.mv_electric_furnace": "MV электропечь",
+      "block.voltworks.mv_extractor": "MV экстрактор",
+      "block.voltworks.mv_macerator": "MV дробилка",
       "block.voltworks.mv_machine_casing": "MV корпус механизма",
       "block.voltworks.nickel_dust": "Никелевая пыль",
       "block.voltworks.nickel_ingot": "Никелевый слиток",
@@ -1168,12 +1242,15 @@
       "block.voltworks.re_battery": "RE-Battery",
       "block.voltworks.rubber": "Резина",
       "block.voltworks.soft_mallet": "Киянка",
+      "block.voltworks.solar_panel": "Солнечная панель MV",
       "block.voltworks.solid_fuel_generator": "Генератор на твёрдом топливе",
       "block.voltworks.steel_block": "Блок стали",
       "block.voltworks.steel_dust": "Стальная пыль",
       "block.voltworks.steel_ingot": "Стальной слиток",
       "block.voltworks.steel_plate": "Стальная пластина",
+      "block.voltworks.steel_rod": "Стальной стержень",
       "block.voltworks.steel_turbine_rotor": "Стальной ротор турбины",
+      "block.voltworks.steel_wire": "Стальная проволока",
       "block.voltworks.sticky_resin": "Липкая смола",
       "block.voltworks.tin_block": "Блок олова",
       "block.voltworks.tin_dust": "Оловянная пыль",
@@ -1184,6 +1261,7 @@
       "block.voltworks.titanium_dust": "Титановая пыль",
       "block.voltworks.titanium_ingot": "Титановый слиток",
       "block.voltworks.titanium_plate": "Титановая пластина",
+      "block.voltworks.titanium_rod": "Титановый стержень",
       "block.voltworks.transformer": "Трансформатор",
       "block.voltworks.tree_tap": "Краник",
       "block.voltworks.voltworks_manual": "Руководство VoltWorks",
@@ -1193,6 +1271,11 @@
       "gui.voltworks.batch.single": "Одиночная",
       "gui.voltworks.batch.tooltip": "Пакет плавит8 /16 /64 предмета за один цикл",
       "gui.voltworks.batch.tooltip2": "Не хватает VU? Плавится только оплаченное",
+      "gui.voltworks.form.plate": "Пластина",
+      "gui.voltworks.form.rod": "Стержень",
+      "gui.voltworks.form.tooltip": "Режим формовки: пластина, проволока или стержень",
+      "gui.voltworks.form.tooltip2": "Работают только рецепты активного режима",
+      "gui.voltworks.form.wire": "Проволока",
       "guide.voltworks.c1.p1": "Вольт-единицы (VU) - энергия Voltworks. Механизмы хранят VU в буферах и тратят каждый тик во время работы.",
       "guide.voltworks.c1.p2": "Тир LV переносит не более32 VU за тик. Подача в LV-механизм или кабель большего напряжения - например MV,128 VU/t - перегружает их: кабели сгорают, механизмы взрываются.",
       "guide.voltworks.c1.p3": "Следите за полосой в GUI механизма. Пустой буфер останавливает производство до появления энергии.",
@@ -1228,6 +1311,8 @@
       "item.voltworks.aluminum_ingot": "Алюминиевый слиток",
       "item.voltworks.aluminum_ore": "Алюминиевая руда",
       "item.voltworks.aluminum_plate": "Алюминиевая пластина",
+      "item.voltworks.aluminum_rod": "Алюминиевый стержень",
+      "item.voltworks.aluminum_wire": "Алюминиевая проволока",
       "item.voltworks.basic_machine_casing": "Базовый корпус механизма",
       "item.voltworks.batbox": "LV BatBox",
       "item.voltworks.batpack": "BatPack",
@@ -1245,10 +1330,13 @@
       "item.voltworks.copper_cable": "Медный кабель (неизолированный)",
       "item.voltworks.copper_dust": "Медная пыль",
       "item.voltworks.copper_plate": "Медная пластина",
+      "item.voltworks.copper_rod": "Медный стержень",
+      "item.voltworks.copper_wire": "Медная проволока",
       "item.voltworks.cupronickel_heating_coil": "Нагревательная спираль из купроникеля",
       "item.voltworks.deepslate_nickel_ore": "Глубокосланцевая никелевая руда",
       "item.voltworks.deepslate_tin_ore": "Глубокосланцевая оловянная руда",
       "item.voltworks.diamond_drill": "Алмазный бур",
+      "item.voltworks.electric_blast_furnace": "Электродоменная печь",
       "item.voltworks.electric_furnace": "Электропечь",
       "item.voltworks.electronic_circuit": "Электросхема",
       "item.voltworks.energy_upgrade": "Энергоапгрейд",
@@ -1256,6 +1344,7 @@
       "item.voltworks.gelwood_leaves": "Листва гевеи",
       "item.voltworks.gelwood_log": "Древесина гевеи",
       "item.voltworks.gelwood_sapling": "Саженец гевеи",
+      "item.voltworks.geothermal_generator": "Геотермальный генератор",
       "item.voltworks.gold_cable": "Золотой кабель (неизолированный)",
       "item.voltworks.gold_dust": "Золотая пыль",
       "item.voltworks.gold_wire": "Золотая проволока",
@@ -1266,10 +1355,17 @@
       "item.voltworks.invar_plate": "Инварная пластина",
       "item.voltworks.iron_dust": "Железная пыль",
       "item.voltworks.iron_plate": "Железная пластина",
+      "item.voltworks.iron_rod": "Железный стержень",
+      "item.voltworks.iron_wire": "Железная проволока",
       "item.voltworks.macerator": "Дробитель",
+      "item.voltworks.metal_former": "Металлоформовщик",
       "item.voltworks.mfe": "MV MFE",
       "item.voltworks.mining_drill": "Шахтёрский бур",
       "item.voltworks.multi_tool": "Электро-мультитул",
+      "item.voltworks.mv_compressor": "MV пресс",
+      "item.voltworks.mv_electric_furnace": "MV электропечь",
+      "item.voltworks.mv_extractor": "MV экстрактор",
+      "item.voltworks.mv_macerator": "MV дробилка",
       "item.voltworks.mv_machine_casing": "MV корпус механизма",
       "item.voltworks.nickel_dust": "Никелевая пыль",
       "item.voltworks.nickel_ingot": "Никелевый слиток",
@@ -1283,12 +1379,15 @@
       "item.voltworks.re_battery": "RE-Battery",
       "item.voltworks.rubber": "Резина",
       "item.voltworks.soft_mallet": "Киянка",
+      "item.voltworks.solar_panel": "Солнечная панель MV",
       "item.voltworks.solid_fuel_generator": "Генератор на твёрдом топливе",
       "item.voltworks.steel_block": "Блок стали",
       "item.voltworks.steel_dust": "Стальная пыль",
       "item.voltworks.steel_ingot": "Стальной слиток",
       "item.voltworks.steel_plate": "Стальная пластина",
+      "item.voltworks.steel_rod": "Стальной стержень",
       "item.voltworks.steel_turbine_rotor": "Стальной ротор турбины",
+      "item.voltworks.steel_wire": "Стальная проволока",
       "item.voltworks.sticky_resin": "Липкая смола",
       "item.voltworks.tin_block": "Блок олова",
       "item.voltworks.tin_dust": "Оловянная пыль",
@@ -1299,6 +1398,7 @@
       "item.voltworks.titanium_dust": "Титановая пыль",
       "item.voltworks.titanium_ingot": "Титановый слиток",
       "item.voltworks.titanium_plate": "Титановая пластина",
+      "item.voltworks.titanium_rod": "Титановый стержень",
       "item.voltworks.transformer": "Трансформатор",
       "item.voltworks.tree_tap": "Краник",
       "item.voltworks.voltworks_manual": "Руководство VoltWorks",
@@ -2744,6 +2844,30 @@
         "west": "voltworks:block/machine_side"
       }
     },
+    "assets/voltworks/models/block/metal_former_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/metal_former_front_off",
+        "particle": "voltworks:block/metal_former_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/metal_former_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/metal_former_front_on",
+        "particle": "voltworks:block/metal_former_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
     "assets/voltworks/models/block/mfe_front_off.json": {
       "parent": "minecraft:block/cube",
       "textures": {
@@ -3105,6 +3229,18 @@
         "layer0": "voltworks:item/aluminum_plate"
       }
     },
+    "assets/voltworks/models/item/aluminum_rod.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/aluminum_rod"
+      }
+    },
+    "assets/voltworks/models/item/aluminum_wire.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/aluminum_wire"
+      }
+    },
     "assets/voltworks/models/item/basic_machine_casing.json": {
       "parent": "voltworks:block/basic_machine_casing",
       "textures": {}
@@ -3193,6 +3329,18 @@
       "parent": "minecraft:item/generated",
       "textures": {
         "layer0": "voltworks:item/copper_plate"
+      }
+    },
+    "assets/voltworks/models/item/copper_rod.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/copper_rod"
+      }
+    },
+    "assets/voltworks/models/item/copper_wire.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/copper_wire"
       }
     },
     "assets/voltworks/models/item/cupronickel_heating_coil.json": {
@@ -3309,8 +3457,24 @@
         "layer0": "voltworks:item/iron_plate"
       }
     },
+    "assets/voltworks/models/item/iron_rod.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/iron_rod"
+      }
+    },
+    "assets/voltworks/models/item/iron_wire.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/iron_wire"
+      }
+    },
     "assets/voltworks/models/item/macerator.json": {
       "parent": "voltworks:block/macerator_front_off",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/metal_former.json": {
+      "parent": "voltworks:block/metal_former_front_off",
       "textures": {}
     },
     "assets/voltworks/models/item/mfe.json": {
@@ -3449,10 +3613,22 @@
         "layer0": "voltworks:item/steel_plate"
       }
     },
+    "assets/voltworks/models/item/steel_rod.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/steel_rod"
+      }
+    },
     "assets/voltworks/models/item/steel_turbine_rotor.json": {
       "parent": "minecraft:item/generated",
       "textures": {
         "layer0": "voltworks:item/steel_turbine_rotor"
+      }
+    },
+    "assets/voltworks/models/item/steel_wire.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/steel_wire"
       }
     },
     "assets/voltworks/models/item/sticky_resin.json": {
@@ -3509,6 +3685,12 @@
       "parent": "minecraft:item/generated",
       "textures": {
         "layer0": "voltworks:item/titanium_plate"
+      }
+    },
+    "assets/voltworks/models/item/titanium_rod.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/titanium_rod"
       }
     },
     "assets/voltworks/models/item/transformer.json": {
@@ -4206,6 +4388,25 @@
           "entries": [
             {
               "name": "voltworks:basic_machine_casing",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/metal_former.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:metal_former",
               "type": "minecraft:item"
             }
           ],
@@ -5604,6 +5805,277 @@
       },
       "time": 160,
       "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/metal_former.json": {
+      "key": {
+        "A": {
+          "item": "voltworks:advanced_circuit"
+        },
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "L": {
+          "item": "voltworks:compressor"
+        },
+        "M": {
+          "item": "voltworks:mv_machine_casing"
+        },
+        "S": {
+          "item": "voltworks:steel_plate"
+        }
+      },
+      "pattern": [
+        "SCS",
+        "AMA",
+        "CLC"
+      ],
+      "result": {
+        "item": "voltworks:metal_former"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/metal_former/minecraft_copper_ingot_to_voltworks_copper_plate.json": {
+      "energy": 8,
+      "input": {
+        "item": "minecraft:copper_ingot"
+      },
+      "input_count": 1,
+      "mode": "plate",
+      "result": {
+        "item": "voltworks:copper_plate"
+      },
+      "time": 120,
+      "type": "voltworks:metal_former"
+    },
+    "data/voltworks/recipes/metal_former/minecraft_copper_ingot_to_voltworks_copper_rod.json": {
+      "energy": 8,
+      "input": {
+        "item": "minecraft:copper_ingot"
+      },
+      "input_count": 1,
+      "mode": "rod",
+      "result": {
+        "count": 2,
+        "item": "voltworks:copper_rod"
+      },
+      "time": 120,
+      "type": "voltworks:metal_former"
+    },
+    "data/voltworks/recipes/metal_former/minecraft_iron_ingot_to_voltworks_iron_plate.json": {
+      "energy": 8,
+      "input": {
+        "item": "minecraft:iron_ingot"
+      },
+      "input_count": 1,
+      "mode": "plate",
+      "result": {
+        "item": "voltworks:iron_plate"
+      },
+      "time": 120,
+      "type": "voltworks:metal_former"
+    },
+    "data/voltworks/recipes/metal_former/minecraft_iron_ingot_to_voltworks_iron_rod.json": {
+      "energy": 8,
+      "input": {
+        "item": "minecraft:iron_ingot"
+      },
+      "input_count": 1,
+      "mode": "rod",
+      "result": {
+        "count": 2,
+        "item": "voltworks:iron_rod"
+      },
+      "time": 120,
+      "type": "voltworks:metal_former"
+    },
+    "data/voltworks/recipes/metal_former/voltworks_aluminum_ingot_to_voltworks_aluminum_plate.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:aluminum_ingot"
+      },
+      "input_count": 1,
+      "mode": "plate",
+      "result": {
+        "item": "voltworks:aluminum_plate"
+      },
+      "time": 120,
+      "type": "voltworks:metal_former"
+    },
+    "data/voltworks/recipes/metal_former/voltworks_aluminum_ingot_to_voltworks_aluminum_rod.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:aluminum_ingot"
+      },
+      "input_count": 1,
+      "mode": "rod",
+      "result": {
+        "count": 2,
+        "item": "voltworks:aluminum_rod"
+      },
+      "time": 120,
+      "type": "voltworks:metal_former"
+    },
+    "data/voltworks/recipes/metal_former/voltworks_aluminum_plate_to_voltworks_aluminum_wire.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:aluminum_plate"
+      },
+      "input_count": 1,
+      "mode": "wire",
+      "result": {
+        "count": 2,
+        "item": "voltworks:aluminum_wire"
+      },
+      "time": 120,
+      "type": "voltworks:metal_former"
+    },
+    "data/voltworks/recipes/metal_former/voltworks_bronze_ingot_to_voltworks_bronze_plate.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:bronze_ingot"
+      },
+      "input_count": 1,
+      "mode": "plate",
+      "result": {
+        "item": "voltworks:bronze_plate"
+      },
+      "time": 120,
+      "type": "voltworks:metal_former"
+    },
+    "data/voltworks/recipes/metal_former/voltworks_copper_plate_to_voltworks_copper_wire.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:copper_plate"
+      },
+      "input_count": 1,
+      "mode": "wire",
+      "result": {
+        "count": 2,
+        "item": "voltworks:copper_wire"
+      },
+      "time": 120,
+      "type": "voltworks:metal_former"
+    },
+    "data/voltworks/recipes/metal_former/voltworks_invar_ingot_to_voltworks_invar_plate.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:invar_ingot"
+      },
+      "input_count": 1,
+      "mode": "plate",
+      "result": {
+        "item": "voltworks:invar_plate"
+      },
+      "time": 120,
+      "type": "voltworks:metal_former"
+    },
+    "data/voltworks/recipes/metal_former/voltworks_iron_plate_to_voltworks_iron_wire.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:iron_plate"
+      },
+      "input_count": 1,
+      "mode": "wire",
+      "result": {
+        "count": 2,
+        "item": "voltworks:iron_wire"
+      },
+      "time": 120,
+      "type": "voltworks:metal_former"
+    },
+    "data/voltworks/recipes/metal_former/voltworks_nickel_ingot_to_voltworks_nickel_plate.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:nickel_ingot"
+      },
+      "input_count": 1,
+      "mode": "plate",
+      "result": {
+        "item": "voltworks:nickel_plate"
+      },
+      "time": 120,
+      "type": "voltworks:metal_former"
+    },
+    "data/voltworks/recipes/metal_former/voltworks_steel_ingot_to_voltworks_steel_plate.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:steel_ingot"
+      },
+      "input_count": 1,
+      "mode": "plate",
+      "result": {
+        "item": "voltworks:steel_plate"
+      },
+      "time": 120,
+      "type": "voltworks:metal_former"
+    },
+    "data/voltworks/recipes/metal_former/voltworks_steel_ingot_to_voltworks_steel_rod.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:steel_ingot"
+      },
+      "input_count": 1,
+      "mode": "rod",
+      "result": {
+        "count": 2,
+        "item": "voltworks:steel_rod"
+      },
+      "time": 120,
+      "type": "voltworks:metal_former"
+    },
+    "data/voltworks/recipes/metal_former/voltworks_steel_plate_to_voltworks_steel_wire.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:steel_plate"
+      },
+      "input_count": 1,
+      "mode": "wire",
+      "result": {
+        "count": 2,
+        "item": "voltworks:steel_wire"
+      },
+      "time": 120,
+      "type": "voltworks:metal_former"
+    },
+    "data/voltworks/recipes/metal_former/voltworks_tin_ingot_to_voltworks_tin_plate.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:tin_ingot"
+      },
+      "input_count": 1,
+      "mode": "plate",
+      "result": {
+        "item": "voltworks:tin_plate"
+      },
+      "time": 120,
+      "type": "voltworks:metal_former"
+    },
+    "data/voltworks/recipes/metal_former/voltworks_titanium_ingot_to_voltworks_titanium_plate.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:titanium_ingot"
+      },
+      "input_count": 1,
+      "mode": "plate",
+      "result": {
+        "item": "voltworks:titanium_plate"
+      },
+      "time": 120,
+      "type": "voltworks:metal_former"
+    },
+    "data/voltworks/recipes/metal_former/voltworks_titanium_ingot_to_voltworks_titanium_rod.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:titanium_ingot"
+      },
+      "input_count": 1,
+      "mode": "rod",
+      "result": {
+        "count": 2,
+        "item": "voltworks:titanium_rod"
+      },
+      "time": 120,
+      "type": "voltworks:metal_former"
     },
     "data/voltworks/recipes/mfe.json": {
       "key": {

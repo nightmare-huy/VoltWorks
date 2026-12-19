@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "voltworks:block/metal_former_front_off",
+    "down": "voltworks:block/machine_bottom",
+    "up": "voltworks:block/machine_top",
+    "north": "voltworks:block/metal_former_front_off",
+    "south": "voltworks:block/machine_side",
+    "east": "voltworks:block/machine_side",
+    "west": "voltworks:block/machine_side"
+  }
+}

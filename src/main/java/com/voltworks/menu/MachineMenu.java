@@ -82,11 +82,20 @@ public class MachineMenu extends AbstractContainerMenu {
             machine.cycleBatchMode();
             return true;
         }
+        if (buttonId == 1 && type.hasFormMode() && container instanceof MachineBlockEntity machine) {
+            machine.cycleFormMode();
+            return true;
+        }
         return super.clickMenuButton(player, buttonId);
     }
 
     public int getBatchMode() {
         return data.get(7);
+    }
+
+    /** Container-data ordinal of the Metal Former Plate/Wire/Rod mode. */
+    public int getFormMode() {
+        return data.get(8);
     }
 
     private void addPlayerSlots(Inventory inventory) {

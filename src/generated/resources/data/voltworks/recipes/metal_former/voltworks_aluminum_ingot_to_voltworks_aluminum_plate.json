@@ -1,0 +1,13 @@
+{
+  "type": "voltworks:metal_former",
+  "input": {
+    "item": "voltworks:aluminum_ingot"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:aluminum_plate"
+  },
+  "energy": 8,
+  "time": 120,
+  "mode": "plate"
+}

@@ -40,7 +40,7 @@ import java.util.Map;
 
 
 public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEntity implements Container {
-    public static final int DATA_COUNT = 8;
+    public static final int DATA_COUNT = 9;
     private static final int FUEL_SLOT = 0;
     private static final int BATTERY_SLOT = 1;
     private static final int INPUT_SLOT = 0;
@@ -55,6 +55,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
     private final EnumMap<Direction, SideMode> sideModes = new EnumMap<>(Direction.class);
     private int progress;
     private int maxProgress;
+    private FormMode formMode = FormMode.PLATE;
     private int burnTime;
     private int maxBurnTime;
     private boolean lit;
@@ -77,6 +78,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
                 case 5 -> maxProgress;
                 case 6 -> lit ? 1 : 0;
                 case 7 -> batchMode;
+                case 8 -> formMode.ordinal();
                 default -> 0;
             };
         }
@@ -320,7 +322,11 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
             return null;
         }
         RecipeType<MachineRecipe> recipeType = getCustomRecipeType();
+        String requiredMode = type.hasFormMode() ? formMode.key : null;
         for (MachineRecipe recipe : level.getRecipeManager().getAllRecipesFor(recipeType)) {
+            if (requiredMode != null && !requiredMode.equals(recipe.getMode())) {
+                continue;
+            }
             if (recipe.matches(this, level)) {
                 return new CurrentRecipe(recipe.getOutput(), recipe.getInputCount(),
                         recipe.getEnergyPerTick(), recipe.getProcessTime(), recipe.getInput2() != null);
@@ -336,6 +342,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
             case EXTRACTOR, MV_EXTRACTOR -> (RecipeType<MachineRecipe>) Registration.EXTRACTOR_RECIPE_TYPE.get();
             case COMPRESSOR, MV_COMPRESSOR -> (RecipeType<MachineRecipe>) Registration.COMPRESSOR_RECIPE_TYPE.get();
             case ELECTRIC_BLAST_FURNACE -> (RecipeType<MachineRecipe>) Registration.BLAST_FURNACE_RECIPE_TYPE.get();
+            case METAL_FORMER -> (RecipeType<MachineRecipe>) Registration.METAL_FORMER_RECIPE_TYPE.get();
             default -> throw new IllegalStateException("No custom recipe type for " + type);
         };
     }
@@ -506,6 +513,17 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
         return batchMode;
     }
 
+    /** Current Metal Former output mode (Plate/Wire/Rod). */
+    public FormMode getFormMode() {
+        return formMode;
+    }
+
+    /** Cycles the Metal Former output mode from the GUI button. */
+    public void cycleFormMode() {
+        formMode = formMode.next();
+        setChanged();
+    }
+
     /** Number of installed upgrades of one kind. */
     public int upgradeCount(UpgradeItem.Kind kind) {
         int count = 0;
@@ -631,6 +649,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
+        formMode = FormMode.byName(tag.getString("FormMode"));
         for (int slot = 0; slot < items.size(); slot++) {
             items.set(slot, ItemStack.EMPTY);
         }
@@ -680,6 +699,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
         }
         tag.put("Items", list);
         tag.putInt("Progress", progress);
+        tag.putString("FormMode", formMode.name());
         tag.putInt("MaxProgress", maxProgress);
         tag.putInt("BurnTime", burnTime);
         tag.putInt("MaxBurnTime", maxBurnTime);

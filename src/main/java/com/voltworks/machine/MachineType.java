@@ -14,7 +14,8 @@ public enum MachineType {
     MV_COMPRESSOR("mv_compressor", 16_000, true, false, VoltageTier.MV, VoltageTier.MV),
     MV_EXTRACTOR("mv_extractor", 16_000, true, false, VoltageTier.MV, VoltageTier.MV),
     MV_ELECTRIC_FURNACE("mv_electric_furnace", 16_000, true, false, VoltageTier.MV, VoltageTier.MV),
-    ELECTRIC_BLAST_FURNACE("electric_blast_furnace", 16_000, true, false, VoltageTier.MV, VoltageTier.MV);
+    ELECTRIC_BLAST_FURNACE("electric_blast_furnace", 16_000, true, false, VoltageTier.MV, VoltageTier.MV),
+    METAL_FORMER("metal_former", 16_000, true, false, VoltageTier.MV, VoltageTier.MV);
 
     private final String blockName;
     private final int capacity;
@@ -133,6 +134,11 @@ public enum MachineType {
     public boolean hasCustomRecipe() {
         return this == MACERATOR || this == EXTRACTOR || this == COMPRESSOR
                 || this == MV_MACERATOR || this == MV_EXTRACTOR || this == MV_COMPRESSOR
-                || this == ELECTRIC_BLAST_FURNACE;
+                || this == ELECTRIC_BLAST_FURNACE || this == METAL_FORMER;
+    }
+
+    /** Machines whose recipe depends on a GUI-selected mode (Metal Former). */
+    public boolean hasFormMode() {
+        return this == METAL_FORMER;
     }
 }

@@ -121,6 +121,7 @@ public final class Registration {
     public static final RegistryObject<Block> MV_EXTRACTOR = machine("mv_extractor", MachineType.MV_EXTRACTOR);
     public static final RegistryObject<Block> MV_ELECTRIC_FURNACE = machine("mv_electric_furnace", MachineType.MV_ELECTRIC_FURNACE);
     public static final RegistryObject<Block> ELECTRIC_BLAST_FURNACE = machine("electric_blast_furnace", MachineType.ELECTRIC_BLAST_FURNACE);
+    public static final RegistryObject<Block> METAL_FORMER = machine("metal_former", MachineType.METAL_FORMER);
 
     // MV materials: ores, alloy blocks, steel casing and the blast-furnace coil column.
     public static final RegistryObject<Block> NICKEL_ORE = block("nickel_ore",
@@ -207,6 +208,15 @@ public final class Registration {
     public static final RegistryObject<Item> CARBON_MESH = item("carbon_mesh", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> CARBON_PLATE = item("carbon_plate", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> GOLD_WIRE = item("gold_wire", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> COPPER_WIRE = item("copper_wire", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> IRON_WIRE = item("iron_wire", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ALUMINUM_WIRE = item("aluminum_wire", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> STEEL_WIRE = item("steel_wire", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> IRON_ROD = item("iron_rod", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> COPPER_ROD = item("copper_rod", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> STEEL_ROD = item("steel_rod", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ALUMINUM_ROD = item("aluminum_rod", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> TITANIUM_ROD = item("titanium_rod", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> ADVANCED_CIRCUIT = item("advanced_circuit", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> STEEL_TURBINE_ROTOR = item("steel_turbine_rotor",
             () -> new Item(new Item.Properties().durability(16_000)));
@@ -249,6 +259,7 @@ public final class Registration {
     public static final RegistryObject<Item> MV_EXTRACTOR_ITEM = blockItem("mv_extractor", MV_EXTRACTOR);
     public static final RegistryObject<Item> MV_ELECTRIC_FURNACE_ITEM = blockItem("mv_electric_furnace", MV_ELECTRIC_FURNACE);
     public static final RegistryObject<Item> ELECTRIC_BLAST_FURNACE_ITEM = blockItem("electric_blast_furnace", ELECTRIC_BLAST_FURNACE);
+    public static final RegistryObject<Item> METAL_FORMER_ITEM = blockItem("metal_former", METAL_FORMER);
 
     public static final RegistryObject<BlockEntityType<MachineBlockEntity>> MACHINE_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("machine", () -> BlockEntityType.Builder.of(MachineBlockEntity::new,
@@ -288,6 +299,10 @@ public final class Registration {
             () -> machineRecipeType("voltworks:blast_furnace"));
     public static final RegistryObject<RecipeSerializer<?>> BLAST_FURNACE_SERIALIZER = RECIPE_SERIALIZERS.register("blast_furnace",
             () -> machineSerializer(BLAST_FURNACE_RECIPE_TYPE));
+    public static final RegistryObject<RecipeType<?>> METAL_FORMER_RECIPE_TYPE = RECIPE_TYPES.register("metal_former",
+            () -> machineRecipeType("voltworks:metal_former"));
+    public static final RegistryObject<RecipeSerializer<?>> METAL_FORMER_SERIALIZER = RECIPE_SERIALIZERS.register("metal_former",
+            () -> machineSerializer(METAL_FORMER_RECIPE_TYPE));
 
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> GELWOOD_TREE_FEATURE = FEATURES.register("gelwood_tree",
             () -> new GelwoodTreeFeature(NoneFeatureConfiguration.CODEC));
@@ -323,14 +338,16 @@ public final class Registration {
                 GENERATOR_ITEM, BATBOX_ITEM, MFE_ITEM, GEOTHERMAL_GENERATOR_ITEM, SOLAR_PANEL_ITEM,
                 ELECTRIC_FURNACE_ITEM, MACERATOR_ITEM, EXTRACTOR_ITEM, COMPRESSOR_ITEM,
                 MV_MACERATOR_ITEM, MV_COMPRESSOR_ITEM, MV_EXTRACTOR_ITEM, MV_ELECTRIC_FURNACE_ITEM,
-                ELECTRIC_BLAST_FURNACE_ITEM,
+                ELECTRIC_BLAST_FURNACE_ITEM, METAL_FORMER_ITEM,
                 OVERCLOCKER_UPGRADE, ENERGY_UPGRADE,
                 NICKEL_ORE_ITEM, DEEPSLATE_NICKEL_ORE_ITEM, ALUMINUM_ORE_ITEM, RAW_NICKEL, RAW_ALUMINUM,
                 NICKEL_DUST, NICKEL_INGOT, NICKEL_PLATE, STEEL_DUST, STEEL_INGOT, STEEL_PLATE,
                 INVAR_DUST, INVAR_INGOT, INVAR_PLATE, ALUMINUM_DUST, ALUMINUM_INGOT, ALUMINUM_PLATE,
                 TITANIUM_DUST, TITANIUM_INGOT, TITANIUM_PLATE,
+                IRON_ROD, COPPER_ROD, STEEL_ROD, ALUMINUM_ROD, TITANIUM_ROD,
                 STEEL_BLOCK_ITEM, ALUMINUM_BLOCK_ITEM, MV_MACHINE_CASING_ITEM, CUPRONICKEL_HEATING_COIL_ITEM,
-                CARBON_FIBER, CARBON_MESH, CARBON_PLATE, GOLD_WIRE, ADVANCED_CIRCUIT,
+                CARBON_FIBER, CARBON_MESH, CARBON_PLATE, GOLD_WIRE,
+                COPPER_WIRE, IRON_WIRE, ALUMINUM_WIRE, STEEL_WIRE, ADVANCED_CIRCUIT,
                 STEEL_TURBINE_ROTOR, TITANIUM_CARBON_TURBINE_ROTOR,
                 WRENCH, TREE_TAP, WIRE_CUTTERS, SOFT_MALLET,
                 MINING_DRILL, DIAMOND_DRILL, CHAINSAW, MULTI_TOOL,

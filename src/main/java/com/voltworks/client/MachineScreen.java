@@ -2,6 +2,7 @@ package com.voltworks.client;
 
 import com.voltworks.VoltWorks;
 import com.voltworks.machine.BatchSmelting;
+import com.voltworks.machine.FormMode;
 import com.voltworks.machine.MachineType;
 import com.voltworks.menu.MachineMenu;
 import net.minecraft.client.gui.GuiGraphics;
@@ -54,14 +55,21 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             int progressWidth = Math.max(0, Math.min(22, menu.getProgress() * 22 / menu.getMaxProgress()));
             graphics.blit(texture, x + 52, y + 35, 176, 0, progressWidth, 16, 256, 256);
         }
-        if (menu.getMachineType().hasBatch()) {
-            boolean hovered = isBatchButtonAt(mouseX, mouseY);
+        MachineType type = menu.getMachineType();
+        boolean formButton = type.hasFormMode();
+        if (type.hasBatch() || formButton) {
+            boolean mv = type.isMV();
+            boolean hovered = formButton ? isFormButtonAt(mouseX, mouseY) : isBatchButtonAt(mouseX, mouseY);
+            int fillHover = mv ? 0xFF7A5424 : 0xFF3E5A66;
+            int fillIdle = mv ? 0xFF5E4218 : 0xFF2E4A5C;
+            int outline = mv ? 0xFFD98A33 : 0xFF78909A;
+            int textColor = mv ? 0xF0D8A8 : 0xD4E5D8;
             graphics.fill(x + BUTTON_X, y + BUTTON_Y, x + BUTTON_X + BUTTON_WIDTH,
-                    y + BUTTON_Y + BUTTON_HEIGHT, hovered ? 0xFF3E5A66 : 0xFF2E4A5C);
-            graphics.renderOutline(x + BUTTON_X, y + BUTTON_Y, BUTTON_WIDTH, BUTTON_HEIGHT, 0xFF78909A);
-            String label = batchLabel();
+                    y + BUTTON_Y + BUTTON_HEIGHT, hovered ? fillHover : fillIdle);
+            graphics.renderOutline(x + BUTTON_X, y + BUTTON_Y, BUTTON_WIDTH, BUTTON_HEIGHT, outline);
+            String label = formButton ? formLabel() : batchLabel();
             graphics.drawString(font, label, x + BUTTON_X + (BUTTON_WIDTH - font.width(label)) / 2,
-                    y + BUTTON_Y + 3, 0xD4E5D8, false);
+                    y + BUTTON_Y + 3, textColor, false);
         }
     }
 
@@ -73,8 +81,23 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         return label.getString();
     }
 
+    private String formLabel() {
+        return Component.translatable("gui.voltworks.form." + FormMode.byOrdinal(menu.getFormMode()).key)
+                .getString();
+    }
+
     private boolean isBatchButtonAt(double mouseX, double mouseY) {
         if (!menu.getMachineType().hasBatch()) {
+            return false;
+        }
+        int x = (width - imageWidth) / 2;
+        int y = (height - imageHeight) / 2;
+        return mouseX >= x + BUTTON_X && mouseX < x + BUTTON_X + BUTTON_WIDTH
+                && mouseY >= y + BUTTON_Y && mouseY < y + BUTTON_Y + BUTTON_HEIGHT;
+    }
+
+    private boolean isFormButtonAt(double mouseX, double mouseY) {
+        if (!menu.getMachineType().hasFormMode()) {
             return false;
         }
         int x = (width - imageWidth) / 2;
@@ -91,6 +114,12 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             }
             return true;
         }
+        if (button == 0 && isFormButtonAt(mouseX, mouseY)) {
+            if (minecraft != null && minecraft.gameMode != null) {
+                minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 1);
+            }
+            return true;
+        }
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
@@ -100,6 +129,12 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             graphics.renderComponentTooltip(font, List.of(
                     Component.translatable("gui.voltworks.batch.tooltip"),
                     Component.translatable("gui.voltworks.batch.tooltip2")), mouseX, mouseY);
+            return;
+        }
+        if (isFormButtonAt(mouseX, mouseY)) {
+            graphics.renderComponentTooltip(font, List.of(
+                    Component.translatable("gui.voltworks.form.tooltip"),
+                    Component.translatable("gui.voltworks.form.tooltip2")), mouseX, mouseY);
             return;
         }
         super.renderTooltip(graphics, mouseX, mouseY);

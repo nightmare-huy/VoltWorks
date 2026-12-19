@@ -27,7 +27,8 @@ public final class MachineRecipeSerializer implements RecipeSerializer<MachineRe
         int inputCount = GsonHelper.getAsInt(json, "input_count", 1);
         int energy = GsonHelper.getAsInt(json, "energy", 8);
         int time = GsonHelper.getAsInt(json, "time", 200);
-        return new MachineRecipe(id, typeSupplier.get(), this, input, inputCount, input2, output, energy, time);
+        String mode = GsonHelper.getAsString(json, "mode", "");
+        return new MachineRecipe(id, typeSupplier.get(), this, input, inputCount, input2, output, energy, time, mode);
     }
 
     @Override
@@ -38,7 +39,8 @@ public final class MachineRecipeSerializer implements RecipeSerializer<MachineRe
         ItemStack output = buffer.readItem();
         int energy = buffer.readVarInt();
         int time = buffer.readVarInt();
-        return new MachineRecipe(id, typeSupplier.get(), this, input, inputCount, input2, output, energy, time);
+        String mode = buffer.readUtf();
+        return new MachineRecipe(id, typeSupplier.get(), this, input, inputCount, input2, output, energy, time, mode);
     }
 
     @Override
@@ -52,5 +54,6 @@ public final class MachineRecipeSerializer implements RecipeSerializer<MachineRe
         buffer.writeItem(recipe.getOutput());
         buffer.writeVarInt(recipe.getEnergyPerTick());
         buffer.writeVarInt(recipe.getProcessTime());
+        buffer.writeUtf(recipe.getMode());
     }
 }

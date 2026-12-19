@@ -1,0 +1,13 @@
+{
+  "type": "voltworks:metal_former",
+  "input": {
+    "item": "voltworks:invar_ingot"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:invar_plate"
+  },
+  "energy": 8,
+  "time": 120,
+  "mode": "plate"
+}

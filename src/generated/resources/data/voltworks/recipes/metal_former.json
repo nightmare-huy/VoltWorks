@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SCS",
+    "AMA",
+    "CLC"
+  ],
+  "key": {
+    "S": {
+      "item": "voltworks:steel_plate"
+    },
+    "C": {
+      "item": "voltworks:copper_cable"
+    },
+    "A": {
+      "item": "voltworks:advanced_circuit"
+    },
+    "M": {
+      "item": "voltworks:mv_machine_casing"
+    },
+    "L": {
+      "item": "voltworks:compressor"
+    }
+  },
+  "result": {
+    "item": "voltworks:metal_former"
+  }
+}
