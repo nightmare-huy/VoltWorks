@@ -1249,6 +1249,15 @@ public class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEnti
         return lit;
     }
 
+    /** GameTest diagnostics: one line of boiler burn state. */
+    public String debugBurn() {
+        return "type=" + type + " lit=" + lit + " burn=" + burnTime
+                + " water=" + (tanks.length > 0 ? tanks[0].getFluidAmount() : -1)
+                + " steam=" + (tanks.length > 1 ? tanks[1].getFluidAmount() : -1)
+                + " fuel=" + (items.isEmpty() ? "<none>" : items.get(FUEL_SLOT))
+                + " suspended=" + suspended;
+    }
+
     public Component getDisplayName() {
         return Component.translatable(getBlockState().getBlock().getDescriptionId());
     }

@@ -340,7 +340,8 @@ public final class VoltWorksGameTests {
         helper.runAfterDelay(120, () -> {
             MachineBlockEntity turbine = machine(helper, controller);
             check(helper, turbine.isFormed(), "Large Steam Turbine shell did not form");
-            check(helper, boiler.isLit(), "Bronze Boiler did not light with coal and water");
+            check(helper, boiler.isLit(), "Bronze Boiler did not light with coal and water; "
+                    + boiler.debugBurn());
             check(helper, turbine.getStoredVU() > 0,
                     "Steam never reached the turbine through the hatch; VU="
                             + turbine.getStoredVU());
