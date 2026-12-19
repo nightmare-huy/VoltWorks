@@ -3,7 +3,11 @@ package com.voltworks.gametest;
 import com.voltworks.VoltWorks;
 import com.voltworks.energy.VUData;
 import com.voltworks.energy.VoltageTier;
+import com.voltworks.block.CableBlock;
+import com.voltworks.energy.VUCapability;
 import com.voltworks.item.WrenchItem;
+import com.voltworks.network.CableBlockEntity;
+import com.voltworks.network.VoltNetworkManager;
 import com.voltworks.machine.MachineBlockEntity;
 import com.voltworks.registration.Registration;
 import net.minecraft.core.BlockPos;
@@ -23,6 +27,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
+
+import java.util.List;
 
 /** Server-side integration tests executed by runGameTestServer in a real world. */
 @GameTestHolder(VoltWorks.MOD_ID)
@@ -53,11 +59,26 @@ public final class VoltWorksGameTests {
             MachineBlockEntity batBox = machine(helper, batBoxPos);
             MachineBlockEntity macerator = machine(helper, machinePos);
             check(helper, generator.isLit(), "Coal did not light the solid fuel generator");
-            check(helper, macerator.getStoredVU() > 0,
-                    "VU did not travel Generator -> cables -> BatBox -> Macerator"
-                            + " [gen=" + generator.getStoredVU()
-                            + " batbox=" + batBox.getStoredVU()
-                            + " macerator=" + macerator.getStoredVU() + "]");
+            if (macerator.getStoredVU() <= 0) {
+                StringBuilder diag = new StringBuilder();
+                for (BlockPos cable : List.of(firstCable, secondCable, thirdCable)) {
+                    diag.append(cable).append('{');
+                    for (Direction dir : Direction.values()) {
+                        diag.append(dir.getSerializedName().charAt(0))
+                                .append(CableBlock.conductsTowards(helper.getLevel(), cable, dir) ? '+' : '-');
+                    }
+                    diag.append(helper.getBlockEntity(cable) instanceof CableBlockEntity ? "}be " : "}NOBE ");
+                }
+                diag.append(VoltNetworkManager.debugSummary(helper.getLevel()));
+                diag.append(" genCap=").append(generator
+                        .getCapability(VUCapability.VU_STORAGE, Direction.EAST).isPresent());
+                check(helper, false,
+                        "VU did not travel Generator -> cables -> BatBox -> Macerator"
+                                + " [gen=" + generator.getStoredVU()
+                                + " batbox=" + batBox.getStoredVU()
+                                + " macerator=" + macerator.getStoredVU()
+                                + "] " + diag);
+            }
             check(helper, batBox.getStoredVU() + macerator.getStoredVU() > 0,
                     "The LV network lost all transferred energy");
             helper.succeed();

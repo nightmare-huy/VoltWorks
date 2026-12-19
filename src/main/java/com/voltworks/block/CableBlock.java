@@ -227,6 +227,17 @@ public final class CableBlock extends BaseEntityBlock {
     }
 
     @Override
+    public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
+        super.onPlace(state, level, pos, oldState, isMoving);
+        // Register the freshly placed cable immediately. onLoad can run while
+        // the entity still reports a null level, and a silently skipped
+        // registration leaves the network empty with no log line at all.
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof CableBlockEntity cable) {
+            VoltNetworkManager.register(cable);
+        }
+    }
+
+    @Override
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
                                 BlockPos fromPos, boolean isMoving) {
         super.neighborChanged(state, level, pos, block, fromPos, isMoving);

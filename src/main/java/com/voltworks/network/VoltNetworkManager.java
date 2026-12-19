@@ -77,6 +77,25 @@ public final class VoltNetworkManager {
         return STATES.computeIfAbsent(level, NetworkState::new);
     }
 
+    /** One-line topology dump for GameTest failure messages. */
+    public static String debugSummary(Level level) {
+        NetworkState state = STATES.get(level);
+        if (state == null) {
+            return "net[unregistered]";
+        }
+        StringBuilder summary = new StringBuilder("net[cables=").append(state.cables.size())
+                .append(" dirty=").append(state.dirty);
+        for (java.util.Set<BlockPos> component : state.networks) {
+            summary.append(" comp=").append(component.size());
+        }
+        summary.append(']');
+        for (java.util.Map.Entry<BlockPos, CableBlockEntity> entry : state.cables.entrySet()) {
+            summary.append(' ').append(entry.getKey())
+                    .append(entry.getValue().isRemoved() ? "X" : "ok");
+        }
+        return summary.toString();
+    }
+
     private static final class NetworkState {
         private final Level level;
         private final Map<BlockPos, CableBlockEntity> cables = new HashMap<>();
