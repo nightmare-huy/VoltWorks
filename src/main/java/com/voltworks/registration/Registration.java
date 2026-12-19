@@ -322,8 +322,12 @@ public final class Registration {
 
     public static final RegistryObject<BlockEntityType<MachineBlockEntity>> MACHINE_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("machine", () -> BlockEntityType.Builder.of(MachineBlockEntity::new,
-                    GENERATOR.get(), BATBOX.get(), ELECTRIC_FURNACE.get(), MACERATOR.get(), EXTRACTOR.get(),
-                    COMPRESSOR.get()).build(null));
+                    GENERATOR.get(), BATBOX.get(), MFE.get(),
+                    ELECTRIC_FURNACE.get(), MACERATOR.get(), EXTRACTOR.get(), COMPRESSOR.get(),
+                    MV_MACERATOR.get(), MV_COMPRESSOR.get(), MV_EXTRACTOR.get(),
+                    MV_ELECTRIC_FURNACE.get(), ELECTRIC_BLAST_FURNACE.get(), METAL_FORMER.get(),
+                    BRONZE_BOILER.get(), STEEL_BOILER.get(), ELECTROLYZER.get(),
+                    CENTRIFUGE.get()).build(null));
     public static final RegistryObject<BlockEntityType<MultiblockControllerBlockEntity>> MULTIBLOCK_CONTROLLER_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("multiblock_controller", () -> BlockEntityType.Builder
                     .of(MultiblockControllerBlockEntity::new,

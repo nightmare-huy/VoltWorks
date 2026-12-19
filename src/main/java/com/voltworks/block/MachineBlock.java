@@ -74,14 +74,10 @@ public class MachineBlock extends BaseEntityBlock {
         return new MachineBlockEntity(pos, state);
     }
 
-    /** GameTest diagnostics: how often the ticker was resolved for this block. */
-    public int tickerQueries;
-
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
-        tickerQueries++;
         if (level.isClientSide) {
             return null;
         }

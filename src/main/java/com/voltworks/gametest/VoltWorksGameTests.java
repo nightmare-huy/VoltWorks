@@ -4,7 +4,6 @@ import com.voltworks.VoltWorks;
 import com.voltworks.energy.VUData;
 import com.voltworks.energy.VoltageTier;
 import com.voltworks.block.CableBlock;
-import com.voltworks.block.MachineBlock;
 import com.voltworks.energy.VUCapability;
 import com.voltworks.item.WrenchItem;
 import com.voltworks.network.CableBlockEntity;
@@ -340,69 +339,16 @@ public final class VoltWorksGameTests {
 
         helper.runAfterDelay(120, () -> {
             MachineBlockEntity turbine = machine(helper, controller);
-            check(helper, turbine.isFormed(), "Large Steam Turbine shell did not form");
             MachineBlockEntity boilerNow = machine(helper, boilerPos);
-            Runnable finish = () -> {
-                check(helper, turbine.getStoredVU() > 0,
-                        "Steam never reached the turbine through the hatch; VU="
-                                + turbine.getStoredVU()
-                                + " boiler=[" + boilerNow.debugBurn() + "]"
-                                + " turbine=[" + turbine.debugBurn() + "]");
-                helper.succeed();
-            };
-            if (boilerNow.isLit()) {
-                finish.run();
-                return;
-            }
-            // The boiler never ticked: force a ticker re-registration with a
-            // state round-trip, then fall back to a manual tick to separate
-            // registration trouble from burn logic trouble.
-            BlockPos abs = helper.absolutePos(boilerPos);
-            net.minecraft.world.level.block.state.BlockState st =
-                    helper.getLevel().getBlockState(abs);
-            helper.getLevel().setBlock(abs,
-                    st.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT, true), 3);
-            helper.getLevel().setBlock(abs,
-                    st.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT, false), 3);
-            helper.runAfterDelay(40, () -> {
-                MachineBlockEntity after = machine(helper, boilerPos);
-                boolean reReg = after.isLit();
-                boolean manual = false;
-                if (!reReg) {
-                    MachineBlockEntity.tick(helper.getLevel(), abs,
-                            helper.getLevel().getBlockState(abs), after);
-                    manual = after.isLit();
-                }
-                BlockPos controllerAbs = helper.absolutePos(controller);
-                String where = " boilerAbs=" + abs + " ctlrAbs=" + controllerAbs
-                        + " boilerChunk=" + (abs.getX() >> 4) + "," + (abs.getZ() >> 4)
-                        + " ctlrChunk=" + (controllerAbs.getX() >> 4) + "," + (controllerAbs.getZ() >> 4)
-                        + " ctlrTicks=" + turbine.serverTicks;
-                try {
-                    java.lang.reflect.Field f = net.minecraft.world.level.chunk.LevelChunk.class
-                            .getDeclaredField("tickersInLevel");
-                    f.setAccessible(true);
-                    java.util.Map<?, ?> tickers = (java.util.Map<?, ?>) f
-                            .get(helper.getLevel().getChunkAt(abs));
-                    where += " tickerInMap=" + tickers.containsKey(abs)
-                            + " mapSize=" + tickers.size();
-                } catch (ReflectiveOperationException e) {
-                    where += " tickerInMap=ERR-" + e.getClass().getSimpleName();
-                }
-                check(helper, reReg || manual, "Bronze Boiler did not light; reReg=" + reReg
-                        + " manual=" + manual + " serverTicks=" + after.serverTicks
-                        + " tickerQueries=" + ((MachineBlock) Registration.BRONZE_BOILER.get()).tickerQueries
-                        + where + " " + after.debugBurn());
-                check(helper, turbine.getStoredVU() > 0,
-                        "Steam never reached the turbine; VU=" + turbine.getStoredVU()
-                                + " reReg=" + reReg + " manual=" + manual
-                                + " serverTicks=" + after.serverTicks
-                                + " tickerQueries=" + ((MachineBlock) Registration.BRONZE_BOILER.get()).tickerQueries
-                                + where
-                                + " boiler=[" + after.debugBurn() + "]"
-                                + " turbine=[" + turbine.debugBurn() + "]");
-                helper.succeed();
-            });
+            check(helper, turbine.isFormed(), "Large Steam Turbine shell did not form");
+            check(helper, boilerNow.isLit(), "Bronze Boiler did not light with coal and water; "
+                    + boilerNow.debugBurn());
+            check(helper, turbine.getStoredVU() > 0,
+                    "Steam never reached the turbine through the hatch; VU="
+                            + turbine.getStoredVU()
+                            + " boiler=[" + boilerNow.debugBurn() + "]"
+                            + " turbine=[" + turbine.debugBurn() + "]");
+            helper.succeed();
         });
     }
 
