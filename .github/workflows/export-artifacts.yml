@@ -8,6 +8,9 @@ name: Export artifacts to repo
 # so this commit never starts a run loop.
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'ci-artifacts/.trigger'
 
 permissions:
   contents: write
