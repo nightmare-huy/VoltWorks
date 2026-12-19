@@ -17,7 +17,9 @@ public enum MachineType {
     ELECTRIC_BLAST_FURNACE("electric_blast_furnace", 16_000, true, false, VoltageTier.MV, VoltageTier.MV),
     METAL_FORMER("metal_former", 16_000, true, false, VoltageTier.MV, VoltageTier.MV),
     BRONZE_BOILER("bronze_boiler", 0, false, false),
-    STEEL_BOILER("steel_boiler", 0, false, false, VoltageTier.MV, VoltageTier.MV);
+    STEEL_BOILER("steel_boiler", 0, false, false, VoltageTier.MV, VoltageTier.MV),
+    ELECTROLYZER("electrolyzer", 16_000, true, false, VoltageTier.MV, VoltageTier.MV),
+    CENTRIFUGE("centrifuge", 16_000, true, false, VoltageTier.MV, VoltageTier.MV);
 
     private final String blockName;
     private final int capacity;
@@ -94,6 +96,11 @@ public enum MachineType {
         return this == BRONZE_BOILER || this == STEEL_BOILER;
     }
 
+    /** Machines piped with water on the sides and fluid output on the front. */
+    public boolean isFluidMachine() {
+        return isBoiler() || this == ELECTROLYZER;
+    }
+
     /** Whether this type runs on the MV tier (128 VU/t in and out). */
     public boolean isMV() {
         return inputTier.ordinal() > VoltageTier.LV.ordinal()
@@ -112,6 +119,10 @@ public enum MachineType {
         if (isBoiler()) {
             return 1;
         }
+        if (this == ELECTROLYZER) {
+            // Fluid-only machine: tanks instead of item slots, upgrades only.
+            return 0;
+        }
         return isGenerator() || isBatteryBox() ? 2 : 3;
     }
 
@@ -128,6 +139,9 @@ public enum MachineType {
     public int getUpgradeSlotStart() {
         if (isBoiler()) {
             return 1;
+        }
+        if (this == ELECTROLYZER) {
+            return 0;
         }
         return isMfe() ? 2 : 3;
     }
@@ -150,7 +164,7 @@ public enum MachineType {
     public boolean hasCustomRecipe() {
         return this == MACERATOR || this == EXTRACTOR || this == COMPRESSOR
                 || this == MV_MACERATOR || this == MV_EXTRACTOR || this == MV_COMPRESSOR
-                || this == ELECTRIC_BLAST_FURNACE || this == METAL_FORMER;
+                || this == ELECTRIC_BLAST_FURNACE || this == METAL_FORMER || this == CENTRIFUGE;
     }
 
     /** Machines whose recipe depends on a GUI-selected mode (Metal Former). */
@@ -158,15 +172,22 @@ public enum MachineType {
         return this == METAL_FORMER;
     }
 
-    /** Fluid tanks exposed by this machine (boilers: water + steam). */
+    /** Fluid tanks exposed by this machine (boilers: water + steam;
+     * electrolyzer: water + hydrogen + oxygen). */
     public int getTankCount() {
-        return isBoiler() ? 2 : 0;
+        if (isBoiler()) {
+            return 2;
+        }
+        return this == ELECTROLYZER ? 3 : 0;
     }
 
-    /** Static tank size; index0 is always the water tank on a boiler. */
+    /** Static tank size; index0 is always the water tank. */
     public int getTankCapacity(int index) {
-        if (!isBoiler() || index < 0 || index >= getTankCount()) {
+        if (index < 0 || index >= getTankCount()) {
             return 0;
+        }
+        if (this == ELECTROLYZER) {
+            return index == 0 ? 4_000 : 8_000;
         }
         if (index == 0) {
             return 4_000;

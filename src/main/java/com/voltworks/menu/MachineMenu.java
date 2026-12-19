@@ -60,7 +60,7 @@ public class MachineMenu extends AbstractContainerMenu {
         } else if (type.isBoiler()) {
             // Fuel only: water and steam live in tanks, not item slots.
             addSlot(new MachineSlot(container, 0, 26, 35, 0));
-        } else {
+        } else if (type.getMachineSlots() == 3) {
             addSlot(new MachineSlot(container, 0, 26, 35, 0));
             addSlot(new MachineSlot(container, 1, 116, 35, 1));
             addSlot(new MachineSlot(container, 2, 71, 62, 2));

@@ -1,0 +1,13 @@
+{
+  "type": "voltworks:centrifuge",
+  "input": {
+    "item": "minecraft:raw_copper"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:copper_dust",
+    "count": 3
+  },
+  "energy": 16,
+  "time": 240
+}

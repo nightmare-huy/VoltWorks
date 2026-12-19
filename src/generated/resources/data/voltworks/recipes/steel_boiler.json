@@ -15,6 +15,9 @@
     "A": {
       "item": "voltworks:advanced_circuit"
     },
+    "M": {
+      "item": "voltworks:mv_machine_casing"
+    },
     "L": {
       "item": "voltworks:bronze_boiler"
     }

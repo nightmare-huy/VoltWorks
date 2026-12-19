@@ -100,6 +100,42 @@
         }
       }
     },
+    "assets/voltworks/blockstates/centrifuge.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/centrifuge_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/centrifuge_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/centrifuge_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/centrifuge_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/centrifuge_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/centrifuge_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/centrifuge_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/centrifuge_front_on",
+          "y": 270
+        }
+      }
+    },
     "assets/voltworks/blockstates/coal_block.json": {
       "variants": {
         "": {
@@ -289,6 +325,42 @@
         },
         "facing=west,lit=true": {
           "model": "voltworks:block/electric_furnace_front_on",
+          "y": 270
+        }
+      }
+    },
+    "assets/voltworks/blockstates/electrolyzer.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/electrolyzer_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/electrolyzer_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/electrolyzer_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/electrolyzer_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/electrolyzer_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/electrolyzer_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/electrolyzer_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/electrolyzer_front_on",
           "y": 270
         }
       }
@@ -986,6 +1058,7 @@
       "block.voltworks.carbon_fiber": "Carbon Fiber",
       "block.voltworks.carbon_mesh": "Carbon Mesh",
       "block.voltworks.carbon_plate": "Carbon Plate",
+      "block.voltworks.centrifuge": "Centrifuge",
       "block.voltworks.chainsaw": "Electric Chainsaw",
       "block.voltworks.coal_block": "Block of Coal",
       "block.voltworks.coal_dust": "Coal Dust",
@@ -1001,6 +1074,7 @@
       "block.voltworks.diamond_drill": "Diamond Drill",
       "block.voltworks.electric_blast_furnace": "Electric Blast Furnace",
       "block.voltworks.electric_furnace": "Electric Furnace",
+      "block.voltworks.electrolyzer": "Electrolyzer",
       "block.voltworks.electronic_circuit": "Electronic Circuit",
       "block.voltworks.energy_upgrade": "Energy Storage Upgrade",
       "block.voltworks.extractor": "Extractor",
@@ -1136,6 +1210,7 @@
       "item.voltworks.carbon_fiber": "Carbon Fiber",
       "item.voltworks.carbon_mesh": "Carbon Mesh",
       "item.voltworks.carbon_plate": "Carbon Plate",
+      "item.voltworks.centrifuge": "Centrifuge",
       "item.voltworks.chainsaw": "Electric Chainsaw",
       "item.voltworks.coal_block": "Block of Coal",
       "item.voltworks.coal_dust": "Coal Dust",
@@ -1151,6 +1226,7 @@
       "item.voltworks.diamond_drill": "Diamond Drill",
       "item.voltworks.electric_blast_furnace": "Electric Blast Furnace",
       "item.voltworks.electric_furnace": "Electric Furnace",
+      "item.voltworks.electrolyzer": "Electrolyzer",
       "item.voltworks.electronic_circuit": "Electronic Circuit",
       "item.voltworks.energy_upgrade": "Energy Storage Upgrade",
       "item.voltworks.extractor": "Extractor",
@@ -1275,6 +1351,7 @@
       "block.voltworks.carbon_fiber": "Углеродное волокно",
       "block.voltworks.carbon_mesh": "Углеродная сетка",
       "block.voltworks.carbon_plate": "Углеродная пластина",
+      "block.voltworks.centrifuge": "Центрифуга",
       "block.voltworks.chainsaw": "Электропила",
       "block.voltworks.coal_block": "Блок угля",
       "block.voltworks.coal_dust": "Угольная пыль",
@@ -1290,6 +1367,7 @@
       "block.voltworks.diamond_drill": "Алмазный бур",
       "block.voltworks.electric_blast_furnace": "Электродоменная печь",
       "block.voltworks.electric_furnace": "Электропечь",
+      "block.voltworks.electrolyzer": "Электролизёр",
       "block.voltworks.electronic_circuit": "Электросхема",
       "block.voltworks.energy_upgrade": "Энергоапгрейд",
       "block.voltworks.extractor": "Экстрактор",
@@ -1425,6 +1503,7 @@
       "item.voltworks.carbon_fiber": "Углеродное волокно",
       "item.voltworks.carbon_mesh": "Углеродная сетка",
       "item.voltworks.carbon_plate": "Углеродная пластина",
+      "item.voltworks.centrifuge": "Центрифуга",
       "item.voltworks.chainsaw": "Электропила",
       "item.voltworks.coal_block": "Блок угля",
       "item.voltworks.coal_dust": "Угольная пыль",
@@ -1440,6 +1519,7 @@
       "item.voltworks.diamond_drill": "Алмазный бур",
       "item.voltworks.electric_blast_furnace": "Электродоменная печь",
       "item.voltworks.electric_furnace": "Электропечь",
+      "item.voltworks.electrolyzer": "Электролизёр",
       "item.voltworks.electronic_circuit": "Электросхема",
       "item.voltworks.energy_upgrade": "Энергоапгрейд",
       "item.voltworks.extractor": "Экстрактор",
@@ -1611,6 +1691,30 @@
         "east": "voltworks:block/machine_side",
         "north": "voltworks:block/bronze_boiler_front_on",
         "particle": "voltworks:block/bronze_boiler_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/centrifuge_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/centrifuge_front_off",
+        "particle": "voltworks:block/centrifuge_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/centrifuge_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/centrifuge_front_on",
+        "particle": "voltworks:block/centrifuge_front_on",
         "south": "voltworks:block/machine_side",
         "up": "voltworks:block/machine_top",
         "west": "voltworks:block/machine_side"
@@ -1986,6 +2090,30 @@
         "east": "voltworks:block/machine_side",
         "north": "voltworks:block/electric_furnace_front_on",
         "particle": "voltworks:block/electric_furnace_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/electrolyzer_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/electrolyzer_front_off",
+        "particle": "voltworks:block/electrolyzer_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/electrolyzer_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/electrolyzer_front_on",
+        "particle": "voltworks:block/electrolyzer_front_on",
         "south": "voltworks:block/machine_side",
         "up": "voltworks:block/machine_top",
         "west": "voltworks:block/machine_side"
@@ -3451,6 +3579,10 @@
         "layer0": "voltworks:item/carbon_plate"
       }
     },
+    "assets/voltworks/models/item/centrifuge.json": {
+      "parent": "voltworks:block/centrifuge_front_off",
+      "textures": {}
+    },
     "assets/voltworks/models/item/chainsaw.json": {
       "parent": "minecraft:item/generated",
       "textures": {
@@ -3523,6 +3655,10 @@
     },
     "assets/voltworks/models/item/electric_furnace.json": {
       "parent": "voltworks:block/electric_furnace_front_off",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/electrolyzer.json": {
+      "parent": "voltworks:block/electrolyzer_front_off",
       "textures": {}
     },
     "assets/voltworks/models/item/electronic_circuit.json": {
@@ -4258,6 +4394,25 @@
       ],
       "type": "minecraft:block"
     },
+    "data/voltworks/loot_tables/blocks/centrifuge.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:centrifuge",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
     "data/voltworks/loot_tables/blocks/coal_block.json": {
       "pools": [
         {
@@ -4402,6 +4557,25 @@
           "entries": [
             {
               "name": "voltworks:basic_machine_casing",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/electrolyzer.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:electrolyzer",
               "type": "minecraft:item"
             }
           ],
@@ -5060,6 +5234,112 @@
       },
       "type": "minecraft:crafting_shaped"
     },
+    "data/voltworks/recipes/centrifuge.json": {
+      "key": {
+        "A": {
+          "item": "voltworks:advanced_circuit"
+        },
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "L": {
+          "item": "voltworks:mv_macerator"
+        },
+        "M": {
+          "item": "voltworks:mv_machine_casing"
+        },
+        "S": {
+          "item": "voltworks:steel_plate"
+        }
+      },
+      "pattern": [
+        "SCS",
+        "AMA",
+        "CLC"
+      ],
+      "result": {
+        "item": "voltworks:centrifuge"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/centrifuge/minecraft_raw_copper_to_copper_dust.json": {
+      "energy": 16,
+      "input": {
+        "item": "minecraft:raw_copper"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 3,
+        "item": "voltworks:copper_dust"
+      },
+      "time": 240,
+      "type": "voltworks:centrifuge"
+    },
+    "data/voltworks/recipes/centrifuge/minecraft_raw_gold_to_gold_dust.json": {
+      "energy": 16,
+      "input": {
+        "item": "minecraft:raw_gold"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 3,
+        "item": "voltworks:gold_dust"
+      },
+      "time": 240,
+      "type": "voltworks:centrifuge"
+    },
+    "data/voltworks/recipes/centrifuge/minecraft_raw_iron_to_iron_dust.json": {
+      "energy": 16,
+      "input": {
+        "item": "minecraft:raw_iron"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 3,
+        "item": "voltworks:iron_dust"
+      },
+      "time": 240,
+      "type": "voltworks:centrifuge"
+    },
+    "data/voltworks/recipes/centrifuge/voltworks_raw_aluminum_to_aluminum_dust.json": {
+      "energy": 16,
+      "input": {
+        "item": "voltworks:raw_aluminum"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 3,
+        "item": "voltworks:aluminum_dust"
+      },
+      "time": 240,
+      "type": "voltworks:centrifuge"
+    },
+    "data/voltworks/recipes/centrifuge/voltworks_raw_nickel_to_nickel_dust.json": {
+      "energy": 16,
+      "input": {
+        "item": "voltworks:raw_nickel"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 3,
+        "item": "voltworks:nickel_dust"
+      },
+      "time": 240,
+      "type": "voltworks:centrifuge"
+    },
+    "data/voltworks/recipes/centrifuge/voltworks_raw_tin_to_tin_dust.json": {
+      "energy": 16,
+      "input": {
+        "item": "voltworks:raw_tin"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 3,
+        "item": "voltworks:tin_dust"
+      },
+      "time": 240,
+      "type": "voltworks:centrifuge"
+    },
     "data/voltworks/recipes/chainsaw.json": {
       "key": {
         "C": {
@@ -5443,6 +5723,34 @@
       ],
       "result": {
         "item": "voltworks:electric_furnace"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/electrolyzer.json": {
+      "key": {
+        "A": {
+          "item": "voltworks:advanced_circuit"
+        },
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "L": {
+          "item": "voltworks:bronze_boiler"
+        },
+        "M": {
+          "item": "voltworks:mv_machine_casing"
+        },
+        "S": {
+          "item": "voltworks:steel_plate"
+        }
+      },
+      "pattern": [
+        "SCS",
+        "AMA",
+        "CLC"
+      ],
+      "result": {
+        "item": "voltworks:electrolyzer"
       },
       "type": "minecraft:crafting_shaped"
     },
@@ -6692,6 +7000,9 @@
         },
         "L": {
           "item": "voltworks:bronze_boiler"
+        },
+        "M": {
+          "item": "voltworks:mv_machine_casing"
         },
         "S": {
           "item": "voltworks:steel_plate"

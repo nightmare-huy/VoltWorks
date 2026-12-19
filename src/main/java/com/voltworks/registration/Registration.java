@@ -127,6 +127,8 @@ public final class Registration {
     public static final RegistryObject<Block> METAL_FORMER = machine("metal_former", MachineType.METAL_FORMER);
     public static final RegistryObject<Block> BRONZE_BOILER = machine("bronze_boiler", MachineType.BRONZE_BOILER);
     public static final RegistryObject<Block> STEEL_BOILER = machine("steel_boiler", MachineType.STEEL_BOILER);
+    public static final RegistryObject<Block> ELECTROLYZER = machine("electrolyzer", MachineType.ELECTROLYZER);
+    public static final RegistryObject<Block> CENTRIFUGE = machine("centrifuge", MachineType.CENTRIFUGE);
 
     // Liquid rubber fluid block: the only VoltWorks fluid that exists in the world.
     public static final RegistryObject<LiquidBlock> LIQUID_RUBBER_BLOCK = BLOCKS.register("liquid_rubber",
@@ -277,6 +279,8 @@ public final class Registration {
     public static final RegistryObject<Item> METAL_FORMER_ITEM = blockItem("metal_former", METAL_FORMER);
     public static final RegistryObject<Item> BRONZE_BOILER_ITEM = blockItem("bronze_boiler", BRONZE_BOILER);
     public static final RegistryObject<Item> STEEL_BOILER_ITEM = blockItem("steel_boiler", STEEL_BOILER);
+    public static final RegistryObject<Item> ELECTROLYZER_ITEM = blockItem("electrolyzer", ELECTROLYZER);
+    public static final RegistryObject<Item> CENTRIFUGE_ITEM = blockItem("centrifuge", CENTRIFUGE);
 
     public static final RegistryObject<BlockEntityType<MachineBlockEntity>> MACHINE_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("machine", () -> BlockEntityType.Builder.of(MachineBlockEntity::new,
@@ -316,8 +320,12 @@ public final class Registration {
             () -> machineRecipeType("voltworks:blast_furnace"));
     public static final RegistryObject<RecipeSerializer<?>> BLAST_FURNACE_SERIALIZER = RECIPE_SERIALIZERS.register("blast_furnace",
             () -> machineSerializer(BLAST_FURNACE_RECIPE_TYPE));
+    public static final RegistryObject<RecipeType<?>> CENTRIFUGE_RECIPE_TYPE = RECIPE_TYPES.register("centrifuge",
+            () -> machineRecipeType("voltworks:centrifuge"));
     public static final RegistryObject<RecipeType<?>> METAL_FORMER_RECIPE_TYPE = RECIPE_TYPES.register("metal_former",
             () -> machineRecipeType("voltworks:metal_former"));
+    public static final RegistryObject<RecipeSerializer<?>> CENTRIFUGE_SERIALIZER = RECIPE_SERIALIZERS.register("centrifuge",
+            () -> machineSerializer(CENTRIFUGE_RECIPE_TYPE));
     public static final RegistryObject<RecipeSerializer<?>> METAL_FORMER_SERIALIZER = RECIPE_SERIALIZERS.register("metal_former",
             () -> machineSerializer(METAL_FORMER_RECIPE_TYPE));
 
@@ -355,7 +363,7 @@ public final class Registration {
                 GENERATOR_ITEM, BATBOX_ITEM, MFE_ITEM, GEOTHERMAL_GENERATOR_ITEM, SOLAR_PANEL_ITEM, BRONZE_BOILER_ITEM,
                 ELECTRIC_FURNACE_ITEM, MACERATOR_ITEM, EXTRACTOR_ITEM, COMPRESSOR_ITEM,
                 MV_MACERATOR_ITEM, MV_COMPRESSOR_ITEM, MV_EXTRACTOR_ITEM, MV_ELECTRIC_FURNACE_ITEM,
-                ELECTRIC_BLAST_FURNACE_ITEM, METAL_FORMER_ITEM, STEEL_BOILER_ITEM,
+                ELECTRIC_BLAST_FURNACE_ITEM, METAL_FORMER_ITEM, STEEL_BOILER_ITEM, ELECTROLYZER_ITEM, CENTRIFUGE_ITEM,
                 OVERCLOCKER_UPGRADE, ENERGY_UPGRADE,
                 NICKEL_ORE_ITEM, DEEPSLATE_NICKEL_ORE_ITEM, ALUMINUM_ORE_ITEM, RAW_NICKEL, RAW_ALUMINUM,
                 NICKEL_DUST, NICKEL_INGOT, NICKEL_PLATE, STEEL_DUST, STEEL_INGOT, STEEL_PLATE,

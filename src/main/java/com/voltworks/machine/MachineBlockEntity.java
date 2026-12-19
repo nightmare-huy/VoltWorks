@@ -150,8 +150,12 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
             tickGenerator(level);
         } else if (type.isBatteryBox()) {
             tickBatBox();
-        } else if (type.isBoiler()) {
-            tickBoiler();
+        } else if (type.isFluidMachine()) {
+            if (type.isBoiler()) {
+                tickBoiler();
+            } else {
+                tickElectrolyzer();
+            }
             autoEjectFluids(level);
         } else {
             tickMachine(level);
@@ -182,6 +186,14 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
                     pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 1, 0.05, 0.0, 0.05, 0.01);
             case BRONZE_BOILER, STEEL_BOILER -> serverLevel.sendParticles(ParticleTypes.SMOKE,
                     pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 1, 0.05, 0.0, 0.05, 0.01);
+            case ELECTROLYZER -> serverLevel.sendParticles(ParticleTypes.CLOUD,
+                    pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 1, 0.08, 0.0, 0.08, 0.01);
+            case CENTRIFUGE -> {
+                Direction front = state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING);
+                BlockPos face = pos.relative(front);
+                serverLevel.sendParticles(ParticleTypes.CRIT,
+                        face.getX() + 0.5, face.getY() + 0.6, face.getZ() + 0.5, 2, 0.05, 0.05, 0.05, 0.02);
+            }
             case MACERATOR -> {
                 Direction front = state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING);
                 BlockPos face = pos.relative(front);
@@ -249,6 +261,42 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
         } else {
             lit = false;
         }
+    }
+
+    /**
+     * Electric water splitting: drains VU while water, tank room and charge
+     * all last, then converts water into hydrogen (1:1) and oxygen (half).
+     * The rate scales with Overclockers; the VU cost per millibucket stays
+     * fixed, matching the MV machines' rate-over-cost rule.
+     */
+    private void tickElectrolyzer() {
+        int overclockers = upgradeCount(UpgradeItem.Kind.OVERCLOCKER);
+        double speed = UpgradeEffects.speedMultiplier(overclockers);
+        int waterNeed = Math.max(1, (int) Math.round(10.0 * speed * type.getSpeed()));
+        int oxygenMade = waterNeed / 2;
+        int energy = Math.max(1, (int) Math.round(waterNeed * 0.8
+                * UpgradeEffects.energyMultiplier(overclockers)));
+        FluidTank water = tanks[0];
+        FluidTank hydrogen = tanks[1];
+        FluidTank oxygen = tanks[2];
+        boolean productive = water.getFluidAmount() >= waterNeed
+                && hydrogen.getFluidAmount() + waterNeed <= hydrogen.getCapacity()
+                && oxygen.getFluidAmount() + oxygenMade <= oxygen.getCapacity();
+        if (!productive || getStoredVU() < energy) {
+            lit = false;
+            return;
+        }
+        int extracted = vuStorage.consumeVU(energy);
+        if (extracted != energy) {
+            lit = false;
+            return;
+        }
+        water.drain(waterNeed, IFluidHandler.FluidAction.EXECUTE);
+        hydrogen.fill(new FluidStack(VoltFluids.HYDROGEN.get(), waterNeed),
+                IFluidHandler.FluidAction.EXECUTE);
+        oxygen.fill(new FluidStack(VoltFluids.OXYGEN.get(), oxygenMade),
+                IFluidHandler.FluidAction.EXECUTE);
+        lit = true;
     }
 
     /** Pushes steam into adjacent fluid handlers on OUTPUT faces. */
@@ -319,6 +367,10 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
             case STEEL_BOILER -> new MachineTank[]{
                     new MachineTank(type.getTankCapacity(0), Fluids.WATER, false),
                     new MachineTank(type.getTankCapacity(1), VoltFluids.STEAM.get(), true)};
+            case ELECTROLYZER -> new MachineTank[]{
+                    new MachineTank(type.getTankCapacity(0), Fluids.WATER, false),
+                    new MachineTank(type.getTankCapacity(1), VoltFluids.HYDROGEN.get(), true),
+                    new MachineTank(type.getTankCapacity(2), VoltFluids.OXYGEN.get(), true)};
             default -> new MachineTank[0];
         };
     }
@@ -607,6 +659,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
             case COMPRESSOR, MV_COMPRESSOR -> (RecipeType<MachineRecipe>) Registration.COMPRESSOR_RECIPE_TYPE.get();
             case ELECTRIC_BLAST_FURNACE -> (RecipeType<MachineRecipe>) Registration.BLAST_FURNACE_RECIPE_TYPE.get();
             case METAL_FORMER -> (RecipeType<MachineRecipe>) Registration.METAL_FORMER_RECIPE_TYPE.get();
+            case CENTRIFUGE -> (RecipeType<MachineRecipe>) Registration.CENTRIFUGE_RECIPE_TYPE.get();
             default -> throw new IllegalStateException("No custom recipe type for " + type);
         };
     }
@@ -715,8 +768,9 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
         if (stored != null) {
             return stored;
         }
-        if (type.isBoiler()) {
-            // Steam leaves through the front face; the other faces take water.
+        if (type.isFluidMachine()) {
+            // Steam and gases leave through the front face; the other faces
+            // take water.
             return side == outputFace ? SideMode.OUTPUT : SideMode.INPUT;
         }
         return type.isGenerator() ? SideMode.OUTPUT : SideMode.INPUT;
