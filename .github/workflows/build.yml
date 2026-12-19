@@ -63,7 +63,8 @@ jobs:
       - name: Publish unit test diagnostics
         if: always() && steps.unit.outcome == 'failure'
         run: |
-          tail -220 unit.log | while IFS= read -r line; do echo "::error::UNIT $line"; done
+          matches=$(grep -nE 'error:|FAILURE:|What went wrong|Execution failed|Could not|Caused by|Exception|FAILED|No tests found|BUILD FAILED' unit.log | head -10 || true)
+          if [ -n "$matches" ]; then printf '%s\n' "$matches"; else tail -15 unit.log; fi | while IFS= read -r line; do echo "::error::UNIT $line"; done
           exit 1
       - name: Run DataGen
         id: datagen
@@ -93,7 +94,8 @@ jobs:
       - name: Publish DataGen diagnostics
         if: always() && steps.datagen.outcome == 'failure'
         run: |
-          tail -220 datagen.log | while IFS= read -r line; do echo "::error::DATAGEN $line"; done
+          matches=$(grep -nE 'error:|FAILURE:|What went wrong|Execution failed|Could not|Caused by|Exception|FAILED|DATAGEN MISMATCH' datagen.log | head -10 || true)
+          if [ -n "$matches" ]; then printf '%s\n' "$matches"; else tail -15 datagen.log; fi | while IFS= read -r line; do echo "::error::DATAGEN $line"; done
           exit 1
       - name: Build mod
         id: assemble
@@ -104,7 +106,8 @@ jobs:
       - name: Publish build diagnostics
         if: always() && steps.assemble.outcome == 'failure'
         run: |
-          tail -220 build.log | while IFS= read -r line; do echo "::error::BUILD $line"; done
+          matches=$(grep -nE 'error:|FAILURE:|What went wrong|Execution failed|Could not|Caused by|Exception|FAILED|BUILD FAILED' build.log | head -10 || true)
+          if [ -n "$matches" ]; then printf '%s\n' "$matches"; else tail -15 build.log; fi | while IFS= read -r line; do echo "::error::BUILD $line"; done
           exit 1
       - name: Run Forge GameTests in a Minecraft world
         id: gametest
@@ -123,7 +126,8 @@ jobs:
       - name: Publish GameTest diagnostics
         if: always() && steps.gametest.outcome == 'failure'
         run: |
-          tail -260 gametest.log | while IFS= read -r line; do echo "::error::GAMETEST $line"; done
+          matches=$(grep -nE 'error:|FAILURE:|What went wrong|Execution failed|Could not|Caused by|Exception|FAILED|BUILD FAILED|Game test.*failed' gametest.log | head -10 || true)
+          if [ -n "$matches" ]; then printf '%s\n' "$matches"; else tail -15 gametest.log; fi | while IFS= read -r line; do echo "::error::GAMETEST $line"; done
           exit 1
       - name: Smoke test dedicated server
         id: server
@@ -140,7 +144,8 @@ jobs:
             echo 'Dedicated server reached Done'
             exit 0
           fi
-          tail -120 server.log
+          matches=$(grep -nE 'error:|FAILURE:|What went wrong|Execution failed|Could not|Caused by|Exception|FAILED|BUILD FAILED' server.log | head -10 || true)
+          if [ -n "$matches" ]; then printf '%s\n' "$matches"; else tail -15 server.log; fi | while IFS= read -r line; do echo "::error::SERVER $line"; done
           exit "${status:-1}"
       - name: Check game logs for asset and recipe errors
         if: always()

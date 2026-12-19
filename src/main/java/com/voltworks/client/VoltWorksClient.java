@@ -22,7 +22,9 @@ public final class VoltWorksClient {
             MenuScreens.register(Registration.MACHINE_MENU.get(), MachineScreen::new);
             // The gelwood sapling uses a cross model with a transparent
             // background; without the cutout layer its alpha would render black.
-            ItemBlockRenderTypes.setRenderType(Registration.GELWOOD_SAPLING.get(), RenderType.cutout());
+            // Forge 1.20.1 exposes this as setRenderLayer (see the Forge patch
+            // for ItemBlockRenderTypes), not the vanilla-named helper.
+            ItemBlockRenderTypes.setRenderLayer(Registration.GELWOOD_SAPLING.get(), RenderType.cutout());
         });
     }
 }
