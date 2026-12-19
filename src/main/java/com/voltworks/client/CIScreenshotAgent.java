@@ -46,8 +46,8 @@ public final class CIScreenshotAgent {
     }
 
     @SubscribeEvent
-    public static void onClientTick(TickEvent.ClientTickEvent.Post event) {
-        if (!ENABLED || finished) {
+    public static void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || !ENABLED || finished) {
             return;
         }
         Minecraft minecraft = Minecraft.getInstance();

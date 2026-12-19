@@ -30,7 +30,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y xvfb libgl1 libgl1-mesa-dri mesa-utils \
-            libxcursor1 libxrandr1 libxi6 libxxf86vm1
+            libxcursor1 libxrandr2 libxi6 libxxf86vm1
           xvfb-run -a glxinfo -B | head -25
       - name: Generate world for quick play
         run: |
