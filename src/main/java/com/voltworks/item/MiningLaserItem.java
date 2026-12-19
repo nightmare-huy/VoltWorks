@@ -34,7 +34,7 @@ public final class MiningLaserItem extends ElectricToolItem {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
-        BlockPos pos = context.getPos();
+        BlockPos pos = context.getClickedPos();
         BlockState state = level.getBlockState(pos);
         if (state.isAir()) {
             return InteractionResult.PASS;

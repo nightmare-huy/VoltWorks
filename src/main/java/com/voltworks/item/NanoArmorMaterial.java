@@ -29,14 +29,26 @@ public enum NanoArmorMaterial implements ArmorMaterial {
         this.knockbackResistance = knockbackResistance;
     }
 
-    @Override
-    public int getDurabilityForSlot(ArmorItem.Type slot) {
-        return durabilityMultiplier * slotProtections[slot.getIndex()];
+    /** Base hit points per piece, same order as {@link #slotProtections}. */
+    private static final int[] HEALTH = {11, 16, 15, 13};
+
+    private static int indexOf(ArmorItem.Type type) {
+        return switch (type) {
+            case HELMET -> 0;
+            case CHESTPLATE -> 1;
+            case LEGGINGS -> 2;
+            case BOOTS -> 3;
+        };
     }
 
     @Override
-    public int getDefenseForSlot(ArmorItem.Type slot) {
-        return slotProtections[slot.getIndex()];
+    public int getDurabilityForType(ArmorItem.Type type) {
+        return durabilityMultiplier * HEALTH[indexOf(type)];
+    }
+
+    @Override
+    public int getDefenseForType(ArmorItem.Type type) {
+        return slotProtections[indexOf(type)];
     }
 
     @Override
