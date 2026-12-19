@@ -68,6 +68,17 @@ public final class VoltWorksGameTests {
         MachineBlockEntity batBox = machine(helper, pos);
         batBox.getVuStorage().setStoredVU(40_000);
 
+        int high = batBox.getContainerData().get(0);
+        int low = batBox.getContainerData().get(1);
+        check(helper, VUData.combine(high, low) == 40_000,
+                "40,000 VU did not survive high/low ContainerData encoding");
+        check(helper, VUData.combine(batBox.getContainerData().get(2),
+                batBox.getContainerData().get(3)) == 40_000,
+                "BatBox capacity did not survive ContainerData encoding");
+        check(helper, batBox.receiveVU(Direction.SOUTH, VoltageTier.LV, 32, true) == 0,
+                "Full BatBox accepted energy beyond its capacity");
+
+        batBox.getVuStorage().setStoredVU(39_968);
         check(helper, batBox.receiveVU(Direction.SOUTH, VoltageTier.LV, 32, true) == 32,
                 "BatBox must accept energy on its non-output side");
         check(helper, batBox.receiveVU(Direction.NORTH, VoltageTier.LV, 32, true) == 0,
@@ -76,14 +87,6 @@ public final class VoltWorksGameTests {
                 "BatBox marked front did not output");
         check(helper, batBox.extractVU(Direction.SOUTH, VoltageTier.LV, 32, true) == 0,
                 "BatBox non-output side extracted energy");
-
-        int high = batBox.getContainerData().get(0);
-        int low = batBox.getContainerData().get(1);
-        check(helper, VUData.combine(high, low) == 40_000,
-                "40,000 VU did not survive high/low ContainerData encoding");
-        check(helper, VUData.combine(batBox.getContainerData().get(2),
-                batBox.getContainerData().get(3)) == 40_000,
-                "BatBox capacity did not survive ContainerData encoding");
         helper.succeed();
     }
 
