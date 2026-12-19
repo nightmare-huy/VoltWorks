@@ -25,7 +25,7 @@ public final class SolarPanelBlockEntity extends VoltBlockEntity {
         if (self.getStoredVU() >= self.getMaxVU()) {
             return;
         }
-        if (!level.isDayTime() || level.isRaining() || !level.canSeeSky(pos.above())) {
+        if (!level.isDay() || level.isRaining() || !level.canSeeSky(pos.above())) {
             return;
         }
         self.setStoredVU(self.getStoredVU() + GENERATE_PER_TICK);

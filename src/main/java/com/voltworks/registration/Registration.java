@@ -2,6 +2,7 @@ package com.voltworks.registration;
 
 import com.voltworks.VoltWorks;
 import com.voltworks.block.CableBlock;
+import com.voltworks.energy.VoltageTier;
 import com.voltworks.block.GeothermalGeneratorBlock;
 import com.voltworks.block.GeothermalGeneratorBlockEntity;
 import com.voltworks.block.SolarPanelBlock;
