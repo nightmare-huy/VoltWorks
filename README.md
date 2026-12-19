@@ -14,7 +14,7 @@ Voltworks — технологический мод для **Minecraft 1.20.1 / 
 - Solid Fuel Generator (4 000 VU, 10 VU/t), BatBox (40 000 VU, выход только с лицевой стороны) и четыре LV-механизма.
 - Electric Furnace на vanilla smelting recipes; Macerator, Extractor и Compressor на собственных `RecipeType`/`RecipeSerializer`.
 - `AbstractContainerMenu` + `AbstractContainerScreen`, high/low 16-bit синхронизация VU и прогресса.
-- Процедурные оригинальные текстуры 16×16, `on/off` фасады, GUI 256×256 и иконка. Сторонние ассеты не копировались.
+- Текстуры 16×16 собраны из ванили и MIT-модов (Mekanism, Create), `on/off` фасады, GUI 256×256 и иконка; атрибуция в `docs/THIRD_PARTY_TEXTURES.md`, маппинг источников в `scripts/texture_sources/SOURCES.json`.
 - DataGen manifest provider для blockstates, моделей, рецептов, loot tables, тегов, `en_us`/`ru_ru` и worldgen.
 - JUnit 5 tests для VU, high/low `ContainerData` и сети; Forge GameTests проверяют реальные тики генератора, кабелей, BatBox, mechanisms, recipes и wrench.
 - CI отдельно запускает `test`, `runData`, `build`, `runGameTestServer` и dedicated-server smoke test, проверяет логи на missing assets/broken recipes.
@@ -42,7 +42,7 @@ python3 scripts/validate_assets.py
 ./gradlew runData
 ```
 
-`scripts/generate_assets.py` создаёт оригинальный пиксель-арт, JSON и NBT-шаблон GameTests. `scripts/visual_report.py` создаёт изометрические превью блоков, сетку предметов и полноразмерные GUI с заполненными шкалами; все увеличения используют Nearest Neighbor. Готовые изображения лежат в `docs/screenshots/` и являются **генерированными превью, а не скриншотами gameplay**. `src/main/resources/voltworks/datagen_manifest.json` является детерминированным manifest для Java `DataProvider`; `GatherDataEvent` записывает его через `CachedOutput` в `src/generated/resources`.
+`scripts/generate_assets.py` собирает текстуры из вендорных источников в `scripts/texture_sources/` (перекраска/кроп/композит, без сети), JSON и NBT-шаблон GameTests. `scripts/visual_report.py` создаёт изометрические превью блоков, сетку предметов и полноразмерные GUI с заполненными шкалами; все увеличения используют Nearest Neighbor. Готовые изображения лежат в `docs/screenshots/` и являются **генерированными превью, а не скриншотами gameplay**. `src/main/resources/voltworks/datagen_manifest.json` является детерминированным manifest для Java `DataProvider`; `GatherDataEvent` записывает его через `CachedOutput` в `src/generated/resources`.
 
 ## Запуск клиентской игры и настоящие скриншоты
 

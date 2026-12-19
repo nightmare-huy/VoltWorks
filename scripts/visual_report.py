@@ -127,7 +127,7 @@ def render_blocks() -> None:
     rows = math.ceil((len(entries) + 1) / columns)
     image, draw = canvas(columns * cell_w, rows * cell_h + 90,
                          "Voltworks — LV industrial blocks",
-                         "Original 16×16 textures • top-left lighting • LIT off/on • nearest-neighbor preview")
+                         "Vanilla + MIT (Mekanism, Create) sources • top-left lighting • LIT off/on • nearest-neighbor preview")
     for index, (title, kind, name, state) in enumerate(entries):
         col, row = index % columns, index // columns
         x, y = col * cell_w, 78 + row * cell_h
@@ -169,7 +169,7 @@ def render_items() -> None:
     columns, cell_w, cell_h = 5, 220, 205
     rows = math.ceil(len(entries) / columns)
     image, draw = canvas(columns * cell_w, rows * cell_h + 90, "Voltworks — items and tools",
-                         "All registered item icons • 16×16 source art enlarged with Nearest Neighbor")
+                         "Vanilla + MIT (Mekanism, Create) sources • 16×16 icons enlarged with Nearest Neighbor")
     for index, (name, group) in enumerate(entries):
         col, row = index % columns, index // columns
         x, y = col * cell_w, 78 + row * cell_h
@@ -203,10 +203,10 @@ def render_gui(name: str, stored: int, maximum: int, progress: int, max_progress
     draw.rectangle((11, 53, 11 + width, 58), fill=rgba(accent))
     for tick in range(15, 154, 15):
         draw.line((11 + tick, 57, 12 + tick, 58), fill=rgba("#33464F"))
-    arrow = base.crop((176, 0, 200, 8))
-    progress_width = max(0, min(24, progress * 24 // max_progress)) if max_progress > 0 else 0
+    arrow = base.crop((176, 0, 198, 16))
+    progress_width = max(0, min(22, progress * 22 // max_progress)) if max_progress > 0 else 0
     if progress_width:
-        source.alpha_composite(arrow.crop((0, 0, progress_width, 8)), (52, 35))
+        source.alpha_composite(arrow.crop((0, 0, progress_width, 16)), (52, 35))
     if name == "machine_gui":
         paste_item(source, "item", "tin_ore", 26, 35)
         paste_item(source, "item", "tin_dust", 116, 35)
@@ -214,27 +214,23 @@ def render_gui(name: str, stored: int, maximum: int, progress: int, max_progress
         title = "Electric Furnace / Macerator"
     elif name == "generator_gui":
         paste_item(source, "item", "re_battery", 116, 35)
-        # Original coal lump drawn for the fuel slot (the mod has no coal item art).
-        coal = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-        cd = ImageDraw.Draw(coal)
-        cd.polygon([(3, 7), (6, 3), (11, 3), (14, 7), (12, 13), (5, 13)],
-                   fill=rgba("#2A2A2E"), outline=rgba("#141417"))
-        cd.polygon([(6, 4), (10, 4), (11, 6), (7, 7)], fill=rgba("#45454C"))
-        cd.point((7, 5), fill=rgba("#6A6A74"))
+        # Vanilla coal in the fuel slot.
+        coal = Image.open(ROOT / "scripts/texture_sources/vanilla/items/coal.png").convert("RGBA")
         source.alpha_composite(coal, (26, 35))
         title = "Solid Fuel Generator"
     else:
         paste_item(source, "item", "re_battery", 26, 35)
         paste_item(source, "item", "re_battery", 26, 62)
         title = "LV BatBox"
-    # Enlarge the complete 256×256 GUI, including its sprite region.
-    enlarged = source.resize((768, 768), Image.Resampling.NEAREST)
+    # Enlarge the visible 176x166 GUI exactly like the in-game blit; the
+    # sprite region right of the panel never renders on screen.
+    enlarged = source.crop((0, 0, 176, 166)).resize((768, 768), Image.Resampling.NEAREST)
     image = Image.new("RGBA", (800, 850), rgba(BACKGROUND))
     image.alpha_composite(enlarged, (16, 48))
     d = ImageDraw.Draw(image)
     # Draw report text after scaling, rather than blurring tiny font glyphs.
-    d.text((16 + 8 * 3, 48 + 7 * 3), title, font=font(18), fill=rgba(TEXT))
-    d.text((16 + 8 * 3, 48 + 20 * 3), f"{stored:,} / {maximum:,} VU", font=font(18), fill=rgba("#B9D6DF"))
+    d.text((16 + 8 * 3, 48 + 7 * 3), title, font=font(18), fill=rgba("#2E4A5C"))
+    d.text((16 + 8 * 3, 48 + 20 * 3), f"{stored:,} / {maximum:,} VU", font=font(18), fill=rgba("#2E4A5C"))
     d.text((16 + 150 * 3, 48 + 20 * 3), "LV", font=font(16), fill=rgba(accent))
     d.text((16 + 116 * 3, 48 + 24 * 3), f"{progress}/{max_progress} ticks", font=font(14), fill=rgba(MUTED))
     d.text((16, 14), f"{title} — filled VU/progress preview", font=font(20), fill=rgba(TEXT))
@@ -252,7 +248,8 @@ def main() -> None:
     (OUT / "README.md").write_text(
         "# Voltworks visual report\n\n"
         "These PNG files are **generated asset previews**, not genuine Minecraft client screenshots.\n"
-        "They are rendered from the original 16×16 textures and 256×256 GUI assets with Pillow;\n"
+        "They render the committed vanilla/Mekanism/Create-sourced textures (attribution in\n"
+        "docs/THIRD_PARTY_TEXTURES.md) and 256×256 GUI assets with Pillow;\n"
         "all enlargement uses Nearest Neighbor. They are committed so the LV design can be reviewed\n"
         "without a graphics runtime. Real client captures, when available, belong in a separate CI artifact.\n\n"
         "- `blocks-isometric.png`: blocks, cables, ore, machines in off/on states, and gelwood tree.\n"

@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""Deterministic, original pixel art and starting data for Voltworks.
+"""Deterministic Voltworks textures and starting data.
 
-No third-party art is used. Run with: .venv/bin/python scripts/generate_assets.py
+Textures are ASSEMBLED from vendored source art instead of being drawn from
+scratch: vanilla Minecraft textures (Mojang, mirrored on GitHub), Mekanism
+(MIT) and Create (MIT) pieces live in ``scripts/texture_sources/`` together
+with the provenance note in ``docs/THIRD_PARTY_TEXTURES.md``.  Transforms are
+limited to lossless operations: cropping first animation frames, luminance
+duotone ramps, indicator recolors and compositing bands onto panels.
+
+Run with: python3 scripts/generate_assets.py
 """
 from __future__ import annotations
 
 import gzip
 import json
-import math
-import random
 import shutil
 import struct
 from pathlib import Path
@@ -18,63 +23,13 @@ ROOT = Path(__file__).resolve().parents[1]
 MAIN = ROOT / "src/main/resources"
 GEN = ROOT / "src/generated/resources"
 TEX = MAIN / "assets/voltworks/textures"
+SRC = ROOT / "scripts/texture_sources"
 OUT = GEN
-
-
-# ---------------------------------------------------------------------------
-# Industrial palette.
-#
-# Derived from open-source technical-mod references (Mekanism-style industrial
-# grays, IC2-remake steels) but the shapes below are original: warm-neutral
-# dark steel chassis, saturated copper, matte tin, warm bronze, dark rubber
-# and bright indicator lamps. No acid or flat computer colors.
-# ---------------------------------------------------------------------------
-PALETTE = {
-    "steel":        "#3E454C",  # warm-neutral dark steel body
-    "steel_panel":  "#333A41",  # recessed service panel
-    "steel_dark":   "#22272D",  # chassis shadow
-    "steel_deep":   "#171B20",  # deep recesses / ports
-    "hole":         "#0C1014",  # darkest port interior
-    "bevel_light":  "#7E8891",  # top-left bevel (light source)
-    "bevel_mid":    "#5C666E",  # left bevel
-    "bevel_dark":   "#181D22",  # bottom edge shadow
-    "bevel_darker": "#232930",  # right edge shadow
-    "lip_light":    "#4E5861",  # bottom lip of a recess
-    "lip_mid":      "#3A434B",  # right lip of a recess
-    "rivet":        "#9AA5AC",
-    "rivet_hi":     "#D3DADF",
-    "copper":       "#C8703C",  # saturated copper
-    "copper_hi":    "#E9A06B",
-    "copper_lo":    "#8A4A26",
-    "tin":          "#A3B0B0",  # matte tin
-    "bronze":       "#C08048",  # warm bronze
-    "rubber":       "#22262B",  # dark rubber
-    "ind_on":       "#6FE39A",  # bright working indicator
-    "ind_on_hi":    "#B2FFCB",
-    "ind_off":      "#394148",  # oxidized, dark indicator
-    "glow_warm":    "#FFC46B",
-    "glow_hot":     "#FFE8B0",
-    "ember":        "#B4682A",
-}
 
 
 def rgba(hex_color: str, alpha: int = 255) -> tuple[int, int, int, int]:
     value = hex_color.lstrip("#")
     return tuple(int(value[i:i + 2], 16) for i in (0, 2, 4)) + (alpha,)
-
-
-def noise(base: str, seed: int, amount: int = 10, size: int = 16) -> Image.Image:
-    """Subtle, deterministic pixel clusters instead of flat computer noise."""
-    rng = random.Random(seed)
-    color = rgba(base)
-    image = Image.new("RGBA", (size, size), color)
-    pixels = image.load()
-    for y in range(size):
-        for x in range(size):
-            cluster = rng.randint(-amount, amount) // 2
-            delta = cluster + (1 if (x + y) % 5 == 0 else 0)
-            pixels[x, y] = tuple(max(0, min(255, c + delta)) for c in color[:3]) + (255,)
-    return image
 
 
 def shade(color: str, factor: float) -> str:
@@ -108,515 +63,192 @@ def save(image: Image.Image, group: str, name: str) -> None:
     image.save(path)
 
 
-def outline(draw: ImageDraw.ImageDraw, points, color="#101820", width=1) -> None:
-    draw.line(points + [points[0]], fill=rgba(color), width=width, joint="curve")
+def load_src(relative: str) -> Image.Image:
+    """Load a vendored source texture (see docs/THIRD_PARTY_TEXTURES.md)."""
+    return Image.open(SRC / relative).convert("RGBA")
 
 
-def metal_base(seed: int, accent: str = "#6E9EAA") -> tuple[Image.Image, ImageDraw.ImageDraw]:
-    """Dark industrial steel chassis with a top-left light and physical fasteners."""
-    p = PALETTE
-    image = noise(p["steel"], seed, 7)
-    draw = ImageDraw.Draw(image)
-    # Outer frame: light from the upper-left, shadow to the lower-right.
-    draw.rectangle((0, 0, 15, 15), outline=rgba(p["steel_dark"]))
-    draw.line((1, 1, 14, 1), fill=rgba(p["bevel_light"]))
-    draw.line((1, 1, 1, 14), fill=rgba(p["bevel_mid"]))
-    draw.line((2, 14, 14, 14), fill=rgba(p["bevel_dark"]))
-    draw.line((14, 2, 14, 14), fill=rgba(p["bevel_darker"]))
-    # Recessed inner plate: shadowed top/left lip, lit bottom/right lip.
-    draw.rectangle((3, 3, 12, 12), fill=rgba(p["steel_panel"]), outline=rgba(p["steel_deep"]))
-    draw.line((4, 4, 11, 4), fill=rgba(p["steel_deep"]))
-    draw.line((4, 4, 4, 11), fill=rgba(p["steel_dark"]))
-    draw.line((4, 11, 11, 11), fill=rgba(p["lip_light"]))
-    draw.line((11, 4, 11, 11), fill=rgba(p["lip_mid"]))
-    # Corner rivets: dark socket, steel body, specular highlight.
-    for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)):
-        draw.rectangle((x, y, x + 1, y + 1), fill=rgba(p["steel_deep"]))
-        draw.point((x + 1, y + 1), fill=rgba("#0E1216"))
-        draw.rectangle((x, y, min(14, x + 1), min(14, y + 1)), fill=rgba(p["rivet"]))
-        draw.point((x, y), fill=rgba(p["rivet_hi"]))
-        draw.point((x + 1, y + 1), fill=rgba("#6E777E"))
-    # Ventilation slots catch a little light on their lower edge.
-    for y in (5, 7, 9):
-        draw.line((4, y, 6, y), fill=rgba(p["steel_deep"]))
-        draw.point((4, y - 1), fill=rgba("#68737B"))
-        draw.point((6, y - 1), fill=rgba("#525C64"))
-    # Physical accent stripe (cable-test label).
-    draw.line((5, 12, 10, 12), fill=rgba(accent))
-    draw.point((11, 12), fill=rgba(shade(accent, 0.6)))
-    draw.point((5, 12 - 1), fill=rgba(shade(accent, 1.25)))
-    return image, draw
+def frame16(image: Image.Image) -> Image.Image:
+    """Reduce a source texture to a single 16x16 frame.
+
+    Animated strips (Mekanism machine fronts) keep their first frame; 32x32
+    detail textures (multipart cables, Create spout) are box-reduced.
+    """
+    width, height = image.size
+    if (width, height) == (16, 16):
+        return image
+    if height > width:
+        return image.crop((0, 0, 16, 16))
+    return image.resize((16, 16), Image.Resampling.NEAREST)
 
 
-def machine_front(kind: str, lit: bool) -> Image.Image:
-    p = PALETTE
-    accents = {
-        "solid_fuel_generator": "#D88435", "batbox": "#62B982",
-        "electric_furnace": "#C96543", "macerator": "#6E9FB5",
-        "extractor": "#9B78B0", "compressor": "#8299A5",
-    }
-    image, draw = metal_base(sum(ord(c) for c in kind) + (100 if lit else 0), accents[kind])
-    accent = accents[kind] if lit else "#46565F"
-    # Deeply recessed service panel: shadowed top/left, lit bottom/right lip.
-    draw.rectangle((3, 3, 12, 12), fill=rgba("#2C333A" if lit else "#242A30"),
-                   outline=rgba(p["hole"]))
-    draw.line((4, 4, 11, 4), fill=rgba(p["hole"]))
-    draw.line((4, 4, 4, 11), fill=rgba(p["steel_deep"]))
-    draw.line((4, 11, 11, 11), fill=rgba(p["lip_light"]))
-    draw.line((11, 4, 11, 11), fill=rgba(p["lip_mid"]))
+def duotone(image: Image.Image, dark: str, light: str) -> Image.Image:
+    """Map source luminance onto a two-color ramp; alpha stays untouched."""
+    low, high = rgba(dark)[:3], rgba(light)[:3]
+    source = image.load()
+    output = Image.new("RGBA", image.size)
+    target = output.load()
+    for y in range(image.height):
+        for x in range(image.width):
+            red, green, blue, alpha = source[x, y]
+            luminance = (0.299 * red + 0.587 * green + 0.114 * blue) / 255.0
+            target[x, y] = (
+                round(low[0] + (high[0] - low[0]) * luminance),
+                round(low[1] + (high[1] - low[1]) * luminance),
+                round(low[2] + (high[2] - low[2]) * luminance),
+                alpha,
+            )
+    return output
 
-    def glow(points, color):
-        for x, y in points:
-            draw.point((x, y), fill=rgba(color))
 
-    if kind == "solid_fuel_generator":
-        # Firebox door. Cold silhouette when idle, ember bed + flame when lit.
-        draw.rectangle((5, 4, 10, 11), fill=rgba("#171B20"), outline=rgba(p["hole"]))
-        draw.line((6, 4, 9, 4), fill=rgba("#3E454C"))
-        if lit:
-            draw.rectangle((6, 6, 9, 10), fill=rgba("#7A3E18"))
-            draw.polygon([(7, 5), (9, 7), (9, 10), (6, 10), (5, 8)], fill=rgba("#F2A33C"))
-            draw.polygon([(7, 7), (8, 8), (8, 10), (6, 9)], fill=rgba("#FFD97A"))
-            draw.point((7, 6), fill=rgba(p["glow_hot"]))
-            # Heat spill onto the door frame.
-            glow([(4, 6), (4, 9), (11, 6), (11, 9), (7, 3), (8, 3)], p["ember"])
-            glow([(4, 7), (11, 7)], "#8A4A26")
-        else:
-            draw.polygon([(7, 5), (9, 7), (9, 10), (6, 10), (5, 8)], fill=rgba("#3A4148"))
-            draw.line((6, 10, 9, 10), fill=rgba("#22272C"))
-            draw.point((7, 7), fill=rgba("#454D55"))
-        draw.line((6, 11, 9, 11), fill=rgba("#0E1216"))
-    elif kind == "batbox":
-        # The front is the only output: etched LV tier mark and a deep,
-        # copper-contact port cut into the right edge of the chassis.
-        # "LV" embossed into the plate (shadow pass, then metal pass).
-        pixel_text(draw, "LV", 5, 5, "#171B20")
-        pixel_text(draw, "LV", 4, 4, "#C4D2CE" if lit else "#8A9793")
-        # Charge strip below the mark: dark when idle, bright when working.
-        draw.line((4, 9, 10, 9), fill=rgba("#2A3036" if not lit else p["ind_on"]))
-        draw.line((4, 10, 10, 10), fill=rgba("#20252A" if not lit else shade(p["ind_on"], 0.75)))
-        if lit:
-            draw.point((4, 9), fill=rgba(p["ind_on_hi"]))
-            draw.point((10, 9), fill=rgba(p["ind_on_hi"]))
-        # Deep output socket with copper contacts.
-        draw.rectangle((11, 4, 14, 11), fill=rgba(p["hole"]))
-        draw.line((11, 4, 14, 4), fill=rgba("#07090B"))
-        draw.rectangle((12, 5, 13, 10), fill=rgba("#1C242B"), outline=rgba("#0A0D10"))
-        draw.line((12, 5, 12, 10), fill=rgba(p["copper_hi"]))
-        draw.line((13, 5, 13, 10), fill=rgba(p["copper_lo"]))
-        draw.point((12, 5), fill=rgba("#F6C79B"))
-        if lit:
-            glow([(11, 5), (11, 10)], "#2F6E4C")
-            draw.point((11, 7), fill=rgba(p["ind_on"]))
-    elif kind == "electric_furnace":
-        # Smelting window with heating coils.
-        draw.rectangle((5, 5, 10, 11), fill=rgba("#171B20"), outline=rgba(p["hole"]))
-        if lit:
-            draw.rectangle((6, 6, 9, 10), fill=rgba("#7A3A16"))
-            for y in (7, 9):
-                draw.line((6, y, 9, y), fill=rgba("#FFB347"))
-                draw.point((6, y), fill=rgba(p["glow_hot"]))
-            draw.polygon([(7, 6), (9, 8), (9, 10), (7, 10), (6, 8)], fill=rgba("#E07A2E"))
-            draw.point((7, 8), fill=rgba(p["glow_hot"]))
-            glow([(4, 5), (4, 10), (11, 5), (11, 10), (5, 4), (10, 4)], "#8A4A26")
-        else:
-            for y in (7, 9):
-                draw.line((6, y, 9, y), fill=rgba("#4A545D"))
-            draw.polygon([(7, 6), (9, 8), (9, 10), (7, 10), (6, 8)], fill=rgba("#333A41"))
-            draw.point((7, 8), fill=rgba("#454D55"))
-    elif kind == "macerator":
-        # Grinding gear inside a hopper throat.
-        draw.polygon([(5, 4), (11, 4), (9, 8), (9, 11), (7, 11), (7, 8)], fill=rgba("#1B2126"),
-                     outline=rgba(p["hole"]))
-        if lit:
-            for angle in (0, 90, 180, 270):
-                rad = math.radians(angle)
-                x = 8 + int(round(math.cos(rad) * 3))
-                y = 7 + int(round(math.sin(rad) * 3))
-                draw.line((8, 7, x, y), fill=rgba("#C4CFD4"), width=2)
-            draw.ellipse((6, 5, 10, 9), fill=rgba("#8FA0A8"), outline=rgba("#E9F2F4"))
-            draw.point((7, 6), fill=rgba("#FFFFFF"))
-            glow([(4, 5), (11, 5), (8, 12)], "#4E7A8C")
-        else:
-            for angle in (0, 90, 180, 270):
-                rad = math.radians(angle)
-                x = 8 + int(round(math.cos(rad) * 3))
-                y = 7 + int(round(math.sin(rad) * 3))
-                draw.line((8, 7, x, y), fill=rgba("#4A545D"), width=2)
-            draw.ellipse((6, 5, 10, 9), fill=rgba("#333A41"), outline=rgba("#4A545D"))
-    elif kind == "extractor":
-        # Collection flask: empty and dark when idle, fluid and bubbling when lit.
-        draw.polygon([(6, 4), (10, 4), (10, 6), (12, 11), (11, 12), (5, 12), (4, 11), (6, 6)],
-                     fill=rgba("#171B20"), outline=rgba(p["hole"]))
-        if lit:
-            draw.polygon([(6, 8), (10, 8), (11, 11), (10, 12), (6, 12), (5, 11)],
-                         fill=rgba("#9B78B0"))
-            draw.line((6, 8, 10, 8), fill=rgba("#C79BDF"))
-            draw.point((7, 9), fill=rgba("#E7D2EF"))
-            draw.point((9, 10), fill=rgba("#D8B9E8"))
-            glow([(4, 6), (11, 6), (7, 3), (8, 3)], "#6A4E80")
-        else:
-            draw.line((6, 10, 10, 10), fill=rgba("#3A424A"))
-    else:  # compressor
-        # Ram press: head raised when idle, slammed down with sparks when lit.
-        draw.line((8, 4, 8, 8), fill=rgba("#3E454C"), width=2)
-        if lit:
-            draw.line((5, 9, 11, 9), fill=rgba("#C4CFD4"), width=2)
-            draw.line((5, 10, 11, 10), fill=rgba("#7E8A91"))
-            draw.line((4, 12, 12, 12), fill=rgba("#4E585F"), width=2)
-            glow([(5, 7), (11, 7), (6, 11), (10, 11)], p["glow_warm"])
-            draw.point((5, 8), fill=rgba(p["glow_hot"]))
-            draw.point((11, 8), fill=rgba(p["glow_hot"]))
-        else:
-            draw.line((5, 5, 11, 5), fill=rgba("#4A545D"), width=2)
-            draw.line((5, 6, 11, 6), fill=rgba("#333A41"))
-            draw.line((4, 12, 12, 12), fill=rgba("#3A434B"), width=2)
-    # Status lamp: bright green when active, oxidized steel when idle.
-    draw.rectangle((12, 2, 13, 3), fill=rgba(p["steel_deep"]))
-    if lit:
-        draw.point((12, 2), fill=rgba(p["ind_on_hi"]))
-        draw.point((13, 2), fill=rgba(p["ind_on"]))
-        draw.point((12, 3), fill=rgba(p["ind_on"]))
-        draw.point((13, 3), fill=rgba("#2F7A50"))
-        glow([(11, 2), (12, 1)], "#3F8F61")
-    else:
-        draw.point((12, 2), fill=rgba(p["ind_off"]))
-        draw.point((13, 3), fill=rgba("#242A30"))
-    for y in (5, 7, 9):
-        draw.line((2, y, 3, y), fill=rgba("#68737B"))
-    return image
+def recolor_green(image: Image.Image, to: tuple[int, int, int]) -> Image.Image:
+    """Extinguish green indicator pixels (BatBox off state)."""
+    source = image.load()
+    output = image.copy()
+    target = output.load()
+    for y in range(image.height):
+        for x in range(image.width):
+            red, green, blue, alpha = source[x, y]
+            if alpha and green > red + 18 and green > blue + 18:
+                target[x, y] = (*to, alpha)
+    return output
 
 
 def make_block_textures() -> None:
-    p = PALETTE
-    # --- Ores: neutral stone bases with shaded tin nuggets (top-left light).
-    for name, base, outline in (("tin_ore", "#7A7A7A", "#5E5E5E"),
-                                ("deepslate_tin_ore", "#54545D", "#3B3B43")):
-        image = noise(base, 10 + len(name), 12)
-        draw = ImageDraw.Draw(image)
-        rng = random.Random(name)
-        ore, hi = "#A9C2C0", "#DCEAE7"
-        for _ in range(6):
-            x, y = rng.randint(1, 11), rng.randint(1, 11)
-            w, h = rng.randint(2, 3), rng.randint(2, 3)
-            draw.rectangle((x, y, min(15, x + w), min(15, y + h)), fill=rgba(outline))
-            draw.rectangle((x, y, min(14, x + w - 1), min(14, y + h - 1)), fill=rgba(ore))
-            draw.line((x, y, min(14, x + w - 1), y), fill=rgba(hi))
-            draw.point((x, y + 1), fill=rgba(hi))
-            draw.point((min(14, x + w - 1), min(14, y + h - 1)), fill=rgba(shade(ore, 0.6)))
-        save(image, "block", name)
-    # --- Dense material blocks: cast face with bevels and material streaks.
-    for name, color, streak in (("tin_block", p["tin"], "#8E9C9C"),
-                                ("bronze_block", p["bronze"], "#8E5B30"),
-                                ("coal_block", "#2E2E33", "#45454C")):
-        image = noise(color, 50 + len(name), 8)
-        draw = ImageDraw.Draw(image)
-        draw.rectangle((0, 0, 15, 15), outline=rgba("#14181D"))
-        draw.line((1, 1, 14, 1), fill=rgba(shade(color, 1.3)))
-        draw.line((1, 1, 1, 14), fill=rgba(shade(color, 1.12)))
-        draw.line((2, 14, 14, 14), fill=rgba(shade(color, 0.55)))
-        draw.line((14, 2, 14, 14), fill=rgba(shade(color, 0.7)))
-        for i in range(4, 13, 3):
-            draw.line((i, 4, i, 11), fill=rgba(streak))
-            draw.point((i, 4), fill=rgba(shade(color, 1.25)))
-        if name == "coal_block":
-            rng = random.Random(5)
-            for _ in range(6):
-                x, y = rng.randint(2, 13), rng.randint(2, 13)
-                draw.point((x, y), fill=rgba("#6A6A74"))
-        for x, y in ((2, 2), (13, 13)):
-            draw.rectangle((x, y, x + 1, y + 1), fill=rgba("#9AA5AC"))
-            draw.point((x, y), fill=rgba(p["rivet_hi"]))
-        save(image, "block", name)
-    # --- Gelwood: warm bark with knots and a ringed cross-section.
-    image = noise("#6B4A31", 71, 10)
-    draw = ImageDraw.Draw(image)
-    for x in (1, 4, 8, 12, 14):
-        draw.line((x, 0, x, 15), fill=rgba("#3E2C1E"))
-        if x < 15:
-            draw.line((x + 1, 0, x + 1, 15), fill=rgba("#9A7148"))
-            draw.point((x + 1, 3), fill=rgba("#B08A5C"))
-    draw.ellipse((5, 6, 8, 9), fill=rgba("#4E3722"), outline=rgba("#2E2116"))
-    draw.point((6, 7), fill=rgba("#8A6440"))
-    save(image, "block", "gelwood_log")
-    image = noise("#98734D", 72, 7)
-    draw = ImageDraw.Draw(image)
-    for radius in (2, 5, 7):
-        draw.ellipse((8 - radius, 8 - radius, 8 + radius, 8 + radius), outline=rgba("#513A2A"))
-    draw.ellipse((7, 7, 9, 9), fill=rgba("#B18A5B"))
-    draw.line((1, 1, 14, 1), fill=rgba("#C29A6C"))
-    save(image, "block", "gelwood_log_top")
-    image = noise("#2E553A", 73, 14)
-    draw = ImageDraw.Draw(image)
-    rng = random.Random(73)
-    for _ in range(34):
-        x, y = rng.randrange(16), rng.randrange(16)
-        color = rng.choice(["#4E7D49", "#1E432E", "#6B9455", "#36643D", "#173626"])
-        draw.rectangle((x, y, min(15, x + 1), min(15, y + 1)), fill=rgba(color))
-        if x < 14 and y < 14:
-            draw.point((x, y), fill=rgba(shade(color, 1.25)))
-    save(image, "block", "gelwood_leaves")
-    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(image)
-    draw.line((8, 15, 8, 6), fill=rgba("#4E3722"), width=2)
-    draw.line((8, 15, 8, 7), fill=rgba("#8A6440"))
-    for points in ([(8, 8), (3, 4), (5, 2), (8, 5)], [(8, 7), (13, 3), (14, 6), (9, 9)],
-                   [(8, 11), (3, 8), (4, 12)]):
-        draw.polygon(points, fill=rgba("#4F8A4B"), outline=rgba("#234C32"))
-    for points in ([(8, 7), (5, 4), (7, 4)], [(9, 6), (12, 4), (12, 6)], [(7, 10), (5, 9)]):
-        draw.polygon(points, fill=rgba("#6FAF5E"))
-    save(image, "block", "gelwood_sapling")
-    # --- Cables: dark sheath around a conductor / full rubber insulation.
-    image = noise("#1A1E22", 91, 5)
-    draw = ImageDraw.Draw(image)
-    draw.line((0, 4, 15, 4), fill=rgba("#0E1114"))
-    draw.line((0, 5, 15, 5), fill=rgba(p["copper_lo"]))
-    draw.line((0, 6, 15, 6), fill=rgba(p["copper_hi"]))
-    draw.line((0, 7, 15, 7), fill=rgba(p["copper"]))
-    draw.line((0, 8, 15, 8), fill=rgba(p["copper"]))
-    draw.line((0, 9, 15, 9), fill=rgba(p["copper_lo"]))
-    draw.line((0, 10, 15, 10), fill=rgba("#0E1114"))
-    for x in (3, 11):
-        draw.line((x, 5, x, 9), fill=rgba("#A05530"))
-        draw.point((x, 6), fill=rgba("#F6C79B"))
-    save(image, "block", "copper_cable")
-    image = noise(p["rubber"], 92, 5)
-    draw = ImageDraw.Draw(image)
-    draw.rectangle((0, 4, 15, 11), fill=rgba(p["rubber"]))
-    draw.line((0, 4, 15, 4), fill=rgba("#0E1114"))
-    draw.line((0, 5, 15, 5), fill=rgba("#3E464E"))
-    draw.line((0, 6, 15, 6), fill=rgba("#2E353C"))
-    for x in range(1, 16, 3):
-        draw.line((x, 7, x, 10), fill=rgba("#191D22"))
-        draw.point((x + 1, 7), fill=rgba("#333A41"))
-    draw.line((0, 11, 15, 11), fill=rgba("#0E1114"))
-    save(image, "block", "insulated_cable")
-    # --- Basic machine casing: vent grille, bolts and a test-label stripe.
-    image, draw = metal_base(101, "#D19A45")
-    draw.rectangle((4, 4, 11, 11), fill=rgba("#3A4148"), outline=rgba(p["steel_deep"]))
-    for y in (5, 7, 9):
-        draw.line((5, y, 10, y), fill=rgba(p["steel_deep"]))
-        draw.point((5, y - 1), fill=rgba("#5C666E"))
-        draw.point((10, y - 1), fill=rgba("#4A545D"))
-    for x, y in ((4, 4), (11, 4), (4, 11), (11, 11)):
-        draw.point((x, y), fill=rgba(p["rivet_hi"]))
-    draw.line((5, 11, 10, 11), fill=rgba("#D19A45"))
-    save(image, "block", "basic_machine_casing")
-    # --- Shared machine faces: uniform chassis on all five non-output sides.
-    for name in ("machine_side", "machine_top", "machine_bottom"):
-        image, draw = metal_base(110 + len(name), "#6E9EAA")
-        if name == "machine_top":
-            for x in (5, 8, 11):
-                draw.line((x, 4, x, 11), fill=rgba(p["steel_deep"]), width=2)
-                draw.point((x - 1, 4), fill=rgba("#68737B"))
-                draw.line((x + 1, 5, x + 1, 11), fill=rgba("#4E5861"))
-        if name == "machine_side":
-            # Input-side styling shared by every machine; the BatBox front alone
-            # carries the LV output port.
-            draw.rectangle((7, 5, 11, 10), fill=rgba(p["steel_deep"]), outline=rgba(p["hole"]))
-            for y in (6, 8, 10):
-                draw.line((8, y, 10, y), fill=rgba("#5C666E"))
-                draw.point((8, y - 1) if y > 6 else (8, y), fill=rgba("#7E8891"))
-            draw.point((11, 5), fill=rgba("#4E5861"))
-        if name == "machine_bottom":
-            draw.rectangle((4, 4, 11, 11), fill=rgba("#22272D"))
-            draw.line((5, 5, 10, 5), fill=rgba("#3A434B"))
-            for x, y in ((4, 4), (11, 4), (4, 11), (11, 11)):
-                draw.rectangle((x, y, min(12, x + 1), min(12, y + 1)), fill=rgba("#171B20"))
-                draw.point((x, y), fill=rgba("#4E5861"))
-        save(image, "block", name)
-    for kind in ("solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor"):
-        for state in ("off", "on"):
-            save(machine_front(kind, state == "on"), "block", f"{kind}_front_{state}")
-
-
-def item_image(kind: str, color: str, seed: int) -> Image.Image:
-    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(image)
-    c = rgba(color)
-    dark = rgba("#14191E")
-    light = rgba(shade(color, 1.3))
-    deep = rgba(shade(color, 0.55))
-    if kind == "ingot":
-        # Two-face ingot: lit top plane, shaded front plane, hard outline.
-        draw.polygon([(2, 9), (13, 9), (14, 13), (1, 13)], fill=c, outline=dark)
-        draw.polygon([(3, 6), (12, 6), (13, 9), (2, 9)], fill=light, outline=dark)
-        draw.line((4, 7, 11, 7), fill=rgba(shade(color, 1.5)))
-        draw.line((2, 12, 13, 12), fill=deep)
-        draw.point((1, 13), fill=dark)
-    elif kind == "raw":
-        draw.polygon([(2, 10), (4, 4), (9, 2), (14, 6), (12, 13), (5, 14)], fill=c, outline=dark)
-        draw.polygon([(4, 4), (9, 2), (11, 6), (6, 7)], fill=light)
-        draw.line((6, 7, 11, 6), fill=rgba(shade(color, 1.55)))
-        draw.polygon([(11, 6), (14, 6), (12, 13), (9, 12)], fill=deep)
-        draw.point((6, 11), fill=rgba(shade(color, 0.75)))
-    elif kind == "dust":
-        for x, y, r in ((5, 10, 3), (9, 9, 4), (11, 12, 2), (4, 13, 2)):
-            draw.ellipse((x - r, y - r, x + r, y + r), fill=c, outline=dark)
-        draw.line((7, 7, 10, 8), fill=rgba(shade(color, 1.45)))
-        draw.point((8, 6), fill=rgba("#F4F4E8"))
-        draw.ellipse((8, 11, 10, 13), fill=deep)
-    elif kind == "plate":
-        draw.rounded_rectangle((2, 4, 13, 12), radius=2, fill=c, outline=dark)
-        draw.line((3, 5, 12, 5), fill=rgba(shade(color, 1.5)))
-        draw.point((3, 6), fill=rgba(shade(color, 1.35)))
-        draw.line((3, 11, 12, 11), fill=deep)
-        draw.line((12, 6, 12, 11), fill=deep)
-        for x, y in ((4, 7), (11, 7), (4, 10), (11, 10)):
-            draw.point((x, y), fill=rgba("#1B2229"))
-            draw.point((x - 1, y - 1), fill=rgba(shade(color, 1.45)))
-    elif kind == "rubber":
-        draw.rounded_rectangle((2, 4, 13, 12), radius=3, fill=c, outline=dark)
-        draw.line((4, 6, 11, 6), fill=rgba("#454E56"))
-        draw.point((4, 7), fill=rgba("#3A424A"))
-        draw.line((4, 10, 11, 10), fill=rgba("#101418"))
-        draw.point((8, 8), fill=rgba("#2C3238"))
-    elif kind == "resin":
-        draw.polygon([(8, 1), (12, 6), (13, 11), (10, 14), (5, 14), (3, 10), (4, 6)],
-                     fill=c, outline=dark)
-        draw.polygon([(8, 3), (11, 7), (11, 11), (9, 13), (6, 13), (5, 10), (6, 7)],
-                     fill=rgba(shade(color, 1.18)))
-        draw.ellipse((5, 6, 8, 10), fill=rgba("#FFE9A8"))
-        draw.point((6, 7), fill=rgba("#FFF6D8"))
-        draw.line((5, 13, 10, 13), fill=deep)
-    elif kind == "circuit":
-        draw.rectangle((2, 3, 13, 12), fill=rgba("#28634C"), outline=dark)
-        draw.line((3, 4, 12, 4), fill=rgba("#3E8A69"))
-        for y in (5, 8, 11):
-            draw.line((4, y, 11, y), fill=rgba("#79C78D"))
-        draw.line((4, 5, 4, 11), fill=rgba("#C9A24B"))
-        draw.line((11, 5, 11, 11), fill=rgba("#C9A24B"))
-        for x, y in ((4, 5), (11, 5), (4, 11), (11, 11)):
-            draw.rectangle((x - 1, y - 1, x + 1, y + 1), fill=rgba("#D6B45A"))
-            draw.point((x - 1, y - 1), fill=rgba("#F2DD96"))
-        draw.rectangle((6, 6, 9, 9), fill=rgba("#1E2429"), outline=rgba("#D85B4A"))
-        draw.point((7, 7), fill=rgba("#F08A7A"))
-        draw.line((6, 11, 9, 11), fill=rgba("#C9A24B"))
-    elif kind == "battery":
-        draw.rounded_rectangle((3, 3, 12, 14), radius=2, fill=rgba("#3E454C"), outline=dark)
-        draw.line((4, 4, 11, 4), fill=rgba("#68737B"))
-        draw.rectangle((5, 1, 10, 3), fill=rgba("#9AA5AC"), outline=dark)
-        draw.point((5, 2), fill=rgba("#D3DADF"))
-        draw.rectangle((5, 6, 10, 12), fill=rgba("#1B2126"), outline=rgba(color))
-        draw.polygon([(8, 6), (6, 10), (8, 10), (7, 12), (11, 8), (9, 8)], fill=rgba(color))
-        draw.point((8, 7), fill=rgba(shade(color, 1.5)))
-        draw.line((4, 13, 11, 13), fill=rgba("#22272D"))
-    elif kind == "wrench":
-        draw.line((4, 13, 12, 4), fill=dark, width=4)
-        draw.line((4, 12, 11, 4), fill=c, width=2)
-        draw.line((5, 12, 11, 5), fill=rgba(shade(color, 1.35)))
-        draw.arc((9, 1, 15, 7), 30, 300, fill=c, width=2)
-        draw.arc((9, 1, 15, 7), 40, 160, fill=rgba(shade(color, 1.3)))
-        draw.arc((1, 10, 7, 16), 180, 450, fill=c, width=2)
-        draw.point((3, 14), fill=dark)
-    elif kind == "tap":
-        draw.line((3, 12, 11, 4), fill=dark, width=4)
-        draw.line((3, 11, 10, 4), fill=c, width=2)
-        draw.line((4, 11, 10, 5), fill=rgba(shade(color, 1.3)))
-        draw.rectangle((9, 2, 14, 5), fill=c, outline=dark)
-        draw.line((10, 3, 13, 3), fill=rgba(shade(color, 1.35)))
-        draw.rectangle((12, 5, 14, 7), fill=rgba("#7E8A91"), outline=dark)
-        draw.point((13, 8), fill=rgba("#D99A35"))
-        draw.point((13, 9), fill=rgba("#B7811F"))
-        draw.line((4, 13, 7, 13), fill=rgba("#B78ADE"), width=2)
-    return image
+    direct = {
+        "tin_ore": "mekanism/block/tin_ore.png",
+        "deepslate_tin_ore": "mekanism/block/deepslate_tin_ore.png",
+        "tin_block": "mekanism/block/block_tin.png",
+        "bronze_block": "mekanism/block/block_bronze.png",
+        "coal_block": "vanilla/blocks/coal_block.png",
+        "basic_machine_casing": "mekanism/block/steel_casing.png",
+        "machine_side": "mekanism/block/steel_casing.png",
+        "machine_top": "mekanism/block/steel_casing.png",
+        "machine_bottom": "mekanism/block/steel_casing.png",
+    }
+    for name, source in direct.items():
+        save(frame16(load_src(source)), "block", name)
+    # Gelwood: vanilla wood recolored through the Voltworks duotone ramp.
+    for name, source, dark, light in (
+        ("gelwood_log", "vanilla/blocks/dark_oak_log.png", "#3E2C1E", "#9A7148"),
+        ("gelwood_log_top", "vanilla/blocks/dark_oak_log_top.png", "#513A2A", "#C29A6C"),
+        ("gelwood_leaves", "vanilla/blocks/oak_leaves.png", "#1E432E", "#6B9455"),
+        ("gelwood_sapling", "vanilla/blocks/oak_sapling.png", "#2E553A", "#70B060"),
+    ):
+        save(duotone(load_src(source), dark, light), "block", name)
+    # Cables: a Mekanism conductor band rotated onto a dark sheath derived
+    # from the vanilla iron block.
+    for name, band, band_dark, band_light, bg_dark, bg_light in (
+        ("copper_cable", "mekanism/block/basic_universal_cable.png",
+         "#7A3E1E", "#F6C79B", "#12151A", "#2A3037"),
+        ("insulated_cable", "mekanism/block/basic_pressurized_tube.png",
+         "#20262B", "#5A646D", "#15181B", "#333A41"),
+    ):
+        canvas = duotone(load_src("vanilla/blocks/iron_block.png"), bg_dark, bg_light)
+        strip = frame16(load_src(band)).rotate(90, expand=False)
+        canvas.alpha_composite(duotone(strip, band_dark, band_light))
+        save(canvas, "block", name)
+    # Machine fronts: Mekanism machine faces (animated frames flattened to the
+    # first frame). The solid-fuel generator keeps the vanilla furnace face,
+    # which also provides the lit variant.
+    fronts = {
+        "electric_furnace": ("mekanism/block/energized_smelter/front.png",
+                             "mekanism/block/energized_smelter/front_active.png"),
+        "macerator": ("mekanism/block/crusher/front.png",
+                      "mekanism/block/crusher/front_active.png"),
+        "extractor": ("mekanism/block/enrichment_chamber/front.png",
+                      "mekanism/block/enrichment_chamber/front_active.png"),
+        "compressor": ("mekanism/block/osmium_compressor/front.png",
+                       "mekanism/block/osmium_compressor/front_active.png"),
+        "solid_fuel_generator": ("vanilla/blocks/furnace_front.png",
+                                 "vanilla/blocks/furnace_front_on.png"),
+    }
+    for kind, (off, on) in fronts.items():
+        save(frame16(load_src(off)), "block", f"{kind}_front_off")
+        save(frame16(load_src(on)), "block", f"{kind}_front_on")
+    # BatBox: Mekanism bin face; the off state extinguishes its green LEDs.
+    bin_face = frame16(load_src("mekanism/block/bin_front.png"))
+    save(recolor_green(bin_face, (46, 52, 58)), "block", "batbox_front_off")
+    save(bin_face, "block", "batbox_front_on")
 
 
 def make_item_textures() -> None:
-    specs = {
-        "raw_tin": ("raw", "#A9C7C9"), "tin_ingot": ("ingot", "#B9D4D2"),
-        "bronze_ingot": ("ingot", "#C98550"), "rubber": ("rubber", "#252D33"),
-        "sticky_resin": ("resin", "#D99A35"), "copper_dust": ("dust", "#D47B45"),
-        "tin_dust": ("dust", "#B9D4D2"), "iron_dust": ("dust", "#C4C9C7"),
-        "gold_dust": ("dust", "#E5C84B"), "bronze_dust": ("dust", "#C98550"),
-        "coal_dust": ("dust", "#4A5156"), "iron_plate": ("plate", "#C4C9C7"),
-        "copper_plate": ("plate", "#D47B45"), "tin_plate": ("plate", "#B9D4D2"),
-        "bronze_plate": ("plate", "#C98550"), "electronic_circuit": ("circuit", "#79C78D"),
-        "re_battery": ("battery", "#55C77A"), "wrench": ("wrench", "#B8C4C8"),
-        "tree_tap": ("tap", "#B8C4C8"),
+    direct = {
+        "raw_tin": "mekanism/item/raw_tin.png",
+        "tin_ingot": "mekanism/item/ingot_tin.png",
+        "bronze_ingot": "mekanism/item/ingot_bronze.png",
+        "tin_dust": "mekanism/item/dust_tin.png",
+        "bronze_dust": "mekanism/item/dust_bronze.png",
+        "copper_dust": "mekanism/item/dust_copper.png",
+        "iron_dust": "mekanism/item/dust_iron.png",
+        "gold_dust": "mekanism/item/dust_gold.png",
+        "coal_dust": "mekanism/item/dust_coal.png",
+        "electronic_circuit": "mekanism/item/basic_control_circuit.png",
+        "re_battery": "mekanism/item/energy_tablet.png",
+        "wrench": "create/item/wrench.png",
+        "tree_tap": "create/block/spout.png",
+        "iron_plate": "create/item/iron_sheet.png",
+        "copper_plate": "create/item/copper_sheet.png",
+        "bronze_plate": "create/item/brass_sheet.png",
     }
-    for name, (kind, color) in specs.items():
-        save(item_image(kind, color, len(name)), "item", name)
+    for name, source in direct.items():
+        save(frame16(load_src(source)), "item", name)
+    # Tin plate: the Create iron sheet pushed onto the Voltworks tin ramp.
+    save(duotone(frame16(load_src("create/item/iron_sheet.png")),
+                 "#7E8C8C", "#DCEAE7"), "item", "tin_plate")
+    # Rubber and resin share the vanilla slime silhouette on two ramps.
+    slime = frame16(load_src("vanilla/items/slime_ball.png"))
+    save(duotone(slime, "#0E1114", "#40474E"), "item", "rubber")
+    save(duotone(slime, "#8A5518", "#FFDF9A"), "item", "sticky_resin")
 
 
-def make_gui(name: str, accent: str, slots: list[tuple[int, int]], arrow: bool) -> None:
-    """256x256 GUI sheet: a 176x166 industrial panel plus sprite regions.
+def make_gui(name: str, slots: list[tuple[int, int]], arrow: bool) -> None:
+    """Assemble the 256x256 GUI sheet from vanilla furnace chrome.
 
-    Slot coordinates must stay in sync with MachineMenu; the empty progress
-    trough at (52,35) matches MachineScreen's blit of the filled sprite that
-    lives at (176,0).
+    Slot coordinates must stay in sync with MachineMenu. The empty progress
+    arrow sits at (52,35) under MachineScreen's blit of the filled vanilla
+    arrow sprite that lives at (176,0); the VU trough at (10,52) is a
+    stretched Mekanism bar tile that the screen paints the charge over.
     """
-    image = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(image)
-    # Panel: dark steel plate with a hard border and a top-left light.
-    draw.rectangle((0, 0, 175, 165), fill=rgba("#262E35"))
-    for y in range(3, 165, 4):
-        draw.line((3, y, 172, y), fill=rgba("#242B32"))
-    draw.rectangle((0, 0, 175, 165), outline=rgba("#0B0F13"))
-    draw.rectangle((1, 1, 174, 164), outline=rgba("#39434B"))
-    draw.line((2, 2, 173, 2), fill=rgba("#556069"))
-    draw.line((2, 2, 2, 163), fill=rgba("#48525A"))
-    draw.line((3, 163, 172, 163), fill=rgba("#14191E"))
-    draw.line((173, 3, 173, 162), fill=rgba("#1A1F25"))
-    # Title strip with a physical accent rule underneath.
-    draw.rectangle((4, 4, 171, 15), fill=rgba("#20272E"))
-    draw.line((5, 16, 170, 16), fill=rgba(accent))
-    draw.line((5, 17, 170, 17), fill=rgba(shade(accent, 0.55)))
-    # Recessed VU meter trough (MachineScreen paints the fill over it).
-    draw.rectangle((10, 52, 165, 59), fill=rgba("#0E141A"), outline=rgba("#0B0F13"))
-    draw.line((11, 53, 164, 53), fill=rgba("#070A0D"))
-    draw.line((11, 58, 164, 58), fill=rgba("#3A444C"))
-    for x in range(15, 165, 15):
-        draw.line((x, 56, x, 58), fill=rgba("#2E3941"))
-        draw.point((x, 55), fill=rgba("#39434B"))
-
-    def slot(x: int, y: int) -> None:
-        # Drop shadow, inset hole, then a lit lower/right lip.
-        draw.rectangle((x - 1, y - 1, x + 17, y + 17), fill=rgba("#141A1F"), outline=rgba("#0B0F13"))
-        draw.rectangle((x, y, x + 16, y + 16), fill=rgba("#171E24"))
-        draw.line((x, y, x + 16, y), fill=rgba("#0A0E12"))
-        draw.line((x, y, x, y + 16), fill=rgba("#0A0E12"))
-        draw.line((x + 1, y + 16, x + 16, y + 16), fill=rgba("#55636C"))
-        draw.line((x + 16, y + 1, x + 16, y + 16), fill=rgba("#48555E"))
-        draw.point((x + 16, y), fill=rgba("#39434B"))
-
+    base = load_src("vanilla/gui/furnace.png")
+    socket = base.crop((55, 16, 73, 34))           # vanilla slot socket, 18x18
+    empty_arrow = base.crop((80, 35, 102, 50))     # vanilla dark progress arrow
+    filled_source = base.crop((177, 14, 199, 30))  # vanilla white arrow, 22x16
+    flat = base.crop((16, 60, 48, 70))             # flat panel swatch
+    # Rebuild the filled sprite with a transparent background (the source
+    # sheet bakes panel grey behind its sprites) and clear the old sprite
+    # area: flame leftovers would otherwise float outside the panel.
+    filled = Image.new("RGBA", (22, 16), (0, 0, 0, 0))
+    sp, tp = filled_source.load(), filled.load()
+    for y in range(16):
+        for x in range(22):
+            pixel = sp[x, y]
+            if pixel[:3] != (198, 198, 198):
+                tp[x, y] = pixel
+    base.paste(Image.new("RGBA", (24, 32), (0, 0, 0, 0)), (176, 0))
+    # Erase the vanilla machine sockets, flame and arrow: our menu places
+    # its slots elsewhere.
+    base.paste(flat.resize((89, 57)), (52, 14))
+    # Recessed VU trough (MachineScreen paints the charge over it). The
+    # source tile carries a white edge highlight, so it is pushed onto a
+    # dark ramp instead of being stretched raw.
+    bar = duotone(frame16(load_src("mekanism/gui/bar_base.png")).resize(
+        (156, 7), Image.Resampling.NEAREST), "#12161A", "#2A323A")
+    base.paste(bar, (10, 52))
     for x, y in slots:
-        slot(x, y)
-    for row in range(3):
-        for col in range(9):
-            slot(8 + col * 18, 84 + row * 18)
-    for col in range(9):
-        slot(8 + col * 18, 142)
+        base.paste(socket, (x - 1, y - 1))
     if arrow:
-        # Empty progress trough exactly where MachineScreen overlays the fill.
-        draw.rectangle((52, 35, 75, 42), fill=rgba("#141A1F"), outline=rgba("#0B0F13"))
-        draw.polygon([(53, 38), (67, 38), (67, 36), (74, 39), (67, 42), (67, 40), (53, 40)],
-                     fill=rgba("#2E3941"))
-        draw.line((54, 39, 66, 39), fill=rgba("#3A444C"))
-    # Filled progress arrow sprite lives outside the visible 176x166 panel.
-    draw.rectangle((176, 0, 199, 7), fill=rgba("#141A1F"))
-    draw.polygon([(176, 2), (190, 2), (190, 0), (198, 4), (190, 8), (190, 6), (176, 6)],
-                 fill=rgba(accent))
-    draw.line((178, 3, 189, 3), fill=rgba(shade(accent, 1.3)))
-    draw.point((177, 5), fill=rgba(shade(accent, 0.7)))
-    save(image, "gui", name)
-    icon = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    d = ImageDraw.Draw(icon)
-    if name == "generator_gui":
-        d.rectangle((4, 2, 11, 14), fill=rgba("#242B32"), outline=rgba("#14191E"))
-        d.polygon([(8, 4), (10, 7), (10, 11), (6, 11), (5, 8)], fill=rgba(accent))
-        d.polygon([(8, 7), (9, 8), (8, 10), (7, 8)], fill=rgba("#FFD97A"))
-        d.point((13, 3), fill=rgba(PALETTE["ind_on"]))
-    elif name == "machine_gui":
-        d.polygon([(9, 1), (3, 9), (7, 9), (5, 15), (13, 6), (9, 6)], fill=rgba(accent),
-                  outline=rgba("#101820"))
-        d.point((8, 5), fill=rgba("#D5E4DF"))
-    else:
-        d.rectangle((3, 3, 12, 13), fill=rgba("#24333B"), outline=rgba(accent), width=2)
-        d.line((5, 6, 10, 6), fill=rgba(accent), width=2)
-        d.line((5, 9, 10, 9), fill=rgba(accent), width=2)
-        pixel_text(d, "LV", 5, 5, "#C4E2CA")
-    save(icon, "gui", f"icon_{name.split('_')[0]}")
+        base.paste(empty_arrow, (52, 35))
+        base.paste(filled, (176, 0))
+    save(base, "gui", name)
+    # Inventory icons assembled from the matching block textures.
+    icon_sources = {
+        "machine": "mekanism/block/steel_casing.png",
+        "generator": "vanilla/blocks/furnace_front.png",
+        "batbox": "mekanism/block/bin_front.png",
+    }
+    key = name.split("_")[0]
+    save(frame16(load_src(icon_sources[key])), "gui", f"icon_{key}")
 
 
 def make_icon() -> None:
@@ -881,9 +513,9 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     make_block_textures()
     make_item_textures()
-    make_gui("machine_gui", "#6E9EAA", [(26, 35), (116, 35), (71, 62)], arrow=True)
-    make_gui("generator_gui", "#D88435", [(26, 35), (116, 35)], arrow=False)
-    make_gui("batbox_gui", "#62B982", [(26, 35), (26, 62)], arrow=False)
+    make_gui("machine_gui", [(26, 35), (116, 35), (71, 62)], arrow=True)
+    make_gui("generator_gui", [(26, 35), (116, 35)], arrow=False)
+    make_gui("batbox_gui", [(26, 35), (26, 62)], arrow=False)
     make_icon()
     make_models_and_states()
     make_lang()

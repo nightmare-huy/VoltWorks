@@ -39,8 +39,8 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             graphics.fill(x + 11 + tick, y + 57, x + 12 + tick, y + 58, 0xFF33464F);
         }
         if (menu.getMaxProgress() > 0) {
-            int progressWidth = Math.max(0, Math.min(24, menu.getProgress() * 24 / menu.getMaxProgress()));
-            graphics.blit(texture, x + 52, y + 35, 176, 0, progressWidth, 8, 256, 256);
+            int progressWidth = Math.max(0, Math.min(22, menu.getProgress() * 22 / menu.getMaxProgress()));
+            graphics.blit(texture, x + 52, y + 35, 176, 0, progressWidth, 16, 256, 256);
         }
     }
 
@@ -48,7 +48,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         super.renderLabels(graphics, mouseX, mouseY);
         String energy = menu.getStoredVU() + " / " + menu.getMaxVU() + " VU";
-        graphics.drawString(font, energy, 8, 20, 0xA8D8FF, false);
+        graphics.drawString(font, energy, 8, 20, 0x2E4A5C, false);
     }
 
     @Override

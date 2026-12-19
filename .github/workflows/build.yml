@@ -113,6 +113,9 @@ jobs:
         id: gametest
         if: success()
         run: |
+          mkdir -p run
+          echo 'eula=true' > run/eula.txt
+          touch run/server.properties
           set +e
           timeout 240s gradle runGameTestServer --no-daemon > gametest.log 2>&1
           status=$?
@@ -154,7 +157,14 @@ jobs:
           for log in unit.log datagen.log build.log gametest.log gametest-world.log server.log logs/latest.log run/logs/latest.log run-data/logs/latest.log; do
             if [ -f "$log" ]; then logs+=("$log"); fi
           done
-          python3 scripts/check_game_logs.py "${logs[@]}"
+          set +e
+          python3 scripts/check_game_logs.py "${logs[@]}" 2>&1 | tee logcheck.log
+          status=${PIPESTATUS[0]}
+          set -e
+          if [ "$status" -ne 0 ]; then
+            tail -60 logcheck.log | while IFS= read -r line; do echo "::error::LOGCHECK $line"; done
+            exit "$status"
+          fi
       - name: Upload mod jar
         if: success()
         uses: actions/upload-artifact@v4
