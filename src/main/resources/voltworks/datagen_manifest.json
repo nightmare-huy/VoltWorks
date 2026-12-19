@@ -2111,16 +2111,8 @@
           "type": "minecraft:in_square"
         },
         {
-          "height": {
-            "max_inclusive": {
-              "above_bottom": 80
-            },
-            "min_inclusive": {
-              "above_bottom": 40
-            },
-            "type": "minecraft:trapezoid"
-          },
-          "type": "minecraft:height_range"
+          "heightmap": "MOTION_BLOCKING",
+          "type": "minecraft:heightmap"
         },
         {
           "type": "minecraft:biome"
@@ -2140,10 +2132,10 @@
         {
           "height": {
             "max_inclusive": {
-              "above_bottom": 72
+              "above_bottom": 120
             },
             "min_inclusive": {
-              "above_bottom": 0
+              "above_bottom": 40
             },
             "type": "minecraft:trapezoid"
           },

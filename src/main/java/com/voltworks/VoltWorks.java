@@ -20,5 +20,6 @@ public final class VoltWorks {
         modBus.addListener(VoltworksDataGen::gatherData);
         modBus.addListener(Registration::buildCreativeModeTabContents);
         MinecraftForge.EVENT_BUS.addListener(VoltNetworkManager::onLevelTick);
+        MinecraftForge.EVENT_BUS.addListener(VoltNetworkManager::onLevelUnload);
     }
 }

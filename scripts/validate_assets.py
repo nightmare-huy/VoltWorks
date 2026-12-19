@@ -23,7 +23,8 @@ def png_size(path: Path) -> tuple[int, int]:
 def main() -> None:
     for path in (MAIN / "assets/voltworks/textures").rglob("*.png"):
         size = png_size(path)
-        expected = (256, 256) if "gui" in path.parts and path.name not in {"icon_machine.png", "icon_batbox.png"} else (16, 16)
+        expected = (256, 256) if "gui" in path.parts and path.name not in {
+            "icon_machine.png", "icon_batbox.png", "icon_generator.png"} else (16, 16)
         assert size == expected, f"{path}: expected {expected}, got {size}"
     assert png_size(MAIN / "assets/voltworks/icon.png") == (256, 256)
     assert png_size(MAIN / "voltworks.png") == (256, 256)
@@ -31,7 +32,8 @@ def main() -> None:
     template = MAIN / "data/voltworks/structures/empty3x3x3.nbt"
     assert template.exists(), f"Missing GameTest structure: {template}"
     assert gzip.decompress(template.read_bytes()).startswith(b"\x0a\x00\x00"), "Invalid NBT GameTest structure"
-    for name in ("blocks-isometric.png", "items-grid.png", "machine-gui.png", "batbox-gui.png"):
+    for name in ("blocks-isometric.png", "items-grid.png", "machine-gui.png", "batbox-gui.png",
+                 "generator-gui.png"):
         preview = ROOT / "docs/screenshots" / name
         assert preview.exists(), f"Missing committed visual preview: {preview}"
         assert png_size(preview)[0] >= 256 and png_size(preview)[1] >= 256, f"Preview is too small: {preview}"

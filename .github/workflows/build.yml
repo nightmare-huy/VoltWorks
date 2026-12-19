@@ -41,13 +41,19 @@ jobs:
             python3 scripts/generate_assets.py
             python3 scripts/visual_report.py
             python3 scripts/validate_assets.py
-            git diff --exit-code
+            dirty=$(git status --porcelain | grep -vE '\.log$' || true)
+            if [ -n "$dirty" ]; then
+              echo "Generated assets differ from the committed state:"
+              echo "$dirty"
+              git --no-pager diff --stat
+              exit 1
+            fi
           } 2>&1 | tee regen.log
       - name: Publish regeneration diagnostics
         if: always() && steps.regen.outcome == 'failure'
         run: |
           tail -200 regen.log | while IFS= read -r line; do echo "::error::REGEN $line"; done
-          git diff --name-only | while IFS= read -r line; do echo "::error::REGENERATED FILE CHANGED $line"; done
+          git status --porcelain | grep -vE '\.log$' | while IFS= read -r line; do echo "::error::REGENERATED FILE CHANGED $line"; done
           exit 1
       - name: Run unit tests
         id: unit
@@ -64,7 +70,26 @@ jobs:
         if: success()
         run: |
           set -o pipefail
+          rm -rf /tmp/expected-generated
+          cp -r src/generated/resources /tmp/expected-generated
           gradle runData --no-daemon 2>&1 | tee datagen.log
+          python3 - <<'PY' 2>&1 | tee -a datagen.log
+          import json, pathlib, sys
+
+          def load(root):
+              base = pathlib.Path(root)
+              return {p.relative_to(base).as_posix(): json.loads(p.read_text(encoding="utf-8"))
+                      for p in sorted(base.rglob("*.json"))}
+
+          expected = load("/tmp/expected-generated")
+          actual = load("src/generated/resources")
+          if expected != actual:
+              for key in sorted(set(expected) | set(actual)):
+                  if expected.get(key) != actual.get(key):
+                      print("DATAGEN MISMATCH:", key)
+              sys.exit(1)
+          print(f"DataGen output matches committed resources ({len(actual)} JSON files)")
+          PY
       - name: Publish DataGen diagnostics
         if: always() && steps.datagen.outcome == 'failure'
         run: |
@@ -89,6 +114,7 @@ jobs:
           timeout 240s gradle runGameTestServer --no-daemon > gametest.log 2>&1
           status=$?
           set -e
+          cp run/logs/latest.log gametest-world.log 2>/dev/null || true
           if [ "$status" -ne 0 ]; then
             tail -160 gametest.log
             exit "$status"
@@ -120,7 +146,7 @@ jobs:
         if: always()
         run: |
           logs=()
-          for log in unit.log datagen.log build.log gametest.log server.log logs/latest.log run/logs/latest.log run-data/logs/latest.log; do
+          for log in unit.log datagen.log build.log gametest.log gametest-world.log server.log logs/latest.log run/logs/latest.log run-data/logs/latest.log; do
             if [ -f "$log" ]; then logs+=("$log"); fi
           done
           python3 scripts/check_game_logs.py "${logs[@]}"

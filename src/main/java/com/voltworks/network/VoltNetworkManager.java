@@ -31,6 +31,17 @@ public final class VoltNetworkManager {
         state(event.level).tick();
     }
 
+    /**
+     * NetworkState keeps a strong reference to its Level, which would pin the
+     * entry inside the WeakHashMap forever if the world is unloaded (single
+     * player world switch). Drop the whole state as soon as the level unloads.
+     */
+    public static void onLevelUnload(net.minecraftforge.event.level.LevelEvent.Unload event) {
+        if (event.getLevel() instanceof Level level) {
+            STATES.remove(level);
+        }
+    }
+
     public static void register(CableBlockEntity cable) {
         Level level = cable.getLevel();
         if (level != null && !level.isClientSide) {
@@ -70,8 +81,13 @@ public final class VoltNetworkManager {
         }
 
         private void tick() {
-            cables.entrySet().removeIf(entry -> entry.getValue().isRemoved()
+            boolean dropped = cables.entrySet().removeIf(entry -> entry.getValue().isRemoved()
                     || level.getBlockEntity(entry.getKey()) != entry.getValue());
+            if (dropped) {
+                // Safety net: unregister normally marks dirty, but a replaced or
+                // silently discarded entity must invalidate the topology too.
+                dirty = true;
+            }
             for (CableBlockEntity cable : cables.values()) {
                 cable.tick();
             }

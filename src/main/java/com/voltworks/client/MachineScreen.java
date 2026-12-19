@@ -20,7 +20,9 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         this.inventoryLabelX = 8;
         this.inventoryLabelY = 72;
         this.texture = new ResourceLocation(VoltWorks.MOD_ID,
-                menu.getMachineType().isBatBox() ? "textures/gui/batbox_gui.png" : "textures/gui/machine_gui.png");
+                menu.getMachineType().isBatBox() ? "textures/gui/batbox_gui.png"
+                        : menu.getMachineType().isGenerator() ? "textures/gui/generator_gui.png"
+                        : "textures/gui/machine_gui.png");
     }
 
     @Override

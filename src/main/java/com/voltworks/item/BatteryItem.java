@@ -35,8 +35,12 @@ public final class BatteryItem extends Item {
     }
 
     public static int receiveVU(ItemStack stack, int amount, boolean simulate) {
+        return receiveVU(stack, amount, simulate, VoltageTier.LV);
+    }
+
+    public static int receiveVU(ItemStack stack, int amount, boolean simulate, VoltageTier sourceTier) {
         VUStorage storage = storageFor(stack);
-        int received = storage.receiveVU(VoltageTier.LV, amount, simulate);
+        int received = storage.receiveVU(sourceTier, amount, simulate);
         if (!simulate) {
             setStoredVU(stack, storage.getStoredVU());
         }
@@ -44,8 +48,12 @@ public final class BatteryItem extends Item {
     }
 
     public static int extractVU(ItemStack stack, int amount, boolean simulate) {
+        return extractVU(stack, amount, simulate, VoltageTier.LV);
+    }
+
+    public static int extractVU(ItemStack stack, int amount, boolean simulate, VoltageTier requestedTier) {
         VUStorage storage = storageFor(stack);
-        int extracted = storage.extractVU(VoltageTier.LV, amount, simulate);
+        int extracted = storage.extractVU(requestedTier, amount, simulate);
         if (!simulate) {
             setStoredVU(stack, storage.getStoredVU());
         }
@@ -88,12 +96,10 @@ public final class BatteryItem extends Item {
 
     private static final class BatteryCapability implements ICapabilityProvider, IVUStorage {
         private final ItemStack stack;
-        private final VUStorage storage;
         private final LazyOptional<IVUStorage> optional = LazyOptional.of(() -> this);
 
         private BatteryCapability(ItemStack stack) {
             this.stack = stack;
-            this.storage = storageFor(stack);
         }
 
         @Override
@@ -103,22 +109,22 @@ public final class BatteryItem extends Item {
 
         @Override
         public int getStoredVU() {
-            return storage.getStoredVU();
+            return BatteryItem.getStoredVU(stack);
         }
 
         @Override
         public int getMaxVU() {
-            return storage.getMaxVU();
+            return CAPACITY;
         }
 
         @Override
         public VoltageTier getMaxInputTier() {
-            return storage.getMaxInputTier();
+            return VoltageTier.LV;
         }
 
         @Override
         public VoltageTier getMaxOutputTier() {
-            return storage.getMaxOutputTier();
+            return VoltageTier.LV;
         }
 
         @Override
@@ -133,20 +139,15 @@ public final class BatteryItem extends Item {
 
         @Override
         public int receiveVU(VoltageTier sourceTier, int maxReceive, boolean simulate) {
-            int received = storage.receiveVU(sourceTier, maxReceive, simulate);
-            if (!simulate) {
-                BatteryItem.setStoredVU(stack, storage.getStoredVU());
-            }
-            return received;
+            // Read through the live item NBT on every call: a cached storage
+            // snapshot would go stale as soon as the stack charge changes
+            // outside this capability (charging helpers, other mods, packets).
+            return BatteryItem.receiveVU(stack, maxReceive, simulate, sourceTier);
         }
 
         @Override
         public int extractVU(VoltageTier requestedTier, int maxExtract, boolean simulate) {
-            int extracted = storage.extractVU(requestedTier, maxExtract, simulate);
-            if (!simulate) {
-                BatteryItem.setStoredVU(stack, storage.getStoredVU());
-            }
-            return extracted;
+            return BatteryItem.extractVU(stack, maxExtract, simulate, requestedTier);
         }
     }
 }

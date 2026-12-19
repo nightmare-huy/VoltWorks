@@ -212,6 +212,17 @@ def render_gui(name: str, stored: int, maximum: int, progress: int, max_progress
         paste_item(source, "item", "tin_dust", 116, 35)
         paste_item(source, "item", "re_battery", 71, 62)
         title = "Electric Furnace / Macerator"
+    elif name == "generator_gui":
+        paste_item(source, "item", "re_battery", 116, 35)
+        # Original coal lump drawn for the fuel slot (the mod has no coal item art).
+        coal = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        cd = ImageDraw.Draw(coal)
+        cd.polygon([(3, 7), (6, 3), (11, 3), (14, 7), (12, 13), (5, 13)],
+                   fill=rgba("#2A2A2E"), outline=rgba("#141417"))
+        cd.polygon([(6, 4), (10, 4), (11, 6), (7, 7)], fill=rgba("#45454C"))
+        cd.point((7, 5), fill=rgba("#6A6A74"))
+        source.alpha_composite(coal, (26, 35))
+        title = "Solid Fuel Generator"
     else:
         paste_item(source, "item", "re_battery", 26, 35)
         paste_item(source, "item", "re_battery", 26, 62)
@@ -237,6 +248,7 @@ def main() -> None:
     render_items()
     render_gui("machine_gui", 32_000, 40_000, 96, 160)
     render_gui("batbox_gui", 32_000, 40_000, 0, 0)
+    render_gui("generator_gui", 3_200, 4_000, 0, 0)
     (OUT / "README.md").write_text(
         "# Voltworks visual report\n\n"
         "These PNG files are **generated asset previews**, not genuine Minecraft client screenshots.\n"
@@ -245,8 +257,9 @@ def main() -> None:
         "without a graphics runtime. Real client captures, when available, belong in a separate CI artifact.\n\n"
         "- `blocks-isometric.png`: blocks, cables, ore, machines in off/on states, and gelwood tree.\n"
         "- `items-grid.png`: item icons, plates, dusts, battery, wrench, and Tree Tap.\n"
-        "- `machine-gui.png`: full GUI with filled VU and progress.\n"
-        "- `batbox-gui.png`: full BatBox GUI with top/bottom battery slots and LV charge scale.\n\n"
+        "- `machine-gui.png`: full machine GUI with filled VU bar and progress arrow.\n"
+        "- `batbox-gui.png`: full BatBox GUI with top/bottom battery slots and LV charge scale.\n"
+        "- `generator-gui.png`: full generator GUI with fuel and RE-Battery charge slots.\n\n"
         "Regenerate with `python3 scripts/generate_assets.py && python3 scripts/visual_report.py`.\n",
         encoding="utf-8")
 
