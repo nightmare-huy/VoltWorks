@@ -17,7 +17,8 @@ public final class MachineRecipe implements Recipe<Container> {
     private final RecipeSerializer<MachineRecipe> serializer;
     private final Ingredient input;
     private final int inputCount;
-    /** Optional second ingredient consumed from slot 1 (e.g. coal dust + iron for steel). */
+    /** Optional second ingredient consumed from slot 2 (e.g. coal dust + iron for steel;
+     *  slot 1 is the output, so the auxiliary input lives in the discharge slot). */
     private final Ingredient input2;
     private final ItemStack output;
     private final int energyPerTick;
@@ -54,10 +55,10 @@ public final class MachineRecipe implements Recipe<Container> {
         if (input2 == null) {
             return true;
         }
-        if (container.getContainerSize() < 2) {
+        if (container.getContainerSize() < 3) {
             return false;
         }
-        ItemStack second = container.getItem(1);
+        ItemStack second = container.getItem(2);
         return second.getCount() >= 1 && input2.test(second);
     }
 

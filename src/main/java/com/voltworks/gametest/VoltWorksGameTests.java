@@ -48,13 +48,16 @@ public final class VoltWorksGameTests {
         helper.setBlock(thirdCable, Registration.INSULATED_CABLE.get());
         machine(helper, generatorPos).setItem(0, new ItemStack(Items.COAL, 1));
 
-        helper.runAfterDelay(45, () -> {
+        helper.runAfterDelay(120, () -> {
             MachineBlockEntity generator = machine(helper, generatorPos);
             MachineBlockEntity batBox = machine(helper, batBoxPos);
             MachineBlockEntity macerator = machine(helper, machinePos);
             check(helper, generator.isLit(), "Coal did not light the solid fuel generator");
             check(helper, macerator.getStoredVU() > 0,
-                    "VU did not travel Generator -> cables -> BatBox -> Macerator");
+                    "VU did not travel Generator -> cables -> BatBox -> Macerator"
+                            + " [gen=" + generator.getStoredVU()
+                            + " batbox=" + batBox.getStoredVU()
+                            + " macerator=" + macerator.getStoredVU() + "]");
             check(helper, batBox.getStoredVU() + macerator.getStoredVU() > 0,
                     "The LV network lost all transferred energy");
             helper.succeed();

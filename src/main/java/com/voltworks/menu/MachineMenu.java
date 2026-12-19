@@ -78,7 +78,7 @@ public class MachineMenu extends AbstractContainerMenu {
     /** Server-side GUI button: cycles the furnace smelting mode. */
     @Override
     public boolean clickMenuButton(Player player, int buttonId) {
-        if (buttonId == 0 && type == MachineType.ELECTRIC_FURNACE && container instanceof MachineBlockEntity machine) {
+        if (buttonId == 0 && type.hasBatch() && container instanceof MachineBlockEntity machine) {
             machine.cycleBatchMode();
             return true;
         }
@@ -173,6 +173,11 @@ public class MachineMenu extends AbstractContainerMenu {
                 return stack.getItem() instanceof com.voltworks.item.UpgradeItem;
             }
             if (type.isBatteryBox() || (type.isGenerator() && machineIndex == 1) || machineIndex == 2) {
+                if (type == MachineType.ELECTRIC_BLAST_FURNACE && machineIndex == 2) {
+                    // The blast furnace feeds its auxiliary ingredient
+                    // (coal dust) through the discharge slot.
+                    return true;
+                }
                 // Battery and discharge slots accept any chargeable VU item.
                 return stack.getCapability(com.voltworks.energy.VUCapability.VU_STORAGE, null).isPresent();
             }

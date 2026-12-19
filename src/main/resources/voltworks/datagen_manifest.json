@@ -185,6 +185,42 @@
         }
       }
     },
+    "assets/voltworks/blockstates/electric_blast_furnace.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/electric_blast_furnace_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/electric_blast_furnace_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/electric_blast_furnace_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/electric_blast_furnace_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/electric_blast_furnace_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/electric_blast_furnace_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/electric_blast_furnace_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/electric_blast_furnace_front_on",
+          "y": 270
+        }
+      }
+    },
     "assets/voltworks/blockstates/electric_furnace.json": {
       "variants": {
         "facing=east,lit=false": {
@@ -550,6 +586,150 @@
         }
       }
     },
+    "assets/voltworks/blockstates/mv_compressor.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/mv_compressor_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/mv_compressor_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/mv_compressor_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/mv_compressor_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/mv_compressor_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/mv_compressor_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/mv_compressor_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/mv_compressor_front_on",
+          "y": 270
+        }
+      }
+    },
+    "assets/voltworks/blockstates/mv_electric_furnace.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/mv_electric_furnace_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/mv_electric_furnace_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/mv_electric_furnace_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/mv_electric_furnace_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/mv_electric_furnace_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/mv_electric_furnace_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/mv_electric_furnace_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/mv_electric_furnace_front_on",
+          "y": 270
+        }
+      }
+    },
+    "assets/voltworks/blockstates/mv_extractor.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/mv_extractor_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/mv_extractor_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/mv_extractor_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/mv_extractor_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/mv_extractor_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/mv_extractor_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/mv_extractor_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/mv_extractor_front_on",
+          "y": 270
+        }
+      }
+    },
+    "assets/voltworks/blockstates/mv_macerator.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/mv_macerator_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/mv_macerator_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/mv_macerator_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/mv_macerator_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/mv_macerator_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/mv_macerator_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/mv_macerator_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/mv_macerator_front_on",
+          "y": 270
+        }
+      }
+    },
     "assets/voltworks/blockstates/mv_machine_casing.json": {
       "variants": {
         "": {
@@ -706,6 +886,7 @@
       "block.voltworks.deepslate_nickel_ore": "Deepslate Nickel Ore",
       "block.voltworks.deepslate_tin_ore": "Deepslate Tin Ore",
       "block.voltworks.diamond_drill": "Diamond Drill",
+      "block.voltworks.electric_blast_furnace": "Electric Blast Furnace",
       "block.voltworks.electric_furnace": "Electric Furnace",
       "block.voltworks.electronic_circuit": "Electronic Circuit",
       "block.voltworks.energy_upgrade": "Energy Storage Upgrade",
@@ -728,6 +909,10 @@
       "block.voltworks.mfe": "MV MFE",
       "block.voltworks.mining_drill": "Mining Drill",
       "block.voltworks.multi_tool": "Electric Multi-Tool",
+      "block.voltworks.mv_compressor": "MV Compressor",
+      "block.voltworks.mv_electric_furnace": "MV Electric Furnace",
+      "block.voltworks.mv_extractor": "MV Extractor",
+      "block.voltworks.mv_macerator": "MV Macerator",
       "block.voltworks.mv_machine_casing": "MV Machine Casing",
       "block.voltworks.nickel_dust": "Nickel Dust",
       "block.voltworks.nickel_ingot": "Nickel Ingot",
@@ -823,6 +1008,7 @@
       "item.voltworks.deepslate_nickel_ore": "Deepslate Nickel Ore",
       "item.voltworks.deepslate_tin_ore": "Deepslate Tin Ore",
       "item.voltworks.diamond_drill": "Diamond Drill",
+      "item.voltworks.electric_blast_furnace": "Electric Blast Furnace",
       "item.voltworks.electric_furnace": "Electric Furnace",
       "item.voltworks.electronic_circuit": "Electronic Circuit",
       "item.voltworks.energy_upgrade": "Energy Storage Upgrade",
@@ -845,6 +1031,10 @@
       "item.voltworks.mfe": "MV MFE",
       "item.voltworks.mining_drill": "Mining Drill",
       "item.voltworks.multi_tool": "Electric Multi-Tool",
+      "item.voltworks.mv_compressor": "MV Compressor",
+      "item.voltworks.mv_electric_furnace": "MV Electric Furnace",
+      "item.voltworks.mv_extractor": "MV Extractor",
+      "item.voltworks.mv_macerator": "MV Macerator",
       "item.voltworks.mv_machine_casing": "MV Machine Casing",
       "item.voltworks.nickel_dust": "Nickel Dust",
       "item.voltworks.nickel_ingot": "Nickel Ingot",
@@ -1523,6 +1713,30 @@
       "parent": "minecraft:block/cube_all",
       "textures": {
         "all": "voltworks:block/deepslate_tin_ore"
+      }
+    },
+    "assets/voltworks/models/block/electric_blast_furnace_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/electric_blast_furnace_front_off",
+        "particle": "voltworks:block/electric_blast_furnace_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/electric_blast_furnace_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/electric_blast_furnace_front_on",
+        "particle": "voltworks:block/electric_blast_furnace_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
       }
     },
     "assets/voltworks/models/block/electric_furnace_front_off.json": {
@@ -2554,6 +2768,102 @@
         "west": "voltworks:block/machine_side"
       }
     },
+    "assets/voltworks/models/block/mv_compressor_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/mv_compressor_front_off",
+        "particle": "voltworks:block/mv_compressor_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/mv_compressor_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/mv_compressor_front_on",
+        "particle": "voltworks:block/mv_compressor_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/mv_electric_furnace_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/mv_electric_furnace_front_off",
+        "particle": "voltworks:block/mv_electric_furnace_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/mv_electric_furnace_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/mv_electric_furnace_front_on",
+        "particle": "voltworks:block/mv_electric_furnace_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/mv_extractor_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/mv_extractor_front_off",
+        "particle": "voltworks:block/mv_extractor_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/mv_extractor_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/mv_extractor_front_on",
+        "particle": "voltworks:block/mv_extractor_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/mv_macerator_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/mv_macerator_front_off",
+        "particle": "voltworks:block/mv_macerator_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/mv_macerator_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/mv_macerator_front_on",
+        "particle": "voltworks:block/mv_macerator_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
     "assets/voltworks/models/block/mv_machine_casing.json": {
       "parent": "minecraft:block/cube_all",
       "textures": {
@@ -2903,6 +3213,10 @@
         "layer0": "voltworks:item/diamond_drill"
       }
     },
+    "assets/voltworks/models/item/electric_blast_furnace.json": {
+      "parent": "voltworks:block/electric_blast_furnace_front_off",
+      "textures": {}
+    },
     "assets/voltworks/models/item/electric_furnace.json": {
       "parent": "voltworks:block/electric_furnace_front_off",
       "textures": {}
@@ -3014,6 +3328,22 @@
       "textures": {
         "layer0": "voltworks:item/multi_tool"
       }
+    },
+    "assets/voltworks/models/item/mv_compressor.json": {
+      "parent": "voltworks:block/mv_compressor_front_off",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/mv_electric_furnace.json": {
+      "parent": "voltworks:block/mv_electric_furnace_front_off",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/mv_extractor.json": {
+      "parent": "voltworks:block/mv_extractor_front_off",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/mv_macerator.json": {
+      "parent": "voltworks:block/mv_macerator_front_off",
+      "textures": {}
     },
     "assets/voltworks/models/item/mv_machine_casing.json": {
       "parent": "voltworks:block/mv_machine_casing",
@@ -3675,6 +4005,25 @@
       ],
       "type": "minecraft:block"
     },
+    "data/voltworks/loot_tables/blocks/electric_blast_furnace.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:electric_blast_furnace",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
     "data/voltworks/loot_tables/blocks/electric_furnace.json": {
       "pools": [
         {
@@ -3876,6 +4225,82 @@
           "entries": [
             {
               "name": "voltworks:mfe",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/mv_compressor.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:mv_compressor",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/mv_electric_furnace.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:mv_electric_furnace",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/mv_extractor.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:mv_extractor",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/mv_macerator.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:mv_macerator",
               "type": "minecraft:item"
             }
           ],
@@ -4540,6 +4965,31 @@
         "item": "voltworks:diamond_drill"
       },
       "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/electric_blast_furnace.json": {
+      "key": {
+        "A": {
+          "item": "voltworks:advanced_circuit"
+        },
+        "B": {
+          "item": "voltworks:cupronickel_heating_coil"
+        },
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "S": {
+          "item": "voltworks:steel_plate"
+        }
+      },
+      "pattern": [
+        "SCS",
+        "ACA",
+        "CBC"
+      ],
+      "result": {
+        "item": "voltworks:electric_blast_furnace"
+      },
+      "type": "minecraft:crafting_shaped"
     },
     "data/voltworks/recipes/electric_furnace.json": {
       "key": {
@@ -5243,6 +5693,118 @@
         "item": "voltworks:multi_tool"
       },
       "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/mv_compressor.json": {
+      "key": {
+        "A": {
+          "item": "voltworks:advanced_circuit"
+        },
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "L": {
+          "item": "voltworks:compressor"
+        },
+        "M": {
+          "item": "voltworks:mv_machine_casing"
+        },
+        "S": {
+          "item": "voltworks:steel_plate"
+        }
+      },
+      "pattern": [
+        "SCS",
+        "AMA",
+        "CLC"
+      ],
+      "result": {
+        "item": "voltworks:mv_compressor"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/mv_electric_furnace.json": {
+      "key": {
+        "A": {
+          "item": "voltworks:advanced_circuit"
+        },
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "L": {
+          "item": "voltworks:electric_furnace"
+        },
+        "M": {
+          "item": "voltworks:mv_machine_casing"
+        },
+        "S": {
+          "item": "voltworks:steel_plate"
+        }
+      },
+      "pattern": [
+        "SCS",
+        "AMA",
+        "CLC"
+      ],
+      "result": {
+        "item": "voltworks:mv_electric_furnace"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/mv_extractor.json": {
+      "key": {
+        "A": {
+          "item": "voltworks:advanced_circuit"
+        },
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "L": {
+          "item": "voltworks:extractor"
+        },
+        "M": {
+          "item": "voltworks:mv_machine_casing"
+        },
+        "S": {
+          "item": "voltworks:steel_plate"
+        }
+      },
+      "pattern": [
+        "SCS",
+        "AMA",
+        "CLC"
+      ],
+      "result": {
+        "item": "voltworks:mv_extractor"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/mv_macerator.json": {
+      "key": {
+        "A": {
+          "item": "voltworks:advanced_circuit"
+        },
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "L": {
+          "item": "voltworks:macerator"
+        },
+        "M": {
+          "item": "voltworks:mv_machine_casing"
+        },
+        "S": {
+          "item": "voltworks:steel_plate"
+        }
+      },
+      "pattern": [
+        "SCS",
+        "AMA",
+        "CLC"
+      ],
+      "result": {
+        "item": "voltworks:mv_macerator"
+      },
+      "type": "minecraft:crafting_shaped"
     },
     "data/voltworks/recipes/mv_machine_casing.json": {
       "key": {

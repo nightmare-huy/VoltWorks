@@ -278,6 +278,62 @@ def draw_solar_top() -> Image.Image:
     return img
 
 
+# Glyph pixel maps for the MV machine faces (window area x4..11, y4..11).
+MV_GLYPHS = {
+    "gear": [(8, 4), (7, 5), (8, 5), (6, 6), (9, 6), (5, 7), (10, 7), (4, 8), (11, 8),
+             (5, 8), (10, 8), (6, 9), (9, 9), (7, 10), (8, 10), (8, 11)],
+    "press": [(8, 5), (8, 6), (8, 7), (6, 8), (7, 8), (8, 8), (9, 8), (10, 8),
+              (7, 9), (8, 9), (9, 9), (8, 10)],
+    "drop": [(8, 5), (7, 6), (8, 6), (9, 6), (6, 7), (7, 7), (8, 7), (9, 7), (10, 7),
+             (6, 8), (7, 8), (8, 8), (9, 8), (10, 8), (7, 9), (8, 9), (9, 9), (8, 10)],
+    "coil": [(5, 6), (6, 7), (7, 6), (8, 7), (9, 6), (10, 7),
+             (5, 9), (6, 8), (7, 9), (8, 8), (9, 9), (10, 8)],
+    "flame": [(8, 4), (7, 5), (8, 5), (9, 5), (7, 6), (8, 6), (9, 6),
+              (6, 7), (7, 7), (9, 7), (10, 7), (6, 8), (7, 8), (8, 8), (9, 8), (10, 8),
+              (7, 9), (8, 9), (9, 9), (8, 10)],
+}
+
+
+def draw_mv_front(glyph: str, lit: bool) -> Image.Image:
+    """Original16x16 MV machine face: warm steel, brass frame, glyph window.
+
+    The window glows when the machine is lit; the glyph itself is brass on
+    the dark variant and hot-white on the lit one."""
+    base = (0x7E, 0x86, 0x8C)
+    dark = (0x4A, 0x50, 0x55)
+    light = (0xB9, 0xC0, 0xC5)
+    brass = (0xC9, 0x9A, 0x34)
+    brass_d = (0x8A, 0x6A, 0x1F)
+    win_dark = (0x2A, 0x2E, 0x31)
+    win_lit = (0xD9, 0x8A, 0x33)
+    glyph_off = brass
+    glyph_on = (0xF4, 0xBC, 0x72)
+    img = Image.new("RGBA", (16, 16), dark + (255,))
+    px = img.load()
+    for y in range(1, 15):
+        for x in range(1, 15):
+            c = base
+            if x == 1 or y == 1:
+                c = light
+            if x == 14 or y == 14:
+                c = dark
+            px[x, y] = c + (255,)
+    for x in range(2, 14):
+        px[x, 2] = brass + (255,)
+        px[x, 13] = brass_d + (255,)
+    for y in range(2, 14):
+        px[2, y] = brass + (255,)
+        px[13, y] = brass_d + (255,)
+    window = win_lit if lit else win_dark
+    for y in range(4, 12):
+        for x in range(4, 12):
+            px[x, y] = window + (255,)
+    glyph = glyph_on if lit else glyph_off
+    for x, y in MV_GLYPHS[glyph if glyph in MV_GLYPHS else "gear"]:
+        px[x, y] = glyph + (255,)
+    return img
+
+
 def make_block_textures() -> None:
     direct = {
         "tin_ore": "mekanism/block/tin_ore.png",
@@ -340,6 +396,10 @@ def make_block_textures() -> None:
     save(draw_mfe_front(lit=False), "block", "mfe_front_off")
     save(draw_mfe_front(lit=True), "block", "mfe_front_on")
     save(draw_geothermal_front(), "block", "geothermal_front")
+    for kind, name in (("gear", "mv_macerator"), ("press", "mv_compressor"), ("drop", "mv_extractor"),
+                       ("coil", "mv_electric_furnace"), ("flame", "electric_blast_furnace")):
+        save(draw_mv_front(kind, lit=False), "block", f"{name}_front_off")
+        save(draw_mv_front(kind, lit=True), "block", f"{name}_front_on")
     save(draw_solar_top(), "block", "solar_top")
     # MV world/material blocks: original procedural art (warm steel direction).
     save(draw_ore("#D7DBE0", "#8F959B"), "block", "nickel_ore")
@@ -997,7 +1057,8 @@ CABLE_ARMS = {
 def make_models_and_states() -> None:
     simple = ["tin_ore", "deepslate_tin_ore", "tin_block", "bronze_block", "coal_block", "basic_machine_casing", "gelwood_leaves",
               "nickel_ore", "deepslate_nickel_ore", "aluminum_ore", "steel_block", "aluminum_block", "mv_machine_casing", "cupronickel_heating_coil"]
-    machines = ["solid_fuel_generator", "batbox", "mfe", "electric_furnace", "macerator", "extractor", "compressor"]
+    machines = ["solid_fuel_generator", "batbox", "mfe", "electric_furnace", "macerator", "extractor", "compressor",
+                "mv_macerator", "mv_compressor", "mv_extractor", "mv_electric_furnace", "electric_blast_furnace"]
     for name in simple:
         dump(f"assets/voltworks/blockstates/{name}.json", {"variants": {"": {"model": f"voltworks:block/{name}"}}})
         dump(f"assets/voltworks/models/block/{name}.json", model("minecraft:block/cube_all", {"all": f"voltworks:block/{name}"}))
@@ -1119,6 +1180,16 @@ EN = {
     "gold_cable": "Gold Cable (Uninsulated)", "insulated_gold_cable": "Insulated Gold Cable",
     "transformer": "Transformer",
     "mfe": "MV MFE",
+    "mv_macerator": "MV дробилка",
+    "mv_compressor": "MV пресс",
+    "mv_extractor": "MV экстрактор",
+    "mv_electric_furnace": "MV электропечь",
+    "electric_blast_furnace": "Электродоменная печь",
+    "mv_macerator": "MV Macerator",
+    "mv_compressor": "MV Compressor",
+    "mv_extractor": "MV Extractor",
+    "mv_electric_furnace": "MV Electric Furnace",
+    "electric_blast_furnace": "Electric Blast Furnace",
     "geothermal_generator": "Геотермальный генератор",
     "solar_panel": "Солнечная панель MV",
     "geothermal_generator": "Geothermal Generator",
@@ -1373,6 +1444,22 @@ def make_recipes() -> None:
     dump("data/voltworks/recipes/solar_panel.json", shaped("solar_panel",
          ["GGG", "RER", "CCC"], {"G": "minecraft:glass", "R": "minecraft:redstone",
                                  "E": "voltworks:electronic_circuit", "C": "voltworks:copper_cable"}))
+    # MV line: the LV machine plus steel, an MV casing and advanced circuits.
+    mv_upgrades = {
+        "mv_macerator": "voltworks:macerator",
+        "mv_compressor": "voltworks:compressor",
+        "mv_extractor": "voltworks:extractor",
+        "mv_electric_furnace": "voltworks:electric_furnace",
+    }
+    for name, base_machine in mv_upgrades.items():
+        dump(f"data/voltworks/recipes/{name}.json", shaped(name, ["SCS", "AMA", "CLC"],
+             {"S": "voltworks:steel_plate", "C": "voltworks:copper_cable",
+              "A": "voltworks:advanced_circuit", "M": "voltworks:mv_machine_casing",
+              "L": base_machine}))
+    dump("data/voltworks/recipes/electric_blast_furnace.json", shaped("electric_blast_furnace",
+         ["SCS", "ACA", "CBC"], {"S": "voltworks:steel_plate", "C": "voltworks:copper_cable",
+                                 "A": "voltworks:advanced_circuit",
+                                 "B": "voltworks:cupronickel_heating_coil"}))
     dump("data/voltworks/recipes/basic_machine_casing.json", shaped("basic_machine_casing", ["PPP", "P P", "PPP"], {"P": "voltworks:iron_plate"}))
     dump("data/voltworks/recipes/electronic_circuit.json", shaped("electronic_circuit", [" C ", "RPR", " C "], {"C": "voltworks:copper_cable", "R": "minecraft:redstone", "P": "voltworks:iron_plate"}))
     dump("data/voltworks/recipes/re_battery.json", shaped("re_battery", ["PCP", "R R", "PPP"], {"P": "voltworks:iron_plate", "C": "voltworks:copper_cable", "R": "voltworks:rubber"}))
@@ -1497,7 +1584,8 @@ def loot(name: str, drop: str | None = None) -> None:
 
 
 def make_loot_and_tags() -> None:
-    blocks = ["tin_ore", "deepslate_tin_ore", "tin_block", "bronze_block", "coal_block", "basic_machine_casing", "gelwood_sapling", "gelwood_log", "gelwood_leaves", "copper_cable", "insulated_cable", "gold_cable", "insulated_gold_cable", "transformer", "mfe", "geothermal_generator", "solar_panel", "solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor",
+    blocks = ["tin_ore", "deepslate_tin_ore", "tin_block", "bronze_block", "coal_block", "basic_machine_casing", "gelwood_sapling", "gelwood_log", "gelwood_leaves", "copper_cable", "insulated_cable", "gold_cable", "insulated_gold_cable", "transformer", "mfe", "geothermal_generator", "solar_panel",
+              "mv_macerator", "mv_compressor", "mv_extractor", "mv_electric_furnace", "electric_blast_furnace", "solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor",
               "nickel_ore", "deepslate_nickel_ore", "aluminum_ore", "steel_block", "aluminum_block", "mv_machine_casing", "cupronickel_heating_coil"]
     for name in blocks:
         drop = "voltworks:raw_tin" if name in ("tin_ore", "deepslate_tin_ore") else "voltworks:raw_nickel" if name in ("nickel_ore", "deepslate_nickel_ore") else "voltworks:raw_aluminum" if name == "aluminum_ore" else "voltworks:basic_machine_casing" if name in ("solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor") else None
@@ -1625,6 +1713,8 @@ def main() -> None:
     make_gui("generator_gui", [(26, 35), (116, 35), (152, 35), (152, 62)], arrow=False)
     make_gui("batbox_gui", [(26, 35), (26, 62), (152, 35), (152, 62)], arrow=False)
     make_gui("mfe_gui", [(26, 35), (26, 62), (134, 35), (152, 35), (134, 62), (152, 62)], arrow=False)
+    make_gui("mv_machine_gui", [(26, 35), (116, 35), (71, 62),
+                                (134, 35), (152, 35), (134, 62), (152, 62)], arrow=True)
     make_icon()
     make_models_and_states()
     make_lang()

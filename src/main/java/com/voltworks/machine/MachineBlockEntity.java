@@ -138,13 +138,18 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
 
     /** Smoke from the generator, sparks from the macerator, steam from the extractor. */
     private void emitWorkParticles(Level level, BlockPos pos, BlockState state) {
-        if (!lit || level.random.nextInt(type == MachineType.MACERATOR ? 4 : 7) != 0) {
+        MachineType kind = switch (type) {
+            case MV_MACERATOR -> MachineType.MACERATOR;
+            case MV_EXTRACTOR -> MachineType.EXTRACTOR;
+            default -> type;
+        };
+        if (!lit || level.random.nextInt(kind == MachineType.MACERATOR ? 4 : 7) != 0) {
             return;
         }
         if (!(level instanceof ServerLevel serverLevel)) {
             return;
         }
-        switch (type) {
+        switch (kind) {
             case GENERATOR -> serverLevel.sendParticles(ParticleTypes.SMOKE,
                     pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 1, 0.05, 0.0, 0.05, 0.01);
             case MACERATOR -> {
@@ -201,7 +206,14 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
         int overclockers = upgradeCount(UpgradeItem.Kind.OVERCLOCKER);
         int energy = UpgradeEffects.effectiveEnergy(recipe.energy, overclockers);
         int time = UpgradeEffects.effectiveTime(recipe.time, overclockers);
-        if (type == MachineType.ELECTRIC_FURNACE && BatchSmelting.isBatch(batchMode)) {
+        int speed = type.getSpeed();
+        if (speed > 1) {
+            // MV machines drain four times the VU per tick at a quarter
+            // of the LV duration: same total cost, four times the rate.
+            energy *= speed;
+            time = Math.max(1, time / speed);
+        }
+        if (type.hasBatch() && BatchSmelting.isBatch(batchMode)) {
             tickBatch(recipe, energy, time);
             return;
         }
@@ -221,6 +233,9 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
         if (progress >= time) {
             outputResult(result);
             items.get(INPUT_SLOT).shrink(recipe.inputCount);
+            if (recipe.second) {
+                items.get(2).shrink(1);
+            }
             progress = 0;
         }
     }
@@ -293,10 +308,10 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
     }
 
     private CurrentRecipe findRecipe(Level level) {
-        if (type == MachineType.ELECTRIC_FURNACE) {
+        if (type == MachineType.ELECTRIC_FURNACE || type == MachineType.MV_ELECTRIC_FURNACE) {
             for (SmeltingRecipe recipe : level.getRecipeManager().getAllRecipesFor(RecipeType.SMELTING)) {
                 if (recipe.matches(this, level)) {
-                    return new CurrentRecipe(recipe.getResultItem(level.registryAccess()), 1, 3, 100);
+                    return new CurrentRecipe(recipe.getResultItem(level.registryAccess()), 1, 3, 100, false);
                 }
             }
             return null;
@@ -308,7 +323,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
         for (MachineRecipe recipe : level.getRecipeManager().getAllRecipesFor(recipeType)) {
             if (recipe.matches(this, level)) {
                 return new CurrentRecipe(recipe.getOutput(), recipe.getInputCount(),
-                        recipe.getEnergyPerTick(), recipe.getProcessTime());
+                        recipe.getEnergyPerTick(), recipe.getProcessTime(), recipe.getInput2() != null);
             }
         }
         return null;
@@ -317,9 +332,10 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
     @SuppressWarnings("unchecked")
     private RecipeType<MachineRecipe> getCustomRecipeType() {
         return switch (type) {
-            case MACERATOR -> (RecipeType<MachineRecipe>) Registration.MACERATOR_RECIPE_TYPE.get();
-            case EXTRACTOR -> (RecipeType<MachineRecipe>) Registration.EXTRACTOR_RECIPE_TYPE.get();
-            case COMPRESSOR -> (RecipeType<MachineRecipe>) Registration.COMPRESSOR_RECIPE_TYPE.get();
+            case MACERATOR, MV_MACERATOR -> (RecipeType<MachineRecipe>) Registration.MACERATOR_RECIPE_TYPE.get();
+            case EXTRACTOR, MV_EXTRACTOR -> (RecipeType<MachineRecipe>) Registration.EXTRACTOR_RECIPE_TYPE.get();
+            case COMPRESSOR, MV_COMPRESSOR -> (RecipeType<MachineRecipe>) Registration.COMPRESSOR_RECIPE_TYPE.get();
+            case ELECTRIC_BLAST_FURNACE -> (RecipeType<MachineRecipe>) Registration.BLAST_FURNACE_RECIPE_TYPE.get();
             default -> throw new IllegalStateException("No custom recipe type for " + type);
         };
     }
@@ -481,7 +497,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
 
     /** GUI button: cycles Single -> 8 -> 16 -> 64 -> Single (furnace only). */
     public int cycleBatchMode() {
-        if (type == MachineType.ELECTRIC_FURNACE) {
+        if (type.hasBatch()) {
             batchMode = BatchSmelting.nextMode(batchMode);
             resetBatch();
             progress = 0;
@@ -698,6 +714,6 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    private record CurrentRecipe(ItemStack result, int inputCount, int energy, int time) {
+    private record CurrentRecipe(ItemStack result, int inputCount, int energy, int time, boolean second) {
     }
 }

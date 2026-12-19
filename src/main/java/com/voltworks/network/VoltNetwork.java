@@ -96,11 +96,25 @@ public final class VoltNetwork {
             if (available <= 0) {
                 continue;
             }
+            // Fair shares: every eligible sink gets an equal slice of what
+            // this source can offer, so HashMap iteration order can never
+            // starve one machine while another hoards the whole packet.
+            int eligible = 0;
             for (Endpoint sink : endpoints) {
-                if (moved >= budget || source.owner().equals(sink.owner()) || !sink.storage().canReceive()) {
+                if (!source.owner().equals(sink.owner()) && sink.storage().canReceive()) {
+                    eligible++;
+                }
+            }
+            if (eligible == 0) {
+                continue;
+            }
+            int share = Math.max(1, Math.min(available, budget - moved) / eligible);
+            for (Endpoint sink : endpoints) {
+                if (moved >= budget || available <= 0
+                        || source.owner().equals(sink.owner()) || !sink.storage().canReceive()) {
                     continue;
                 }
-                int requested = Math.min(available, budget - moved);
+                int requested = Math.min(share, Math.min(available, budget - moved));
                 int accepted = sink.storage().receiveVU(tier, requested, true);
                 if (accepted <= 0) {
                     continue;
@@ -117,8 +131,28 @@ public final class VoltNetwork {
                     // the source consistent if a custom capability is not atomic.
                     source.storage().receiveVU(tier, extracted - received, false);
                 }
-                if (available <= 0) {
-                    break;
+            }
+            // Leftovers (rounding, mid-pass fills) go to the first sink that
+            // still accepts, bounded by the packet budget.
+            for (Endpoint sink : endpoints) {
+                if (moved >= budget || available <= 0
+                        || source.owner().equals(sink.owner()) || !sink.storage().canReceive()) {
+                    continue;
+                }
+                int requested = Math.min(available, budget - moved);
+                int accepted = sink.storage().receiveVU(tier, requested, true);
+                if (accepted <= 0) {
+                    continue;
+                }
+                int extracted = source.storage().extractVU(tier, accepted, false);
+                if (extracted <= 0) {
+                    continue;
+                }
+                int received = sink.storage().receiveVU(tier, extracted, false);
+                available -= received;
+                moved += received;
+                if (received < extracted) {
+                    source.storage().receiveVU(tier, extracted - received, false);
                 }
             }
         }

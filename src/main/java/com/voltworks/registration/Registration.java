@@ -115,6 +115,13 @@ public final class Registration {
     public static final RegistryObject<Block> EXTRACTOR = machine("extractor", MachineType.EXTRACTOR);
     public static final RegistryObject<Block> COMPRESSOR = machine("compressor", MachineType.COMPRESSOR);
 
+    // MV processing line: four times the LV speed, four upgrade slots.
+    public static final RegistryObject<Block> MV_MACERATOR = machine("mv_macerator", MachineType.MV_MACERATOR);
+    public static final RegistryObject<Block> MV_COMPRESSOR = machine("mv_compressor", MachineType.MV_COMPRESSOR);
+    public static final RegistryObject<Block> MV_EXTRACTOR = machine("mv_extractor", MachineType.MV_EXTRACTOR);
+    public static final RegistryObject<Block> MV_ELECTRIC_FURNACE = machine("mv_electric_furnace", MachineType.MV_ELECTRIC_FURNACE);
+    public static final RegistryObject<Block> ELECTRIC_BLAST_FURNACE = machine("electric_blast_furnace", MachineType.ELECTRIC_BLAST_FURNACE);
+
     // MV materials: ores, alloy blocks, steel casing and the blast-furnace coil column.
     public static final RegistryObject<Block> NICKEL_ORE = block("nickel_ore",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
@@ -237,6 +244,11 @@ public final class Registration {
     public static final RegistryObject<Item> MACERATOR_ITEM = blockItem("macerator", MACERATOR);
     public static final RegistryObject<Item> EXTRACTOR_ITEM = blockItem("extractor", EXTRACTOR);
     public static final RegistryObject<Item> COMPRESSOR_ITEM = blockItem("compressor", COMPRESSOR);
+    public static final RegistryObject<Item> MV_MACERATOR_ITEM = blockItem("mv_macerator", MV_MACERATOR);
+    public static final RegistryObject<Item> MV_COMPRESSOR_ITEM = blockItem("mv_compressor", MV_COMPRESSOR);
+    public static final RegistryObject<Item> MV_EXTRACTOR_ITEM = blockItem("mv_extractor", MV_EXTRACTOR);
+    public static final RegistryObject<Item> MV_ELECTRIC_FURNACE_ITEM = blockItem("mv_electric_furnace", MV_ELECTRIC_FURNACE);
+    public static final RegistryObject<Item> ELECTRIC_BLAST_FURNACE_ITEM = blockItem("electric_blast_furnace", ELECTRIC_BLAST_FURNACE);
 
     public static final RegistryObject<BlockEntityType<MachineBlockEntity>> MACHINE_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("machine", () -> BlockEntityType.Builder.of(MachineBlockEntity::new,
@@ -310,6 +322,8 @@ public final class Registration {
                 COPPER_CABLE_ITEM, INSULATED_CABLE_ITEM, GOLD_CABLE_ITEM, INSULATED_GOLD_CABLE_ITEM, TRANSFORMER_ITEM,
                 GENERATOR_ITEM, BATBOX_ITEM, MFE_ITEM, GEOTHERMAL_GENERATOR_ITEM, SOLAR_PANEL_ITEM,
                 ELECTRIC_FURNACE_ITEM, MACERATOR_ITEM, EXTRACTOR_ITEM, COMPRESSOR_ITEM,
+                MV_MACERATOR_ITEM, MV_COMPRESSOR_ITEM, MV_EXTRACTOR_ITEM, MV_ELECTRIC_FURNACE_ITEM,
+                ELECTRIC_BLAST_FURNACE_ITEM,
                 OVERCLOCKER_UPGRADE, ENERGY_UPGRADE,
                 NICKEL_ORE_ITEM, DEEPSLATE_NICKEL_ORE_ITEM, ALUMINUM_ORE_ITEM, RAW_NICKEL, RAW_ALUMINUM,
                 NICKEL_DUST, NICKEL_INGOT, NICKEL_PLATE, STEEL_DUST, STEEL_INGOT, STEEL_PLATE,

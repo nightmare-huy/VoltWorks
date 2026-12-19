@@ -30,6 +30,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         this.inventoryLabelY = 72;
         this.texture = new ResourceLocation(VoltWorks.MOD_ID,
                 menu.getMachineType().isMfe() ? "textures/gui/mfe_gui.png"
+                        : menu.getMachineType().isMV() ? "textures/gui/mv_machine_gui.png"
                         : menu.getMachineType().isBatBox() ? "textures/gui/batbox_gui.png"
                         : menu.getMachineType().isGenerator() ? "textures/gui/generator_gui.png"
                         : "textures/gui/machine_gui.png");
@@ -43,7 +44,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
         int energyWidth = menu.getMaxVU() <= 0 ? 0
                 : Math.max(0, Math.min(154, (int) (154.0F * menu.getStoredVU() / menu.getMaxVU())));
-        int energyColor = menu.getMachineType().isMfe() ? 0xFFD98A33
+        int energyColor = menu.getMachineType().isMV() ? 0xFFD98A33
                 : menu.getMachineType().isBatBox() ? 0xFF62B982 : 0xFF6E9EAA;
         graphics.fill(x + 11, y + 53, x + 11 + energyWidth, y + 58, energyColor);
         for (int tick = 15; tick < 154; tick += 15) {
@@ -53,7 +54,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             int progressWidth = Math.max(0, Math.min(22, menu.getProgress() * 22 / menu.getMaxProgress()));
             graphics.blit(texture, x + 52, y + 35, 176, 0, progressWidth, 16, 256, 256);
         }
-        if (menu.getMachineType() == MachineType.ELECTRIC_FURNACE) {
+        if (menu.getMachineType().hasBatch()) {
             boolean hovered = isBatchButtonAt(mouseX, mouseY);
             graphics.fill(x + BUTTON_X, y + BUTTON_Y, x + BUTTON_X + BUTTON_WIDTH,
                     y + BUTTON_Y + BUTTON_HEIGHT, hovered ? 0xFF3E5A66 : 0xFF2E4A5C);
@@ -73,7 +74,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     }
 
     private boolean isBatchButtonAt(double mouseX, double mouseY) {
-        if (menu.getMachineType() != MachineType.ELECTRIC_FURNACE) {
+        if (!menu.getMachineType().hasBatch()) {
             return false;
         }
         int x = (width - imageWidth) / 2;
