@@ -85,7 +85,7 @@ public class MiningDrillItem extends ElectricToolItem {
         if (!hasCharge(stack)) {
             return 1.0F;
         }
-        if (state.is(BlockTags.MINEABLE_PICKAXE)) {
+        if (state.is(BlockTags.MINEABLE_WITH_PICKAXE)) {
             if (!diamond) {
                 return 8.0F;
             }
@@ -95,7 +95,7 @@ public class MiningDrillItem extends ElectricToolItem {
                 case NORMAL -> 10.0F;
             };
         }
-        if (state.is(BlockTags.MINEABLE_SHOVEL)) {
+        if (state.is(BlockTags.MINEABLE_WITH_SHOVEL)) {
             return 6.0F;
         }
         return 1.0F;
@@ -103,7 +103,7 @@ public class MiningDrillItem extends ElectricToolItem {
 
     @Override
     public boolean isCorrectToolForDrops(BlockState state) {
-        return state.is(BlockTags.MINEABLE_PICKAXE) || state.is(BlockTags.MINEABLE_SHOVEL);
+        return state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_SHOVEL);
     }
 
     @Override

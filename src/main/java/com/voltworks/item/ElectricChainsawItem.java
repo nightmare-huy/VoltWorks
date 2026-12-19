@@ -22,7 +22,7 @@ public final class ElectricChainsawItem extends ElectricToolItem {
         if (state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES)) {
             return 12.0F;
         }
-        if (state.is(BlockTags.MINEABLE_AXE)) {
+        if (state.is(BlockTags.MINEABLE_WITH_AXE)) {
             return 9.0F;
         }
         return 1.0F;
@@ -30,6 +30,6 @@ public final class ElectricChainsawItem extends ElectricToolItem {
 
     @Override
     public boolean isCorrectToolForDrops(BlockState state) {
-        return state.is(BlockTags.MINEABLE_AXE) || state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES);
+        return state.is(BlockTags.MINEABLE_WITH_AXE) || state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES);
     }
 }

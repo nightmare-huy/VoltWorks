@@ -112,10 +112,10 @@ public final class MultiToolItem extends ElectricToolItem {
         }
         Mode mode = getMode(stack);
         if (mode == Mode.DRILL) {
-            if (state.is(net.minecraft.tags.BlockTags.MINEABLE_PICKAXE)) {
+            if (state.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE)) {
                 return 8.0F;
             }
-            if (state.is(net.minecraft.tags.BlockTags.MINEABLE_SHOVEL)) {
+            if (state.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL)) {
                 return 6.0F;
             }
             return 1.0F;
@@ -124,7 +124,7 @@ public final class MultiToolItem extends ElectricToolItem {
             if (state.is(net.minecraft.tags.BlockTags.LOGS) || state.is(net.minecraft.tags.BlockTags.LEAVES)) {
                 return 12.0F;
             }
-            if (state.is(net.minecraft.tags.BlockTags.MINEABLE_AXE)) {
+            if (state.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_AXE)) {
                 return 9.0F;
             }
         }
@@ -133,9 +133,9 @@ public final class MultiToolItem extends ElectricToolItem {
 
     @Override
     public boolean isCorrectToolForDrops(BlockState state) {
-        return state.is(net.minecraft.tags.BlockTags.MINEABLE_PICKAXE)
-                || state.is(net.minecraft.tags.BlockTags.MINEABLE_SHOVEL)
-                || state.is(net.minecraft.tags.BlockTags.MINEABLE_AXE);
+        return state.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE)
+                || state.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL)
+                || state.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_AXE);
     }
 
     @Override

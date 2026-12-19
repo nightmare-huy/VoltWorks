@@ -4,7 +4,7 @@ import com.voltworks.energy.VoltageTier;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
@@ -21,7 +21,7 @@ public final class BatPackItem extends ArmorItem {
     public static final int CAPACITY = 60_000;
 
     public BatPackItem(Properties properties) {
-        super(ArmorMaterial.IRON, Type.CHESTPLATE, properties);
+        super(ArmorMaterials.IRON, Type.CHESTPLATE, properties);
     }
 
     public int getCharge(ItemStack stack) {

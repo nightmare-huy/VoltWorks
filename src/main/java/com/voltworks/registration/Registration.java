@@ -24,6 +24,7 @@ import com.voltworks.network.CableBlockEntity;
 import com.voltworks.recipe.MachineRecipe;
 import com.voltworks.recipe.MachineRecipeSerializer;
 import com.voltworks.world.GelwoodTreeFeature;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
@@ -52,7 +53,7 @@ public final class Registration {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, VoltWorks.MOD_ID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, VoltWorks.MOD_ID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
-            DeferredRegister.create(ForgeRegistries.CREATIVE_MODE_TABS, VoltWorks.MOD_ID);
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, VoltWorks.MOD_ID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, VoltWorks.MOD_ID);
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, VoltWorks.MOD_ID);
@@ -193,7 +194,7 @@ public final class Registration {
      * tools and armor.
      */
     public static final RegistryObject<CreativeModeTab> MAIN_TAB = CREATIVE_TABS.register("tab",
-            () -> CreativeModeTab.builder()
+            () -> CreativeModeTab.builder(CreativeModeTab.Row.TOP, 7)
                     .title(Component.translatable("itemGroup.voltworks.tab"))
                     .icon(() -> new ItemStack(BASIC_MACHINE_CASING.get()))
                     .displayItems((parameters, output) -> {

@@ -56,7 +56,7 @@ public final class ElectricToolEvents {
             if (state.isAir()) {
                 continue;
             }
-            boolean mineable = state.is(BlockTags.MINEABLE_PICKAXE) || state.is(BlockTags.MINEABLE_SHOVEL);
+            boolean mineable = state.is(BlockTags.MINEABLE_WITH_PICKAXE) || state.is(BlockTags.MINEABLE_WITH_SHOVEL);
             if (!mineable || state.getDestroySpeed(level, neighbour) < 0.0F) {
                 continue;
             }
