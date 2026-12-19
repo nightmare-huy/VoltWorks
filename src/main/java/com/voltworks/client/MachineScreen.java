@@ -94,7 +94,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     @Override
     protected void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
         if (isBatchButtonAt(mouseX, mouseY)) {
-            graphics.renderTooltip(font, List.of(
+            graphics.renderComponentTooltip(font, List.of(
                     Component.translatable("gui.voltworks.batch.tooltip"),
                     Component.translatable("gui.voltworks.batch.tooltip2")), mouseX, mouseY);
             return;

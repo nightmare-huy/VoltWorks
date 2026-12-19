@@ -162,9 +162,9 @@ public final class VoltWorksGameTests {
         check(helper, batBox.getOutputFace() == Direction.SOUTH,
                 "BatBox output port did not move to the clicked face");
         batBox.getVuStorage().setStoredVU(1_000);
-        check(helper, batBox.extractVU(Direction.SOUTH, 32, true) == 32,
+        check(helper, batBox.extractVU(Direction.SOUTH, VoltageTier.LV, 32, true) == 32,
                 "BatBox moved output face does not extract");
-        check(helper, batBox.extractVU(Direction.NORTH, 32, true) == 0,
+        check(helper, batBox.extractVU(Direction.NORTH, VoltageTier.LV, 32, true) == 0,
                 "BatBox old output face still extracts after the move");
         check(helper, batBox.receiveVU(Direction.NORTH, VoltageTier.LV, 32, true) == 32,
                 "BatBox old output face did not become an input");

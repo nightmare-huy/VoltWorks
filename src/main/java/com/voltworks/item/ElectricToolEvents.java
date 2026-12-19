@@ -44,7 +44,7 @@ public final class ElectricToolEvents {
             return;
         }
         if (stack.getItem() instanceof MiningDrillItem drill && drill.isBigModeActive(stack)) {
-            breakHorizontalNeighbours(event.getLevel(), event.getPos(), stack, tool.getCapacity());
+            breakHorizontalNeighbours((Level) event.getLevel(), event.getPos(), stack, tool.getCapacity());
         }
     }
 

@@ -41,7 +41,7 @@ public final class WireCuttersItem extends Item {
      */
     public static Direction dominantAxis(UseOnContext context) {
         BlockPos pos = context.getClickedPos();
-        Vec3 hit = context.getHitResult().getLocation();
+        Vec3 hit = context.getClickLocation();
         Vec3 center = Vec3.atCenterOf(pos);
         double dx = Math.abs(hit.x - center.x);
         double dy = Math.abs(hit.y - center.y);

@@ -9,6 +9,7 @@ import com.voltworks.machine.MachineBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
@@ -182,8 +183,10 @@ public final class VoltNetworkManager {
                     continue;
                 }
                 level.destroyBlock(cablePos, false);
-                level.sendParticles(ParticleTypes.SMOKE, cablePos.getX() + 0.5, cablePos.getY() + 0.5,
-                        cablePos.getZ() + 0.5, 6, 0.1, 0.1, 0.1, 0.02);
+                if (level instanceof ServerLevel serverLevel) {
+                    serverLevel.sendParticles(ParticleTypes.SMOKE, cablePos.getX() + 0.5, cablePos.getY() + 0.5,
+                            cablePos.getZ() + 0.5, 6, 0.1, 0.1, 0.1, 0.02);
+                }
                 level.playSound(null, cablePos, SoundEvents.REDSTONE_TORCH_BURNOUT, SoundSource.BLOCKS, 0.8F, 1.4F);
             }
         }

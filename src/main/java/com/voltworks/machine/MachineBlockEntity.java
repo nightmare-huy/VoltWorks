@@ -18,6 +18,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
@@ -140,16 +141,19 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
         if (!lit || level.random.nextInt(type == MachineType.MACERATOR ? 4 : 7) != 0) {
             return;
         }
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return;
+        }
         switch (type) {
-            case GENERATOR -> level.sendParticles(ParticleTypes.SMOKE,
+            case GENERATOR -> serverLevel.sendParticles(ParticleTypes.SMOKE,
                     pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 1, 0.05, 0.0, 0.05, 0.01);
             case MACERATOR -> {
                 Direction front = state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING);
                 BlockPos face = pos.relative(front);
-                level.sendParticles(ParticleTypes.CRIT,
+                serverLevel.sendParticles(ParticleTypes.CRIT,
                         face.getX() + 0.5, face.getY() + 0.6, face.getZ() + 0.5, 2, 0.05, 0.05, 0.05, 0.02);
             }
-            case EXTRACTOR -> level.sendParticles(ParticleTypes.CLOUD,
+            case EXTRACTOR -> serverLevel.sendParticles(ParticleTypes.CLOUD,
                     pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 1, 0.08, 0.0, 0.08, 0.01);
             default -> {
             }

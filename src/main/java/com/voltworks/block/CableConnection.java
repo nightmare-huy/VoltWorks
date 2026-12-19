@@ -1,5 +1,9 @@
 package com.voltworks.block;
 
+import net.minecraft.util.StringRepresentable;
+
+import java.util.Locale;
+
 /**
  * Per-face state of a cable. Pure logic shared by the block, the wire
  * cutters and unit tests:
@@ -10,10 +14,16 @@ package com.voltworks.block;
  *       wire cutters; the arm is hidden and no energy flows.</li>
  * </ul>
  */
-public enum CableConnection {
+public enum CableConnection implements StringRepresentable {
     NONE,
     CONNECTED,
     DISABLED;
+
+    /** Lowercase name used by blockstate JSON ("none"/"connected"/"disabled"). */
+    @Override
+    public String getSerializedName() {
+        return name().toLowerCase(Locale.ROOT);
+    }
 
     /** Toggles a manually severable side; {@link #NONE} stays untouched. */
     public CableConnection toggleCut() {
