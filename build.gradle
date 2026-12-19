@@ -32,6 +32,14 @@ minecraft {
 
         client {
             property 'forge.enabledGameTestNamespaces', mod_id
+            // CI screenshot capture (screenshots workflow): forward the opt-in
+            // flag and the quick-play world into the client JVM/arguments.
+            if (System.getProperty('voltworks.screenshots') != null) {
+                property 'voltworks.screenshots', System.getProperty('voltworks.screenshots')
+            }
+            if (System.getProperty('voltworks.quickPlay') != null) {
+                args '--quickPlaySingleplayer', System.getProperty('voltworks.quickPlay')
+            }
         }
 
         server {

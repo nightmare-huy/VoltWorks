@@ -1,0 +1,79 @@
+name: In-game screenshots
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Set up Gradle 8.8
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - name: Make wrapper executable
+        run: chmod +x gradlew
+      - name: Install headless display stack
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1 libgl1-mesa-dri mesa-utils \
+            libxcursor1 libxrandr1 libxi6 libxxf86vm1
+          xvfb-run -a glxinfo -B | head -25
+      - name: Generate world for quick play
+        run: |
+          mkdir -p run
+          echo 'eula=true' > run/eula.txt
+          touch run/server.properties
+          set +e
+          timeout 420s gradle runServer --no-daemon > worldgen.log 2>&1
+          set -e
+          if ! grep -m1 'Done (' worldgen.log; then
+            echo 'Dedicated server never reached Done; cannot build quick-play world'
+            tail -40 worldgen.log | while IFS= read -r line; do echo "::error::WORLDGEN $line"; done
+            exit 1
+          fi
+          if [ ! -f run/world/level.dat ]; then
+            echo 'Server booted but run/world/level.dat is missing'
+            tail -40 worldgen.log | while IFS= read -r line; do echo "::error::WORLDGEN $line"; done
+            exit 1
+          fi
+          mkdir -p run/saves
+          rm -rf run/saves/CIShowcase
+          cp -r run/world run/saves/CIShowcase
+          echo 'Quick-play world ready at run/saves/CIShowcase'
+      - name: Capture screenshots in headless client
+        run: |
+          set +e
+          LIBGL_ALWAYS_SOFTWARE=1 timeout 480s xvfb-run -a ./gradlew runClient --no-daemon \
+            -Dvoltworks.screenshots=true -Dvoltworks.quickPlay=CIShowcase > client.log 2>&1
+          status=$?
+          set -e
+          count=$(ls run/screenshots/*.png 2>/dev/null | wc -l)
+          echo "Captured $count screenshot(s); client exit code $status"
+          if [ "$count" -eq 0 ]; then
+            matches=$(grep -niE 'error|fail|exception|cannot|denied|quickplay|screenshot' client.log | head -10 || true)
+            if [ -n "$matches" ]; then printf '%s\n' "$matches"; else tail -12 client.log; fi \
+              | while IFS= read -r line; do echo "::error::CLIENT $line"; done
+            exit 1
+          fi
+          ls -la run/screenshots/
+      - name: Upload in-game screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voltworks-ingame-screenshots-${{ github.sha }}
+          path: run/screenshots/*.png
+          if-no-files-found: warn
