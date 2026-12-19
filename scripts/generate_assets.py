@@ -662,6 +662,112 @@ def draw_batpack() -> Image.Image:
     return image
 
 
+def px(img: Image.Image, x: int, y: int, color: str, w: int = 1, h: int = 1) -> None:
+    for dy in range(h):
+        for dx in range(w):
+            img.putpixel((x + dx, y + dy), rgba(color))
+
+
+def draw_mining_laser() -> Image.Image:
+    """Hand-held beam emitter: steel body, brass band, red-hot lens."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px(img, 2, 7, "#3A4147", 9, 4)
+    px(img, 3, 8, "#5C666E", 7, 1)
+    px(img, 3, 9, "#2C3237", 7, 1)
+    px(img, 2, 7, "#22272B", 9, 1)
+    px(img, 2, 10, "#1A1E22", 9, 1)
+    px(img, 4, 11, "#2C3237", 3, 3)
+    px(img, 4, 11, "#4A5157", 1, 2)
+    px(img, 8, 7, "#B08D3F", 1, 4)
+    px(img, 8, 7, "#DDBB66", 1, 1)
+    px(img, 11, 6, "#7A2A20", 3, 6)
+    px(img, 12, 7, "#FF5A3C", 2, 4)
+    px(img, 12, 8, "#FFC9B0", 1, 1)
+    px(img, 3, 6, "#5C666E", 5, 1)
+    return img
+
+
+def draw_jetpack() -> Image.Image:
+    """Twin fuel tanks with straps and glowing nozzles."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px(img, 3, 3, "#3A4147", 4, 9)
+    px(img, 9, 3, "#3A4147", 4, 9)
+    px(img, 3, 3, "#5C666E", 4, 1)
+    px(img, 9, 3, "#5C666E", 4, 1)
+    px(img, 4, 5, "#7E8C8C", 1, 6)
+    px(img, 10, 5, "#7E8C8C", 1, 6)
+    px(img, 3, 7, "#B03A2E", 4, 1)
+    px(img, 9, 7, "#B03A2E", 4, 1)
+    px(img, 7, 4, "#22272B", 2, 8)
+    px(img, 7, 4, "#4A5157", 1, 8)
+    px(img, 4, 12, "#22272B", 2, 2)
+    px(img, 10, 12, "#22272B", 2, 2)
+    px(img, 4, 14, "#E0A32E", 2, 1)
+    px(img, 10, 14, "#E0A32E", 2, 1)
+    px(img, 4, 2, "#B08D3F", 2, 1)
+    px(img, 10, 2, "#B08D3F", 2, 1)
+    return img
+
+
+def draw_lappack() -> Image.Image:
+    """Heavy accumulator back: four charge cells behind a grille."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px(img, 2, 2, "#22272B", 12, 12)
+    px(img, 3, 3, "#3A4147", 10, 10)
+    px(img, 3, 3, "#5C666E", 10, 1)
+    px(img, 3, 12, "#1A1E22", 10, 1)
+    px(img, 5, 1, "#2C3237", 2, 3)
+    px(img, 9, 1, "#2C3237", 2, 3)
+    for cx, cy, col in ((4, 4, "#55C77A"), (9, 4, "#55C77A"), (4, 9, "#E0A32E"), (9, 9, "#D94B3D")):
+        px(img, cx, cy, "#101316", 3, 3)
+        px(img, cx + 1, cy + 1, col, 1, 1)
+    px(img, 2, 5, "#4A5157", 1, 6)
+    px(img, 13, 5, "#4A5157", 1, 6)
+    return img
+
+
+def draw_nano(kind: str) -> Image.Image:
+    """Carbon-weave Nano Suit pieces with an orange trim."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    dark, base, trim = "#12151A", "#1F2530", "#FF8A2B"
+    if kind == "helmet":
+        px(img, 4, 3, base, 8, 6)
+        px(img, 5, 2, base, 6, 1)
+        px(img, 4, 3, "#2A3240", 8, 1)
+        px(img, 5, 6, dark, 6, 2)
+        px(img, 6, 6, trim, 4, 1)
+        px(img, 4, 8, dark, 2, 2)
+        px(img, 10, 8, dark, 2, 2)
+        px(img, 4, 9, base, 8, 1)
+    elif kind == "chestplate":
+        px(img, 3, 3, base, 10, 9)
+        px(img, 3, 3, "#2A3240", 10, 1)
+        px(img, 2, 4, base, 1, 5)
+        px(img, 13, 4, base, 1, 5)
+        px(img, 7, 4, trim, 2, 5)
+        px(img, 5, 10, dark, 6, 2)
+        px(img, 3, 11, dark, 10, 1)
+    elif kind == "leggings":
+        px(img, 4, 2, base, 8, 4)
+        px(img, 4, 6, base, 3, 8)
+        px(img, 9, 6, base, 3, 8)
+        px(img, 4, 2, "#2A3240", 8, 1)
+        px(img, 7, 7, trim, 2, 2)
+        px(img, 4, 13, dark, 3, 1)
+        px(img, 9, 13, dark, 3, 1)
+    else:
+        px(img, 3, 8, base, 4, 5)
+        px(img, 9, 8, base, 4, 5)
+        px(img, 3, 8, "#2A3240", 4, 1)
+        px(img, 9, 8, "#2A3240", 4, 1)
+        px(img, 3, 12, dark, 4, 1)
+        px(img, 9, 12, dark, 4, 1)
+        px(img, 3, 13, trim, 4, 1)
+        px(img, 9, 13, trim, 4, 1)
+    px(img, 4, 4, "#39414F", 1, 1)
+    return img
+
+
 def draw_ore_scanner() -> Image.Image:
     """Original handheld scanner: dark body, teal screen, antenna."""
     image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
@@ -1051,6 +1157,13 @@ def make_item_textures() -> None:
     save(draw_soft_mallet(), "item", "soft_mallet")
     save(draw_multi_tool(), "item", "multi_tool")
     save(draw_batpack(), "item", "batpack")
+    save(draw_mining_laser(), "item", "mining_laser")
+    save(draw_jetpack(), "item", "jetpack")
+    save(draw_lappack(), "item", "lappack")
+    save(draw_nano("helmet"), "item", "nano_helmet")
+    save(draw_nano("chestplate"), "item", "nano_chestplate")
+    save(draw_nano("leggings"), "item", "nano_leggings")
+    save(draw_nano("boots"), "item", "nano_boots")
     save(draw_ore_scanner(), "item", "ore_scanner")
     save(draw_manual(), "item", "voltworks_manual")
     save(draw_upgrade_card("overclocker"), "item", "overclocker_upgrade")
@@ -1333,7 +1446,9 @@ def make_models_and_states() -> None:
                    "copper_wire", "iron_wire", "aluminum_wire", "steel_wire",
                    "iron_rod", "copper_rod", "steel_rod", "aluminum_rod", "titanium_rod",
                    "liquid_rubber_bucket",
-                   "advanced_circuit", "steel_turbine_rotor", "titanium_carbon_turbine_rotor"]
+                   "advanced_circuit", "steel_turbine_rotor", "titanium_carbon_turbine_rotor",
+                   "mining_laser", "jetpack", "lappack",
+                   "nano_helmet", "nano_chestplate", "nano_leggings", "nano_boots"]
     for name in item_models:
         dump(f"assets/voltworks/models/item/{name}.json", model("minecraft:item/generated", {"layer0": f"voltworks:item/{name}"}))
 
@@ -1647,6 +1762,24 @@ def make_recipes() -> None:
     # Double rubber insulation: two rubber per cable, one insulated output.
     dump("data/voltworks/recipes/insulated_gold_cable.json",
          shapeless("insulated_gold_cable", ["voltworks:gold_cable", "voltworks:rubber", "voltworks:rubber"], 1))
+    dump("data/voltworks/recipes/mining_laser.json", shaped("mining_laser", ["PAP", "CRC", "RER"],
+         {"P": "voltworks:titanium_plate", "A": "voltworks:advanced_circuit",
+          "C": "voltworks:copper_cable", "R": "voltworks:titanium_rod",
+          "E": "voltworks:electronic_circuit"}))
+    dump("data/voltworks/recipes/jetpack.json", shaped("jetpack", ["P P", "RBR", "CAC"],
+         {"P": "voltworks:steel_plate", "R": "voltworks:titanium_rod", "B": "voltworks:batpack",
+          "A": "voltworks:advanced_circuit", "C": "voltworks:copper_cable"}))
+    dump("data/voltworks/recipes/lappack.json", shaped("lappack", ["P P", "BMB", "PCP"],
+         {"P": "voltworks:steel_plate", "B": "voltworks:batpack",
+          "M": "voltworks:mv_machine_casing", "C": "voltworks:copper_cable"}))
+    dump("data/voltworks/recipes/nano_helmet.json", shaped("nano_helmet", ["PPP", "PAP"],
+         {"P": "voltworks:carbon_plate", "A": "voltworks:advanced_circuit"}))
+    dump("data/voltworks/recipes/nano_chestplate.json", shaped("nano_chestplate", ["P P", "PPP", "PPP"],
+         {"P": "voltworks:carbon_plate"}))
+    dump("data/voltworks/recipes/nano_leggings.json", shaped("nano_leggings", ["PPP", "P P", "P P"],
+         {"P": "voltworks:carbon_plate"}))
+    dump("data/voltworks/recipes/nano_boots.json", shaped("nano_boots", ["P P", "P P"],
+         {"P": "voltworks:carbon_plate"}))
     dump("data/voltworks/recipes/transformer.json", shaped("transformer", ["SCS", "CEC", "SCS"],
          {"S": "voltworks:steel_plate", "C": "voltworks:copper_cable", "E": "voltworks:electronic_circuit"}))
     dump("data/voltworks/recipes/mfe.json", shaped("mfe", ["SCS", "TCT", "SCS"],

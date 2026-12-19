@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P P",
+    "RBR",
+    "CAC"
+  ],
+  "key": {
+    "P": {
+      "item": "voltworks:steel_plate"
+    },
+    "R": {
+      "item": "voltworks:titanium_rod"
+    },
+    "B": {
+      "item": "voltworks:batpack"
+    },
+    "A": {
+      "item": "voltworks:advanced_circuit"
+    },
+    "C": {
+      "item": "voltworks:copper_cable"
+    }
+  },
+  "result": {
+    "item": "voltworks:jetpack"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P P",
+    "BMB",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "item": "voltworks:steel_plate"
+    },
+    "B": {
+      "item": "voltworks:batpack"
+    },
+    "M": {
+      "item": "voltworks:mv_machine_casing"
+    },
+    "C": {
+      "item": "voltworks:copper_cable"
+    }
+  },
+  "result": {
+    "item": "voltworks:lappack"
+  }
+}

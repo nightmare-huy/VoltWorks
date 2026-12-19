@@ -17,7 +17,11 @@ import com.voltworks.item.BatPackItem;
 import com.voltworks.item.BatteryItem;
 import com.voltworks.item.ElectricChainsawItem;
 import com.voltworks.item.GuideBookItem;
+import com.voltworks.item.JetpackItem;
+import com.voltworks.item.LappackItem;
 import com.voltworks.item.MiningDrillItem;
+import com.voltworks.item.MiningLaserItem;
+import com.voltworks.item.NanoArmorItem;
 import com.voltworks.item.MultiToolItem;
 import com.voltworks.item.OreScannerItem;
 import com.voltworks.item.SoftMalletItem;
@@ -205,6 +209,21 @@ public final class Registration {
             () -> new MultiToolItem(new Item.Properties(), 10_000));
     public static final RegistryObject<Item> BATPACK = item("batpack",
             () -> new BatPackItem(new Item.Properties()));
+
+    public static final RegistryObject<Item> MINING_LASER = item("mining_laser",
+            () -> new MiningLaserItem(new Item.Properties(), 20_000));
+    public static final RegistryObject<Item> JETPACK = item("jetpack",
+            () -> new JetpackItem(new Item.Properties()));
+    public static final RegistryObject<Item> LAPPACK = item("lappack",
+            () -> new LappackItem(new Item.Properties()));
+    public static final RegistryObject<Item> NANO_HELMET = item("nano_helmet",
+            () -> new NanoArmorItem(net.minecraft.world.item.ArmorItem.Type.HELMET, new Item.Properties()));
+    public static final RegistryObject<Item> NANO_CHESTPLATE = item("nano_chestplate",
+            () -> new NanoArmorItem(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+    public static final RegistryObject<Item> NANO_LEGGINGS = item("nano_leggings",
+            () -> new NanoArmorItem(net.minecraft.world.item.ArmorItem.Type.LEGGINGS, new Item.Properties()));
+    public static final RegistryObject<Item> NANO_BOOTS = item("nano_boots",
+            () -> new NanoArmorItem(net.minecraft.world.item.ArmorItem.Type.BOOTS, new Item.Properties()));
     public static final RegistryObject<Item> ORE_SCANNER = item("ore_scanner",
             () -> new OreScannerItem(new Item.Properties(), 10_000));
     public static final RegistryObject<Item> OVERCLOCKER_UPGRADE = item("overclocker_upgrade",
@@ -411,6 +430,8 @@ public final class Registration {
                 STEEL_TURBINE_ROTOR, TITANIUM_CARBON_TURBINE_ROTOR,
                 WRENCH, TREE_TAP, WIRE_CUTTERS, SOFT_MALLET,
                 MINING_DRILL, DIAMOND_DRILL, CHAINSAW, MULTI_TOOL,
+                MINING_LASER, JETPACK, LAPPACK,
+                NANO_HELMET, NANO_CHESTPLATE, NANO_LEGGINGS, NANO_BOOTS,
                 ORE_SCANNER, BATPACK);
     }
 

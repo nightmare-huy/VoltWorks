@@ -23,5 +23,7 @@ public final class VoltWorks {
         MinecraftForge.EVENT_BUS.addListener(VoltNetworkManager::onLevelUnload);
         MinecraftForge.EVENT_BUS.addListener(ElectricToolEvents::onBlockBreak);
         MinecraftForge.EVENT_BUS.addListener(ElectricToolEvents::onPlayerTick);
+        MinecraftForge.EVENT_BUS.addListener(ElectricToolEvents::onRightClickAir);
+        MinecraftForge.EVENT_BUS.addListener(ElectricToolEvents::onLivingHurt);
     }
 }

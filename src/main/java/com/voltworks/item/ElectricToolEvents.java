@@ -12,9 +12,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.tags.BlockTags;
 import net.minecraftforge.common.util.LazyOptional;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.event.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.Map;
+import java.util.WeakHashMap;
 
 /**
  * Server-side hooks for electric tools: charge gating on block breaks, the
@@ -38,6 +46,15 @@ public final class ElectricToolEvents {
             }
         }
         ElectricToolItem tool = (ElectricToolItem) stack.getItem();
+        if (tool instanceof MiningLaserItem laser) {
+            Level level = (Level) event.getLevel();
+            int cost = laser.zapCost(event.getState(), level, event.getPos());
+            if (cost == Integer.MAX_VALUE || !level.mayInteract(player, event.getPos())
+                    || laser.spendCharge(stack, cost) < cost) {
+                event.setCanceled(true);
+            }
+            return;
+        }
         if (tool.spendCharge(stack, 1) < 1) {
             // A dead tool cannot break blocks at all.
             event.setCanceled(true);
@@ -75,11 +92,89 @@ public final class ElectricToolEvents {
         }
         Player player = event.player;
         ItemStack pack = player.getItemBySlot(EquipmentSlot.CHEST);
-        if (!(pack.getItem() instanceof BatPackItem)) {
+        if (pack.getItem() instanceof BatPackItem) {
+            chargeFromPack(pack, player.getMainHandItem());
+            chargeFromPack(pack, player.getOffhandItem());
             return;
         }
-        chargeFromPack(pack, player.getMainHandItem());
-        chargeFromPack(pack, player.getOffhandItem());
+        if (pack.getItem() instanceof LappackItem) {
+            chargeFromPack(pack, player.getMainHandItem());
+            chargeFromPack(pack, player.getOffhandItem());
+            // The heavy pack also keeps a worn Nano Suit charged.
+            for (ItemStack piece : player.getArmorSlots()) {
+                if (piece.getItem() instanceof NanoArmorItem) {
+                    chargeFromPack(pack, piece);
+                }
+            }
+        }
+    }
+
+    /** Last jetpack boost per player, in game time, to rate-limit clicks. */
+    private static final Map<Player, Long> JETPACK_BOOSTS = new WeakHashMap<>();
+
+    /** Right-click in the air fires the Electric Jetpack once per cooldown. */
+    @SubscribeEvent
+    public static void onRightClickAir(PlayerInteractEvent.RightClickItem event) {
+        Player player = event.getEntity();
+        if (player.level().isClientSide || player.getAbilities().mayfly) {
+            return;
+        }
+        ItemStack pack = player.getItemBySlot(EquipmentSlot.CHEST);
+        if (!(pack.getItem() instanceof JetpackItem)) {
+            return;
+        }
+        long now = player.level().getGameTime();
+        Long last = JETPACK_BOOSTS.get(player);
+        if (last != null && now - last < JetpackItem.BOOST_COOLDOWN) {
+            return;
+        }
+        if (VUItemCharge.extract(pack, JetpackItem.BOOST_COST, true) < JetpackItem.BOOST_COST) {
+            // Dry pack: no thrust - the wearer keeps falling.
+            return;
+        }
+        VUItemCharge.extract(pack, JetpackItem.BOOST_COST, false);
+        Vec3 motion = player.getDeltaMovement();
+        player.setDeltaMovement(motion.x, Math.max(motion.y, 0.0D) + 0.85D, motion.z);
+        // Server-side velocity changes only reach the client when flagged.
+        player.hurtMarked = true;
+        JETPACK_BOOSTS.put(player, now);
+    }
+
+    /** Nano Suit soaks damage out of the buffer at a fixed VU rate. */
+    @SubscribeEvent
+    public static void onLivingHurt(LivingHurtEvent event) {
+        if (!(event.getEntity() instanceof Player player) || player.level().isClientSide) {
+            return;
+        }
+        float damage = event.getAmount();
+        if (damage <= 0.0F) {
+            return;
+        }
+        int charge = 0;
+        for (ItemStack piece : player.getArmorSlots()) {
+            if (piece.getItem() instanceof NanoArmorItem nano) {
+                charge += nano.getCharge(piece);
+            }
+        }
+        if (charge <= 0) {
+            return;
+        }
+        float absorbable = charge / (float) NanoArmorItem.VU_PER_DAMAGE;
+        float absorbed = Math.min(damage, absorbable);
+        if (absorbed <= 0.0F) {
+            return;
+        }
+        int cost = Math.round(absorbed * NanoArmorItem.VU_PER_DAMAGE);
+        int remaining = cost;
+        for (ItemStack piece : player.getArmorSlots()) {
+            if (remaining <= 0) {
+                break;
+            }
+            if (piece.getItem() instanceof NanoArmorItem) {
+                remaining -= VUItemCharge.extract(piece, remaining, false);
+            }
+        }
+        event.setAmount(damage - absorbed);
     }
 
     /** Feeds up to one LV packet from the BatPack into a held chargeable item. */

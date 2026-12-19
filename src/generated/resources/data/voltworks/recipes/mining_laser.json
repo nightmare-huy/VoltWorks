@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PAP",
+    "CRC",
+    "RER"
+  ],
+  "key": {
+    "P": {
+      "item": "voltworks:titanium_plate"
+    },
+    "A": {
+      "item": "voltworks:advanced_circuit"
+    },
+    "C": {
+      "item": "voltworks:copper_cable"
+    },
+    "R": {
+      "item": "voltworks:titanium_rod"
+    },
+    "E": {
+      "item": "voltworks:electronic_circuit"
+    }
+  },
+  "result": {
+    "item": "voltworks:mining_laser"
+  }
+}

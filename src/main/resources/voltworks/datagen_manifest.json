@@ -4089,6 +4089,18 @@
         "layer0": "voltworks:item/iron_wire"
       }
     },
+    "assets/voltworks/models/item/jetpack.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/jetpack"
+      }
+    },
+    "assets/voltworks/models/item/lappack.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/lappack"
+      }
+    },
     "assets/voltworks/models/item/large_steam_turbine.json": {
       "parent": "voltworks:block/large_steam_turbine_front_off",
       "textures": {}
@@ -4115,6 +4127,12 @@
       "parent": "minecraft:item/generated",
       "textures": {
         "layer0": "voltworks:item/mining_drill"
+      }
+    },
+    "assets/voltworks/models/item/mining_laser.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/mining_laser"
       }
     },
     "assets/voltworks/models/item/multi_tool.json": {
@@ -4146,6 +4164,30 @@
     "assets/voltworks/models/item/mv_machine_casing.json": {
       "parent": "voltworks:block/mv_machine_casing",
       "textures": {}
+    },
+    "assets/voltworks/models/item/nano_boots.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/nano_boots"
+      }
+    },
+    "assets/voltworks/models/item/nano_chestplate.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/nano_chestplate"
+      }
+    },
+    "assets/voltworks/models/item/nano_helmet.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/nano_helmet"
+      }
+    },
+    "assets/voltworks/models/item/nano_leggings.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/nano_leggings"
+      }
     },
     "assets/voltworks/models/item/nickel_dust.json": {
       "parent": "minecraft:item/generated",
@@ -6432,6 +6474,59 @@
       },
       "type": "minecraft:crafting_shapeless"
     },
+    "data/voltworks/recipes/jetpack.json": {
+      "key": {
+        "A": {
+          "item": "voltworks:advanced_circuit"
+        },
+        "B": {
+          "item": "voltworks:batpack"
+        },
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "P": {
+          "item": "voltworks:steel_plate"
+        },
+        "R": {
+          "item": "voltworks:titanium_rod"
+        }
+      },
+      "pattern": [
+        "P P",
+        "RBR",
+        "CAC"
+      ],
+      "result": {
+        "item": "voltworks:jetpack"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/lappack.json": {
+      "key": {
+        "B": {
+          "item": "voltworks:batpack"
+        },
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "M": {
+          "item": "voltworks:mv_machine_casing"
+        },
+        "P": {
+          "item": "voltworks:steel_plate"
+        }
+      },
+      "pattern": [
+        "P P",
+        "BMB",
+        "PCP"
+      ],
+      "result": {
+        "item": "voltworks:lappack"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
     "data/voltworks/recipes/large_steam_turbine.json": {
       "key": {
         "C": {
@@ -7178,6 +7273,34 @@
       },
       "type": "minecraft:crafting_shaped"
     },
+    "data/voltworks/recipes/mining_laser.json": {
+      "key": {
+        "A": {
+          "item": "voltworks:advanced_circuit"
+        },
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "E": {
+          "item": "voltworks:electronic_circuit"
+        },
+        "P": {
+          "item": "voltworks:titanium_plate"
+        },
+        "R": {
+          "item": "voltworks:titanium_rod"
+        }
+      },
+      "pattern": [
+        "PAP",
+        "CRC",
+        "RER"
+      ],
+      "result": {
+        "item": "voltworks:mining_laser"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
     "data/voltworks/recipes/multi_tool.json": {
       "ingredients": [
         {
@@ -7343,6 +7466,71 @@
       ],
       "result": {
         "item": "voltworks:mv_machine_casing"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/nano_boots.json": {
+      "key": {
+        "P": {
+          "item": "voltworks:carbon_plate"
+        }
+      },
+      "pattern": [
+        "P P",
+        "P P"
+      ],
+      "result": {
+        "item": "voltworks:nano_boots"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/nano_chestplate.json": {
+      "key": {
+        "P": {
+          "item": "voltworks:carbon_plate"
+        }
+      },
+      "pattern": [
+        "P P",
+        "PPP",
+        "PPP"
+      ],
+      "result": {
+        "item": "voltworks:nano_chestplate"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/nano_helmet.json": {
+      "key": {
+        "A": {
+          "item": "voltworks:advanced_circuit"
+        },
+        "P": {
+          "item": "voltworks:carbon_plate"
+        }
+      },
+      "pattern": [
+        "PPP",
+        "PAP"
+      ],
+      "result": {
+        "item": "voltworks:nano_helmet"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/nano_leggings.json": {
+      "key": {
+        "P": {
+          "item": "voltworks:carbon_plate"
+        }
+      },
+      "pattern": [
+        "PPP",
+        "P P",
+        "P P"
+      ],
+      "result": {
+        "item": "voltworks:nano_leggings"
       },
       "type": "minecraft:crafting_shaped"
     },

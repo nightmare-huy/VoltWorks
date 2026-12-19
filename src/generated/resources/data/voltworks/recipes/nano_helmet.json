@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PAP"
+  ],
+  "key": {
+    "P": {
+      "item": "voltworks:carbon_plate"
+    },
+    "A": {
+      "item": "voltworks:advanced_circuit"
+    }
+  },
+  "result": {
+    "item": "voltworks:nano_helmet"
+  }
+}
