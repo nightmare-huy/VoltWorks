@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "facing=north,mode=step_down": {
+      "model": "voltworks:block/transformer"
+    },
+    "facing=east,mode=step_down": {
+      "model": "voltworks:block/transformer",
+      "y": 90
+    },
+    "facing=south,mode=step_down": {
+      "model": "voltworks:block/transformer",
+      "y": 180
+    },
+    "facing=west,mode=step_down": {
+      "model": "voltworks:block/transformer",
+      "y": 270
+    },
+    "facing=up,mode=step_down": {
+      "model": "voltworks:block/transformer",
+      "x": 270
+    },
+    "facing=down,mode=step_down": {
+      "model": "voltworks:block/transformer",
+      "x": 90
+    },
+    "facing=north,mode=step_up": {
+      "model": "voltworks:block/transformer"
+    },
+    "facing=east,mode=step_up": {
+      "model": "voltworks:block/transformer",
+      "y": 90
+    },
+    "facing=south,mode=step_up": {
+      "model": "voltworks:block/transformer",
+      "y": 180
+    },
+    "facing=west,mode=step_up": {
+      "model": "voltworks:block/transformer",
+      "y": 270
+    },
+    "facing=up,mode=step_up": {
+      "model": "voltworks:block/transformer",
+      "x": 270
+    },
+    "facing=down,mode=step_up": {
+      "model": "voltworks:block/transformer",
+      "x": 90
+    }
+  }
+}

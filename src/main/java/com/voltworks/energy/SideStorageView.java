@@ -24,12 +24,14 @@ public final class SideStorageView implements IVUStorage {
 
     @Override
     public VoltageTier getMaxInputTier() {
-        return delegate.getMaxInputTier();
+        return delegate instanceof IVUSideStorage sideStorage
+                ? sideStorage.getMaxInputTier(side) : delegate.getMaxInputTier();
     }
 
     @Override
     public VoltageTier getMaxOutputTier() {
-        return delegate.getMaxOutputTier();
+        return delegate instanceof IVUSideStorage sideStorage
+                ? sideStorage.getMaxOutputTier(side) : delegate.getMaxOutputTier();
     }
 
     @Override

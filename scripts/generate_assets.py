@@ -122,6 +122,57 @@ def draw_cable(dark: str, base: str, light: str) -> Image.Image:
     return img
 
 
+def draw_transformer_face(kind: str) -> Image.Image:
+    """Original16x16 transformer faces: warm steel panel with brass accents.
+
+    kind is 'front' (MV terminal), 'side' (bolted panel) or 'top'."""
+    base = (0x7E, 0x86, 0x8C)
+    dark = (0x4A, 0x50, 0x55)
+    light = (0xB9, 0xC0, 0xC5)
+    brass = (0xC9, 0x9A, 0x34)
+    brass_d = (0x8A, 0x6A, 0x1F)
+    orange = (0xD9, 0x8A, 0x33)
+    img = Image.new("RGBA", (16, 16), dark + (255,))
+    px = img.load()
+    for y in range(1, 15):
+        for x in range(1, 15):
+            c = base
+            if x == 1 or y == 1:
+                c = light
+            if x == 14 or y == 14:
+                c = dark
+            px[x, y] = c + (255,)
+    if kind == "front":
+        for y in range(16):
+            for x in range(16):
+                d2 = (x - 7.5) ** 2 + (y - 7.5) ** 2
+                if d2 <= 20:
+                    px[x, y] = brass + (255,)
+                elif d2 <= 34:
+                    px[x, y] = brass_d + (255,)
+                if d2 <= 6:
+                    px[x, y] = dark + (255,)
+        for x in range(3, 13):
+            px[x, 13] = orange + (255,)
+    elif kind == "side":
+        for bx, by in ((4, 4), (11, 4), (4, 11), (11, 11)):
+            px[bx, by] = brass + (255,)
+            px[bx + 1, by] = brass_d + (255,)
+        for x in range(2, 14):
+            px[x, 8] = dark + (255,)
+    else:
+        for x in range(3, 13):
+            px[x, 3] = light + (255,)
+            px[x, 12] = dark + (255,)
+        for y in range(3, 13):
+            px[3, y] = light + (255,)
+            px[12, y] = dark + (255,)
+        for i in range(6, 10):
+            px[i, 8] = brass + (255,)
+            px[8, i] = brass + (255,)
+    return img
+
+
 def make_block_textures() -> None:
     direct = {
         "tin_ore": "mekanism/block/tin_ore.png",
@@ -155,6 +206,9 @@ def make_block_textures() -> None:
     # rubber double insulation) — the MV palette rule forbids reusing art.
     save(draw_cable("#6E5312", "#C99A34", "#F0D07A"), "block", "gold_cable")
     save(draw_cable("#8A4E14", "#D98A33", "#F4BC72"), "block", "insulated_gold_cable")
+    save(draw_transformer_face("front"), "block", "transformer_front")
+    save(draw_transformer_face("side"), "block", "transformer_side")
+    save(draw_transformer_face("top"), "block", "transformer_top")
     # Machine fronts: IC2 processing/generator faces with their active
     # variants — the same machine lineup this mod implements.
     fronts = {
@@ -862,6 +916,31 @@ def make_models_and_states() -> None:
             dump(f"assets/voltworks/models/block/{name}_arm_{face}.json", {
                 "textures": {"wire": texture},
                 "elements": [cable_element(box)]})
+    # Transformer: full cube, MV face on FACING (model front = north).
+    faces = {
+        "down": {"texture": "#top", "uv": [0, 0, 16, 16]},
+        "up": {"texture": "#top", "uv": [0, 0, 16, 16]},
+        "north": {"texture": "#front", "uv": [0, 0, 16, 16]},
+        "south": {"texture": "#side", "uv": [0, 0, 16, 16]},
+        "east": {"texture": "#side", "uv": [0, 0, 16, 16]},
+        "west": {"texture": "#side", "uv": [0, 0, 16, 16]},
+    }
+    dump("assets/voltworks/models/block/transformer.json", {
+        "parent": "block/block",
+        "textures": {"front": "voltworks:block/transformer_front",
+                     "side": "voltworks:block/transformer_side",
+                     "top": "voltworks:block/transformer_top"},
+        "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": faces}]})
+    dump("assets/voltworks/models/item/transformer.json", model("voltworks:block/transformer", {}))
+    rotations = {"north": {}, "east": {"y": 90}, "south": {"y": 180}, "west": {"y": 270},
+                 "up": {"x": 270}, "down": {"x": 90}}
+    variants = {}
+    for mode in ("step_down", "step_up"):
+        for facing, rot in rotations.items():
+            entry = {"model": "voltworks:block/transformer"}
+            entry.update(rot)
+            variants[f"facing={facing},mode={mode}"] = entry
+    dump("assets/voltworks/blockstates/transformer.json", {"variants": variants})
     for name in machines:
         variants = {}
         for facing, rotation in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
@@ -893,7 +972,8 @@ EN = {
     "tin_ore": "Tin Ore", "deepslate_tin_ore": "Deepslate Tin Ore", "tin_block": "Block of Tin", "bronze_block": "Block of Bronze", "coal_block": "Block of Coal",
     "basic_machine_casing": "Basic Machine Casing", "gelwood_sapling": "Gelwood Sapling", "gelwood_log": "Gelwood Log", "gelwood_leaves": "Gelwood Leaves",
     "copper_cable": "Copper Cable (Uninsulated)", "insulated_cable": "Insulated Copper Cable",
-    "gold_cable": "Gold Cable (Uninsulated)", "insulated_gold_cable": "Insulated Gold Cable", "solid_fuel_generator": "Solid Fuel Generator", "batbox": "LV BatBox",
+    "gold_cable": "Gold Cable (Uninsulated)", "insulated_gold_cable": "Insulated Gold Cable",
+    "transformer": "Transformer", "solid_fuel_generator": "Solid Fuel Generator", "batbox": "LV BatBox",
     "electric_furnace": "Electric Furnace", "macerator": "Macerator", "extractor": "Extractor", "compressor": "Compressor", "raw_tin": "Raw Tin", "tin_ingot": "Tin Ingot",
     "bronze_ingot": "Bronze Ingot", "rubber": "Rubber", "sticky_resin": "Sticky Resin", "copper_dust": "Copper Dust", "tin_dust": "Tin Dust", "iron_dust": "Iron Dust",
     "gold_dust": "Gold Dust", "bronze_dust": "Bronze Dust", "coal_dust": "Coal Dust", "iron_plate": "Iron Plate", "copper_plate": "Copper Plate", "tin_plate": "Tin Plate",
@@ -918,7 +998,8 @@ RU = {
     "tin_ore": "Оловянная руда", "deepslate_tin_ore": "Глубокосланцевая оловянная руда", "tin_block": "Блок олова", "bronze_block": "Блок бронзы", "coal_block": "Блок угля",
     "basic_machine_casing": "Базовый корпус механизма", "gelwood_sapling": "Саженец гевеи", "gelwood_log": "Древесина гевеи", "gelwood_leaves": "Листва гевеи",
     "copper_cable": "Медный кабель (неизолированный)", "insulated_cable": "Изолированный медный кабель",
-    "gold_cable": "Золотой кабель (неизолированный)", "insulated_gold_cable": "Изолированный золотой кабель", "solid_fuel_generator": "Генератор на твёрдом топливе", "batbox": "LV BatBox",
+    "gold_cable": "Золотой кабель (неизолированный)", "insulated_gold_cable": "Изолированный золотой кабель",
+    "transformer": "Трансформатор", "solid_fuel_generator": "Генератор на твёрдом топливе", "batbox": "LV BatBox",
     "electric_furnace": "Электропечь", "macerator": "Дробитель", "extractor": "Экстрактор", "compressor": "Компрессор", "raw_tin": "Сырое олово", "tin_ingot": "Оловянный слиток",
     "bronze_ingot": "Бронзовый слиток", "rubber": "Резина", "sticky_resin": "Липкая смола", "copper_dust": "Медная пыль", "tin_dust": "Оловянная пыль", "iron_dust": "Железная пыль",
     "gold_dust": "Золотая пыль", "bronze_dust": "Бронзовая пыль", "coal_dust": "Угольная пыль", "iron_plate": "Железная пластина", "copper_plate": "Медная пластина", "tin_plate": "Оловянная пластина",
@@ -963,6 +1044,9 @@ UI = {
         "message.voltworks.suspend_off": "Machine resumed",
         "message.voltworks.cable_disconnected": "Cable side disconnected",
         "message.voltworks.cable_connected": "Cable side connected",
+        "message.voltworks.transformer_moved": "MV face moved to %s",
+        "message.voltworks.transformer_down": "Transformer: Step-Down (128 -> 32 VU)",
+        "message.voltworks.transformer_up": "Transformer: Step-Up (32 -> 128 VU)",
         "message.voltworks.drill_mode": "Drill mode: %s",
         "message.voltworks.multitool_mode": "Multi-tool: %s",
         "message.voltworks.mode_normal": "Normal",
@@ -1030,6 +1114,9 @@ UI = {
         "message.voltworks.suspend_off": "Механизм снят с паузы",
         "message.voltworks.cable_disconnected": "Сторона кабеля отсоединена",
         "message.voltworks.cable_connected": "Сторона кабеля соединена",
+        "message.voltworks.transformer_moved": "MV-грань перемещена: %s",
+        "message.voltworks.transformer_down": "Трансформатор: понижающий (128 -> 32 VU)",
+        "message.voltworks.transformer_up": "Трансформатор: повышающий (32 -> 128 VU)",
         "message.voltworks.drill_mode": "Режим бура: %s",
         "message.voltworks.multitool_mode": "Мультитул: %s",
         "message.voltworks.mode_normal": "Обычный",
@@ -1126,6 +1213,8 @@ def make_recipes() -> None:
     # Double rubber insulation: two rubber per cable, one insulated output.
     dump("data/voltworks/recipes/insulated_gold_cable.json",
          shapeless("insulated_gold_cable", ["voltworks:gold_cable", "voltworks:rubber", "voltworks:rubber"], 1))
+    dump("data/voltworks/recipes/transformer.json", shaped("transformer", ["SCS", "CEC", "SCS"],
+         {"S": "voltworks:steel_plate", "C": "voltworks:copper_cable", "E": "voltworks:electronic_circuit"}))
     dump("data/voltworks/recipes/basic_machine_casing.json", shaped("basic_machine_casing", ["PPP", "P P", "PPP"], {"P": "voltworks:iron_plate"}))
     dump("data/voltworks/recipes/electronic_circuit.json", shaped("electronic_circuit", [" C ", "RPR", " C "], {"C": "voltworks:copper_cable", "R": "minecraft:redstone", "P": "voltworks:iron_plate"}))
     dump("data/voltworks/recipes/re_battery.json", shaped("re_battery", ["PCP", "R R", "PPP"], {"P": "voltworks:iron_plate", "C": "voltworks:copper_cable", "R": "voltworks:rubber"}))
@@ -1250,7 +1339,7 @@ def loot(name: str, drop: str | None = None) -> None:
 
 
 def make_loot_and_tags() -> None:
-    blocks = ["tin_ore", "deepslate_tin_ore", "tin_block", "bronze_block", "coal_block", "basic_machine_casing", "gelwood_sapling", "gelwood_log", "gelwood_leaves", "copper_cable", "insulated_cable", "gold_cable", "insulated_gold_cable", "solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor",
+    blocks = ["tin_ore", "deepslate_tin_ore", "tin_block", "bronze_block", "coal_block", "basic_machine_casing", "gelwood_sapling", "gelwood_log", "gelwood_leaves", "copper_cable", "insulated_cable", "gold_cable", "insulated_gold_cable", "transformer", "solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor",
               "nickel_ore", "deepslate_nickel_ore", "aluminum_ore", "steel_block", "aluminum_block", "mv_machine_casing", "cupronickel_heating_coil"]
     for name in blocks:
         drop = "voltworks:raw_tin" if name in ("tin_ore", "deepslate_tin_ore") else "voltworks:raw_nickel" if name in ("nickel_ore", "deepslate_nickel_ore") else "voltworks:raw_aluminum" if name == "aluminum_ore" else "voltworks:basic_machine_casing" if name in ("solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor") else None

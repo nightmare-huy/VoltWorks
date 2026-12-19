@@ -565,6 +565,56 @@
         }
       }
     },
+    "assets/voltworks/blockstates/transformer.json": {
+      "variants": {
+        "facing=down,mode=step_down": {
+          "model": "voltworks:block/transformer",
+          "x": 90
+        },
+        "facing=down,mode=step_up": {
+          "model": "voltworks:block/transformer",
+          "x": 90
+        },
+        "facing=east,mode=step_down": {
+          "model": "voltworks:block/transformer",
+          "y": 90
+        },
+        "facing=east,mode=step_up": {
+          "model": "voltworks:block/transformer",
+          "y": 90
+        },
+        "facing=north,mode=step_down": {
+          "model": "voltworks:block/transformer"
+        },
+        "facing=north,mode=step_up": {
+          "model": "voltworks:block/transformer"
+        },
+        "facing=south,mode=step_down": {
+          "model": "voltworks:block/transformer",
+          "y": 180
+        },
+        "facing=south,mode=step_up": {
+          "model": "voltworks:block/transformer",
+          "y": 180
+        },
+        "facing=up,mode=step_down": {
+          "model": "voltworks:block/transformer",
+          "x": 270
+        },
+        "facing=up,mode=step_up": {
+          "model": "voltworks:block/transformer",
+          "x": 270
+        },
+        "facing=west,mode=step_down": {
+          "model": "voltworks:block/transformer",
+          "y": 270
+        },
+        "facing=west,mode=step_up": {
+          "model": "voltworks:block/transformer",
+          "y": 270
+        }
+      }
+    },
     "assets/voltworks/lang/en_us.json": {
       "block.voltworks.advanced_circuit": "Advanced Circuit",
       "block.voltworks.aluminum_block": "Block of Aluminum",
@@ -642,6 +692,7 @@
       "block.voltworks.titanium_dust": "Titanium Dust",
       "block.voltworks.titanium_ingot": "Titanium Ingot",
       "block.voltworks.titanium_plate": "Titanium Plate",
+      "block.voltworks.transformer": "Transformer",
       "block.voltworks.tree_tap": "Tree Tap",
       "block.voltworks.voltworks_manual": "VoltWorks Manual",
       "block.voltworks.wire_cutters": "Wire Cutters",
@@ -755,6 +806,7 @@
       "item.voltworks.titanium_dust": "Titanium Dust",
       "item.voltworks.titanium_ingot": "Titanium Ingot",
       "item.voltworks.titanium_plate": "Titanium Plate",
+      "item.voltworks.transformer": "Transformer",
       "item.voltworks.tree_tap": "Tree Tap",
       "item.voltworks.voltworks_manual": "VoltWorks Manual",
       "item.voltworks.wire_cutters": "Wire Cutters",
@@ -784,6 +836,9 @@
       "message.voltworks.side_output": "Output",
       "message.voltworks.suspend_off": "Machine resumed",
       "message.voltworks.suspend_on": "Machine suspended",
+      "message.voltworks.transformer_down": "Transformer: Step-Down (128 -> 32 VU)",
+      "message.voltworks.transformer_moved": "MV face moved to %s",
+      "message.voltworks.transformer_up": "Transformer: Step-Up (32 -> 128 VU)",
       "tooltip.voltworks.batpack": "Charges electric tools in your hands",
       "tooltip.voltworks.capacity": "Capacity: %s VU",
       "tooltip.voltworks.mode": "Mode: %s",
@@ -869,6 +924,7 @@
       "block.voltworks.titanium_dust": "Титановая пыль",
       "block.voltworks.titanium_ingot": "Титановый слиток",
       "block.voltworks.titanium_plate": "Титановая пластина",
+      "block.voltworks.transformer": "Трансформатор",
       "block.voltworks.tree_tap": "Краник",
       "block.voltworks.voltworks_manual": "Руководство VoltWorks",
       "block.voltworks.wire_cutters": "Кусачки",
@@ -982,6 +1038,7 @@
       "item.voltworks.titanium_dust": "Титановая пыль",
       "item.voltworks.titanium_ingot": "Титановый слиток",
       "item.voltworks.titanium_plate": "Титановая пластина",
+      "item.voltworks.transformer": "Трансформатор",
       "item.voltworks.tree_tap": "Краник",
       "item.voltworks.voltworks_manual": "Руководство VoltWorks",
       "item.voltworks.wire_cutters": "Кусачки",
@@ -1011,6 +1068,9 @@
       "message.voltworks.side_output": "Выход",
       "message.voltworks.suspend_off": "Механизм снят с паузы",
       "message.voltworks.suspend_on": "Механизм поставлен на паузу",
+      "message.voltworks.transformer_down": "Трансформатор: понижающий (128 -> 32 VU)",
+      "message.voltworks.transformer_moved": "MV-грань перемещена: %s",
+      "message.voltworks.transformer_up": "Трансформатор: повышающий (32 -> 128 VU)",
       "tooltip.voltworks.batpack": "Заряжает электроинструменты в руках",
       "tooltip.voltworks.capacity": "Ёмкость: %s VU",
       "tooltip.voltworks.mode": "Режим: %s",
@@ -2376,6 +2436,84 @@
         "all": "voltworks:block/tin_ore"
       }
     },
+    "assets/voltworks/models/block/transformer.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#top",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "east": {
+              "texture": "#side",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "north": {
+              "texture": "#front",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "south": {
+              "texture": "#side",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "up": {
+              "texture": "#top",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "west": {
+              "texture": "#side",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            }
+          },
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            16,
+            16,
+            16
+          ]
+        }
+      ],
+      "parent": "block/block",
+      "textures": {
+        "front": "voltworks:block/transformer_front",
+        "side": "voltworks:block/transformer_side",
+        "top": "voltworks:block/transformer_top"
+      }
+    },
     "assets/voltworks/models/item/advanced_circuit.json": {
       "parent": "minecraft:item/generated",
       "textures": {
@@ -2781,6 +2919,10 @@
       "textures": {
         "layer0": "voltworks:item/titanium_plate"
       }
+    },
+    "assets/voltworks/models/item/transformer.json": {
+      "parent": "voltworks:block/transformer",
+      "textures": {}
     },
     "assets/voltworks/models/item/tree_tap.json": {
       "parent": "minecraft:item/generated",
@@ -3549,6 +3691,25 @@
           "entries": [
             {
               "name": "voltworks:raw_tin",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/transformer.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:transformer",
               "type": "minecraft:item"
             }
           ],
@@ -4944,6 +5105,28 @@
         "item": "voltworks:titanium_plate"
       },
       "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/transformer.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "E": {
+          "item": "voltworks:electronic_circuit"
+        },
+        "S": {
+          "item": "voltworks:steel_plate"
+        }
+      },
+      "pattern": [
+        "SCS",
+        "CEC",
+        "SCS"
+      ],
+      "result": {
+        "item": "voltworks:transformer"
+      },
+      "type": "minecraft:crafting_shaped"
     },
     "data/voltworks/recipes/tree_tap.json": {
       "key": {

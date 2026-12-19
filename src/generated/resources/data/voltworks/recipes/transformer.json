@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SCS",
+    "CEC",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "item": "voltworks:steel_plate"
+    },
+    "C": {
+      "item": "voltworks:copper_cable"
+    },
+    "E": {
+      "item": "voltworks:electronic_circuit"
+    }
+  },
+  "result": {
+    "item": "voltworks:transformer"
+  }
+}

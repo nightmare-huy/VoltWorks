@@ -19,4 +19,14 @@ public interface IVUSideStorage extends IVUStorage {
     default int extractVU(Direction side, VoltageTier requestedTier, int maxExtract, boolean simulate) {
         return canExtract(side) ? extractVU(requestedTier, maxExtract, simulate) : 0;
     }
+
+    /** Input tier cap for one side (transformers differ per face). */
+    default VoltageTier getMaxInputTier(Direction side) {
+        return getMaxInputTier();
+    }
+
+    /** Output tier cap for one side (transformers differ per face). */
+    default VoltageTier getMaxOutputTier(Direction side) {
+        return getMaxOutputTier();
+    }
 }
