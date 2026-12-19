@@ -116,14 +116,35 @@ public final class CableBlock extends BaseEntityBlock {
     @Override
     public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
                                   LevelAccessor level, BlockPos currentPos, BlockPos neighborPos) {
-        EnumProperty<CableConnection> property = propertyFor(direction);
-        CableConnection current = state.getValue(property);
-        if (!canConnect(level, currentPos, direction)) {
-            return state.setValue(property, CableConnection.NONE);
+        return withFreshArms(state, level, currentPos);
+    }
+
+    /**
+     * Recomputes every face of a cable against its current neighbours.
+     * Game tests (and any programmatic placement) skip
+     * {@code getStateForPlacement}, and vanilla does not guarantee a shape
+     * update for the block being placed itself — so both {@code onPlace} and
+     * {@code neighborChanged} run this explicitly and push the result with a
+     * client-only flag, which cannot re-dispatch neighbour updates.
+     */
+    private static BlockState withFreshArms(BlockState state, BlockGetter level, BlockPos pos) {
+        BlockState result = state;
+        for (Direction direction : Direction.values()) {
+            EnumProperty<CableConnection> property = propertyFor(direction);
+            CableConnection current = result.getValue(property);
+            CableConnection updated;
+            if (!canConnect(level, pos, direction)) {
+                updated = CableConnection.NONE;
+            } else {
+                // Preserve a manual cut while the neighbour stays connectable.
+                updated = current == CableConnection.DISABLED
+                        ? CableConnection.DISABLED : CableConnection.CONNECTED;
+            }
+            if (updated != current) {
+                result = result.setValue(property, updated);
+            }
         }
-        // Preserve a manual cut while the neighbour stays connectable.
-        return state.setValue(property, current == CableConnection.DISABLED
-                ? CableConnection.DISABLED : CableConnection.CONNECTED);
+        return result;
     }
 
     private static CableConnection initialConnection(BlockGetter level, BlockPos pos, Direction direction) {
@@ -234,6 +255,10 @@ public final class CableBlock extends BaseEntityBlock {
         // registration leaves the network empty with no log line at all.
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof CableBlockEntity cable) {
             VoltNetworkManager.register(cable);
+            BlockState fresh = withFreshArms(state, level, pos);
+            if (fresh != state) {
+                level.setBlock(pos, fresh, Block.UPDATE_CLIENTS);
+            }
         }
     }
 
@@ -243,6 +268,10 @@ public final class CableBlock extends BaseEntityBlock {
         super.neighborChanged(state, level, pos, block, fromPos, isMoving);
         if (!level.isClientSide) {
             VoltNetworkManager.markDirty(level, pos);
+            BlockState fresh = withFreshArms(state, level, pos);
+            if (fresh != state) {
+                level.setBlock(pos, fresh, Block.UPDATE_CLIENTS);
+            }
         }
     }
 
