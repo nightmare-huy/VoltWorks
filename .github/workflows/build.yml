@@ -2,6 +2,8 @@ name: Build and test
 
 on:
   push:
+    paths-ignore:
+      - 'ci-artifacts/**'
   pull_request:
   workflow_dispatch:
 

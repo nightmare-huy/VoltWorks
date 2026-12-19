@@ -2,6 +2,8 @@ name: In-game screenshots
 
 on:
   push:
+    paths-ignore:
+      - 'ci-artifacts/**'
   workflow_dispatch:
 
 permissions:

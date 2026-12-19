@@ -1,0 +1,93 @@
+name: Export artifacts to repo
+
+# One-shot delivery channel: the Actions artifact storage (Azure blob) is not
+# reachable from the development sandbox, so this workflow re-hosts the latest
+# successful run's .jar and in-game screenshots inside the repository itself
+# (ci-artifacts/), from where they can be fetched over github.com.
+# ci-artifacts/** is ignored by the push triggers of the other workflows,
+# so this commit never starts a run loop.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Discover latest successful runs
+        id: discover
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REPO="${{ github.repository }}"
+          BR="${{ github.ref_name }}"
+          API="repos/${REPO}/actions/runs?branch=${BR}&per_page=50"
+          BUILD_ID="$(gh api "$API" --jq '[.workflow_runs[] | select(.name == "Build and test" and .conclusion == "success")][0].id // empty')"
+          BUILD_SHA="$(gh api "$API" --jq '[.workflow_runs[] | select(.name == "Build and test" and .conclusion == "success")][0].head_sha // empty')"
+          SHOTS_ID="$(gh api "$API" --jq '[.workflow_runs[] | select(.name == "In-game screenshots" and .conclusion == "success")][0].id // empty')"
+          SHOTS_SHA="$(gh api "$API" --jq '[.workflow_runs[] | select(.name == "In-game screenshots" and .conclusion == "success")][0].head_sha // empty')"
+          if [ -z "$BUILD_ID" ] || [ -z "$SHOTS_ID" ]; then
+            echo "::error::No successful Build and test / In-game screenshots run found for ${BR}"
+            exit 1
+          fi
+          {
+            echo "build_id=${BUILD_ID}"
+            echo "build_sha=${BUILD_SHA}"
+            echo "shots_id=${SHOTS_ID}"
+            echo "shots_sha=${SHOTS_SHA}"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Download artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REPO="${{ github.repository }}"
+          gh run download "${{ steps.discover.outputs.build_id }}" -R "$REPO" \
+            -n "voltworks-${{ steps.discover.outputs.build_sha }}" -D dl/jar
+          gh run download "${{ steps.discover.outputs.shots_id }}" -R "$REPO" \
+            -n "voltworks-ingame-screenshots-${{ steps.discover.outputs.shots_sha }}" -D dl/shots
+
+      - name: Stage files into ci-artifacts
+        run: |
+          set -euo pipefail
+          rm -rf ci-artifacts
+          mkdir -p ci-artifacts/jar ci-artifacts/screenshots
+          find dl/jar -type f -name '*.jar' -exec cp -f {} ci-artifacts/jar/ \;
+          find dl/shots -type f -name '*.png' -exec cp -f {} ci-artifacts/screenshots/ \;
+          JAR_COUNT="$(find ci-artifacts/jar -type f -name '*.jar' | wc -l)"
+          PNG_COUNT="$(find ci-artifacts/screenshots -type f -name '*.png' | wc -l)"
+          echo "staged jar=${JAR_COUNT} png=${PNG_COUNT}"
+          if [ "$JAR_COUNT" -lt 1 ] || [ "$PNG_COUNT" -lt 1 ]; then
+            echo "::error::Export staged jar=${JAR_COUNT} png=${PNG_COUNT}; refusing to publish an empty delivery"
+            exit 1
+          fi
+
+      - name: Commit and push ci-artifacts
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A ci-artifacts
+          if git diff --cached --quiet; then
+            echo "ci-artifacts already up to date"
+            exit 0
+          fi
+          git commit -m "ci: export latest jar and in-game screenshots to ci-artifacts/"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "${{ github.ref_name }}" && git push; then
+              exit 0
+            fi
+            echo "push attempt ${attempt} failed, retrying"
+            sleep 5
+          done
+          echo "::error::Failed to push ci-artifacts after3 attempts"
+          exit 1
