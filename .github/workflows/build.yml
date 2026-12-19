@@ -129,7 +129,7 @@ jobs:
       - name: Publish GameTest diagnostics
         if: always() && steps.gametest.outcome == 'failure'
         run: |
-          matches=$(grep -nE 'error:|FAILURE:|What went wrong|Execution failed|Could not|Caused by|Exception|FAILED|BUILD FAILED|Game test.*failed' gametest.log | head -10 || true)
+          matches=$(grep -niE 'error|fail|exception|caused by|non-zero|what went wrong|cannot|denied|eula' gametest.log gametest-world.log 2>/dev/null | head -10 || true)
           if [ -n "$matches" ]; then printf '%s\n' "$matches"; else tail -15 gametest.log; fi | while IFS= read -r line; do echo "::error::GAMETEST $line"; done
           exit 1
       - name: Smoke test dedicated server
