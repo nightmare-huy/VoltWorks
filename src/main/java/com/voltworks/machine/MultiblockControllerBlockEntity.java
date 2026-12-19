@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public final class MultiblockControllerBlockEntity extends MachineBlockEntity {
     public MultiblockControllerBlockEntity(BlockPos pos, BlockState state) {
-        super(pos, state);
+        super(pos, state, com.voltworks.registration.Registration.MULTIBLOCK_CONTROLLER_BLOCK_ENTITY.get());
         if (!getMachineType().isMultiblock()) {
             throw new IllegalArgumentException(
                     "Multiblock controller placed for non-multiblock type " + getMachineType());

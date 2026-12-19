@@ -22,7 +22,7 @@ public final class MultiblockHatchBlockEntity extends MachineBlockEntity {
     private BlockPos controller;
 
     public MultiblockHatchBlockEntity(BlockPos pos, BlockState state) {
-        super(pos, state);
+        super(pos, state, com.voltworks.registration.Registration.MULTIBLOCK_HATCH_BLOCK_ENTITY.get());
         if (!getMachineType().isHatch()) {
             throw new IllegalArgumentException("Hatch placed for type " + getMachineType());
         }

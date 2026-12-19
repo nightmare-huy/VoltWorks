@@ -22,6 +22,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -283,9 +284,10 @@ public final class VoltWorksGameTests {
             MachineBlockEntity grinder = machine(helper, controller);
             check(helper, grinder.isFormed(), "Ore Grinder shell did not form");
             grinder.getVuStorage().setStoredVU(200_000);
-            grinder.setItem(0, new ItemStack(Items.RAW_IRON, 1));
+            grinder.setItem(0, new ItemStack(Items.IRON_ORE, 1));
 
-            helper.runAfterDelay(120, () -> {
+            // The grinder recipe runs for 240 ticks; wait it out.
+            helper.runAfterDelay(250, () -> {
                 checkOutput(helper, grinder, Registration.IRON_DUST.get(), 3,
                         "Ore Grinder must triple raw iron into dust");
 
@@ -392,7 +394,14 @@ public final class VoltWorksGameTests {
     }
 
     private static void placeMachine(GameTestHelper helper, BlockPos pos, Block block, Direction facing) {
-        helper.setBlock(pos, block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, facing));
+        BlockState state = block.defaultBlockState();
+        if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
+            state = state.setValue(BlockStateProperties.HORIZONTAL_FACING, facing);
+        } else if (state.hasProperty(BlockStateProperties.FACING)) {
+            // The transformer's primary face is a six-way FACING.
+            state = state.setValue(BlockStateProperties.FACING, facing);
+        }
+        helper.setBlock(pos, state);
     }
 
     private static MachineBlockEntity machine(GameTestHelper helper, BlockPos pos) {

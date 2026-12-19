@@ -41,6 +41,7 @@ import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -131,11 +132,18 @@ public class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEnti
     };
 
     public MachineBlockEntity(BlockPos pos, BlockState state) {
-        this(pos, state, ((MachineBlock) state.getBlock()).getMachineType());
+        this(pos, state, Registration.MACHINE_BLOCK_ENTITY.get());
     }
 
-    private MachineBlockEntity(BlockPos pos, BlockState state, MachineType type) {
-        super(Registration.MACHINE_BLOCK_ENTITY.get(), pos, state, new VUStorage(type.getCapacity(),
+    /** Subclasses with their own registered entity type (controllers, hatches). */
+    protected MachineBlockEntity(BlockPos pos, BlockState state,
+                                 BlockEntityType<? extends MachineBlockEntity> entityType) {
+        this(pos, state, entityType, ((MachineBlock) state.getBlock()).getMachineType());
+    }
+
+    private MachineBlockEntity(BlockPos pos, BlockState state,
+                               BlockEntityType<? extends MachineBlockEntity> entityType, MachineType type) {
+        super(entityType, pos, state, new VUStorage(type.getCapacity(),
                 type.getInputTier(), type.getOutputTier(), type.canReceive(), type.canExtract()));
         this.type = type;
         this.items = NonNullList.withSize(type.getSlotCount(), ItemStack.EMPTY);
