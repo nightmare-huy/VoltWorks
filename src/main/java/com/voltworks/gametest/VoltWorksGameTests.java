@@ -373,15 +373,21 @@ public final class VoltWorksGameTests {
                             helper.getLevel().getBlockState(abs), after);
                     manual = after.isLit();
                 }
+                BlockPos controllerAbs = helper.absolutePos(controller);
+                String where = " boilerAbs=" + abs + " ctlrAbs=" + controllerAbs
+                        + " boilerChunk=" + (abs.getX() >> 4) + "," + (abs.getZ() >> 4)
+                        + " ctlrChunk=" + (controllerAbs.getX() >> 4) + "," + (controllerAbs.getZ() >> 4)
+                        + " ctlrTicks=" + turbine.serverTicks;
                 check(helper, reReg || manual, "Bronze Boiler did not light; reReg=" + reReg
                         + " manual=" + manual + " serverTicks=" + after.serverTicks
                         + " tickerQueries=" + ((MachineBlock) Registration.BRONZE_BOILER.get()).tickerQueries
-                        + " " + after.debugBurn());
+                        + where + " " + after.debugBurn());
                 check(helper, turbine.getStoredVU() > 0,
                         "Steam never reached the turbine; VU=" + turbine.getStoredVU()
                                 + " reReg=" + reReg + " manual=" + manual
                                 + " serverTicks=" + after.serverTicks
                                 + " tickerQueries=" + ((MachineBlock) Registration.BRONZE_BOILER.get()).tickerQueries
+                                + where
                                 + " boiler=[" + after.debugBurn() + "]"
                                 + " turbine=[" + turbine.debugBurn() + "]");
                 helper.succeed();
