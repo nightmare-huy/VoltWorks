@@ -4,6 +4,7 @@ import com.voltworks.VoltWorks;
 import com.voltworks.energy.VUData;
 import com.voltworks.energy.VoltageTier;
 import com.voltworks.block.CableBlock;
+import com.voltworks.block.MachineBlock;
 import com.voltworks.energy.VUCapability;
 import com.voltworks.item.WrenchItem;
 import com.voltworks.network.CableBlockEntity;
@@ -373,10 +374,14 @@ public final class VoltWorksGameTests {
                     manual = after.isLit();
                 }
                 check(helper, reReg || manual, "Bronze Boiler did not light; reReg=" + reReg
-                        + " manual=" + manual + " " + after.debugBurn());
+                        + " manual=" + manual + " serverTicks=" + after.serverTicks
+                        + " tickerQueries=" + ((MachineBlock) Registration.BRONZE_BOILER.get()).tickerQueries
+                        + " " + after.debugBurn());
                 check(helper, turbine.getStoredVU() > 0,
                         "Steam never reached the turbine; VU=" + turbine.getStoredVU()
                                 + " reReg=" + reReg + " manual=" + manual
+                                + " serverTicks=" + after.serverTicks
+                                + " tickerQueries=" + ((MachineBlock) Registration.BRONZE_BOILER.get()).tickerQueries
                                 + " boiler=[" + after.debugBurn() + "]"
                                 + " turbine=[" + turbine.debugBurn() + "]");
                 helper.succeed();
