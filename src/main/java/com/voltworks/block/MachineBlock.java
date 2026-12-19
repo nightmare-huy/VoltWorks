@@ -29,7 +29,9 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.Nullable;
 
-public final class MachineBlock extends BaseEntityBlock {
+/** Base machine block; multiblock controllers and hatches subclass it to
+ * install their own block entities. */
+public class MachineBlock extends BaseEntityBlock {
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     private final MachineType machineType;
 
@@ -76,7 +78,18 @@ public final class MachineBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
                                                                   BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, Registration.MACHINE_BLOCK_ENTITY.get(),
+        if (level.isClientSide) {
+            return null;
+        }
+        if (machineType.isMultiblock()) {
+            return createTickerHelper(type, Registration.MULTIBLOCK_CONTROLLER_BLOCK_ENTITY.get(),
+                    MachineBlockEntity::tick);
+        }
+        if (machineType.isHatch()) {
+            return createTickerHelper(type, Registration.MULTIBLOCK_HATCH_BLOCK_ENTITY.get(),
+                    MachineBlockEntity::tick);
+        }
+        return createTickerHelper(type, Registration.MACHINE_BLOCK_ENTITY.get(),
                 MachineBlockEntity::tick);
     }
 

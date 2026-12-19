@@ -41,6 +41,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         this.texture = new ResourceLocation(VoltWorks.MOD_ID,
                 menu.getMachineType().isMfe() ? "textures/gui/mfe_gui.png"
                         : menu.getMachineType().isBoiler() ? "textures/gui/boiler_gui.png"
+                        : menu.getMachineType() == MachineType.STEEL_TANK ? "textures/gui/tank_gui.png"
                         : menu.getMachineType().isMV() ? "textures/gui/mv_machine_gui.png"
                         : menu.getMachineType().isBatBox() ? "textures/gui/batbox_gui.png"
                         : menu.getMachineType().isGenerator() ? "textures/gui/generator_gui.png"
@@ -196,6 +197,11 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         if (menu.getMaxVU() > 0) {
             String energy = menu.getStoredVU() + " / " + menu.getMaxVU() + " VU";
             graphics.drawString(font, energy, 8, 20, 0x2E4A5C, false);
+        }
+        int structureError = menu.getStructureError();
+        if (structureError > 0) {
+            graphics.drawString(font, Component.translatable("gui.voltworks.structure.e" + structureError),
+                    8, 64, 0xE05A4A, false);
         }
     }
 

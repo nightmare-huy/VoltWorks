@@ -302,6 +302,11 @@ MV_GLYPHS = {
              (10, 8), (11, 8),
              (8, 10), (8, 11),
              (5, 5), (11, 5), (5, 11), (11, 11)],
+    "port": [(6, 6), (7, 6), (8, 6), (9, 6),
+             (6, 7), (9, 7),
+             (6, 8), (9, 8),
+             (6, 9), (7, 9), (8, 9), (9, 9),
+             (7, 7), (8, 7), (7, 8), (8, 8)],
     "steam": [(7, 5), (8, 5), (9, 5),
               (6, 6), (7, 6), (8, 6), (9, 6), (10, 6),
               (5, 7), (6, 7), (7, 7), (8, 7), (9, 7), (10, 7), (11, 7),
@@ -455,7 +460,10 @@ def make_block_textures() -> None:
     for kind, name in (("gear", "mv_macerator"), ("press", "mv_compressor"), ("drop", "mv_extractor"),
                        ("coil", "mv_electric_furnace"), ("flame", "electric_blast_furnace"),
                        ("hammer", "metal_former"), ("steam", "steel_boiler"),
-                       ("bubble", "electrolyzer"), ("spin", "centrifuge")):
+                       ("bubble", "electrolyzer"), ("spin", "centrifuge"),
+                       ("flame", "industrial_blast_furnace"), ("gear", "ore_grinder"),
+                       ("drop", "steel_tank"), ("steam", "large_steam_turbine"),
+                       ("port", "multiblock_hatch")):
         save(draw_mv_front(kind, lit=False), "block", f"{name}_front_off")
         save(draw_mv_front(kind, lit=True), "block", f"{name}_front_on")
     save(draw_bronze_boiler_front(lit=False), "block", "bronze_boiler_front_off")
@@ -1210,7 +1218,9 @@ def make_models_and_states() -> None:
               "nickel_ore", "deepslate_nickel_ore", "aluminum_ore", "steel_block", "aluminum_block", "mv_machine_casing", "cupronickel_heating_coil"]
     machines = ["solid_fuel_generator", "batbox", "mfe", "electric_furnace", "macerator", "extractor", "compressor",
                 "mv_macerator", "mv_compressor", "mv_extractor", "mv_electric_furnace", "electric_blast_furnace",
-                "metal_former", "bronze_boiler", "steel_boiler", "electrolyzer", "centrifuge"]
+                "metal_former", "bronze_boiler", "steel_boiler", "electrolyzer", "centrifuge",
+                "industrial_blast_furnace", "ore_grinder", "steel_tank", "large_steam_turbine",
+                "multiblock_hatch"]
     for name in simple:
         dump(f"assets/voltworks/blockstates/{name}.json", {"variants": {"": {"model": f"voltworks:block/{name}"}}})
         dump(f"assets/voltworks/models/block/{name}.json", model("minecraft:block/cube_all", {"all": f"voltworks:block/{name}"}))
@@ -1343,6 +1353,9 @@ EN = {
     "metal_former": "Metal Former",
     "bronze_boiler": "Bronze Boiler", "steel_boiler": "Steel Boiler",
     "electrolyzer": "Electrolyzer", "centrifuge": "Centrifuge",
+    "industrial_blast_furnace": "Industrial Blast Furnace", "ore_grinder": "Ore Grinder",
+    "steel_tank": "Steel Tank", "large_steam_turbine": "Large Steam Turbine",
+    "multiblock_hatch": "Multiblock Hatch",
     "geothermal_generator": "Geothermal Generator",
     "solar_panel": "MV Solar Panel", "solid_fuel_generator": "Solid Fuel Generator", "batbox": "LV BatBox",
     "electric_furnace": "Electric Furnace", "macerator": "Macerator", "extractor": "Extractor", "compressor": "Compressor", "raw_tin": "Raw Tin", "tin_ingot": "Tin Ingot",
@@ -1406,6 +1419,9 @@ RU = {
     "metal_former": "Металлоформовщик",
     "bronze_boiler": "Бронзовый котёл", "steel_boiler": "Стальной котёл",
     "electrolyzer": "Электролизёр", "centrifuge": "Центрифуга",
+    "industrial_blast_furnace": "Промышленная плавильня", "ore_grinder": "Рудная дробилка",
+    "steel_tank": "Стальной резервуар", "large_steam_turbine": "Большая паровая турбина",
+    "multiblock_hatch": "Мультиблочный шлюз",
     "geothermal_generator": "Геотермальный генератор", "solar_panel": "Солнечная панель MV",
 }
 
@@ -1456,6 +1472,8 @@ UI = {
         "gui.voltworks.form.rod": "Rod",
         "gui.voltworks.form.tooltip": "Forming mode: plate, wire or rod",
         "gui.voltworks.form.tooltip2": "Only recipes of the active mode run",
+        "gui.voltworks.structure.e1": "Structure incomplete: replace the missing blocks",
+        "gui.voltworks.structure.e2": "Structure needs more hatches (interface blocks)",
         "gui.voltworks.tank.empty": "Empty",
         "gui.voltworks.tank.amount": "%s / %s mB",
         "fluid.voltworks.steam": "Steam", "fluid_type.voltworks.steam": "Steam",
@@ -1538,6 +1556,8 @@ UI = {
         "gui.voltworks.form.rod": "Стержень",
         "gui.voltworks.form.tooltip": "Режим формовки: пластина, проволока или стержень",
         "gui.voltworks.form.tooltip2": "Работают только рецепты активного режима",
+        "gui.voltworks.structure.e1": "Структура неполная: замените недостающие блоки",
+        "gui.voltworks.structure.e2": "Структуре не хватает шлюзов (интерфейсных блоков)",
         "gui.voltworks.tank.empty": "Пусто",
         "gui.voltworks.tank.amount": "%s / %s мБ",
         "fluid.voltworks.steam": "Пар", "fluid_type.voltworks.steam": "Пар",
@@ -1672,6 +1692,23 @@ def make_recipes() -> None:
          {"S": "voltworks:steel_plate", "C": "voltworks:copper_cable",
           "A": "voltworks:advanced_circuit", "M": "voltworks:mv_machine_casing",
           "L": "voltworks:mv_macerator"}))
+    dump("data/voltworks/recipes/industrial_blast_furnace.json", shaped("industrial_blast_furnace",
+         ["SCS", "AMA", "CLC"], {"S": "voltworks:steel_plate", "C": "voltworks:copper_cable",
+                                 "A": "voltworks:advanced_circuit", "M": "voltworks:mv_machine_casing",
+                                 "L": "voltworks:electric_blast_furnace"}))
+    dump("data/voltworks/recipes/ore_grinder.json", shaped("ore_grinder", ["SCS", "AMA", "CLC"],
+         {"S": "voltworks:steel_plate", "C": "voltworks:copper_cable",
+          "A": "voltworks:advanced_circuit", "M": "voltworks:mv_machine_casing",
+          "L": "voltworks:macerator"}))
+    dump("data/voltworks/recipes/steel_tank.json", shaped("steel_tank", ["SCS", "S S", "SCS"],
+         {"S": "voltworks:steel_plate", "C": "voltworks:copper_cable"}))
+    dump("data/voltworks/recipes/large_steam_turbine.json", shaped("large_steam_turbine",
+         ["SCS", "MTM", "CLC"], {"S": "voltworks:steel_plate", "C": "voltworks:copper_cable",
+                                 "M": "voltworks:mv_machine_casing",
+                                 "T": "voltworks:steel_turbine_rotor",
+                                 "L": "voltworks:bronze_boiler"}))
+    dump("data/voltworks/recipes/multiblock_hatch.json", shaped("multiblock_hatch",
+         ["SCS", "C C", "SCS"], {"S": "voltworks:steel_plate", "C": "voltworks:copper_cable"}, 2))
     dump("data/voltworks/recipes/basic_machine_casing.json", shaped("basic_machine_casing", ["PPP", "P P", "PPP"], {"P": "voltworks:iron_plate"}))
     dump("data/voltworks/recipes/electronic_circuit.json", shaped("electronic_circuit", [" C ", "RPR", " C "], {"C": "voltworks:copper_cable", "R": "minecraft:redstone", "P": "voltworks:iron_plate"}))
     dump("data/voltworks/recipes/re_battery.json", shaped("re_battery", ["PCP", "R R", "PPP"], {"P": "voltworks:iron_plate", "C": "voltworks:copper_cable", "R": "voltworks:rubber"}))
@@ -1736,6 +1773,17 @@ def make_recipes() -> None:
         ("voltworks:raw_nickel", "nickel_dust"), ("voltworks:raw_aluminum", "aluminum_dust"),
     ]:
         machine_recipe("centrifuge", f"{source.replace(':', '_')}_to_{result}", source, result, 3, 1, 16, 240)
+    # Ore Grinder: the multiblock triples ORE BLOCKS (the centrifuge takes
+    # raw pieces), so both MV paths stay distinct.
+    for source, result in [
+        ("minecraft:iron_ore", "iron_dust"), ("minecraft:deepslate_iron_ore", "iron_dust"),
+        ("minecraft:copper_ore", "copper_dust"), ("minecraft:deepslate_copper_ore", "copper_dust"),
+        ("minecraft:gold_ore", "gold_dust"), ("minecraft:deepslate_gold_ore", "gold_dust"),
+        ("voltworks:tin_ore", "tin_dust"), ("voltworks:deepslate_tin_ore", "tin_dust"),
+        ("voltworks:nickel_ore", "nickel_dust"), ("voltworks:deepslate_nickel_ore", "nickel_dust"),
+        ("voltworks:aluminum_ore", "aluminum_dust"),
+    ]:
+        machine_recipe("ore_grinder", f"{source.replace(':', '_')}_to_{result}", source, result, 3, 1, 16, 240)
     for plate, ingot in (("iron_plate", "minecraft:iron_ingot"), ("copper_plate", "minecraft:copper_ingot"), ("tin_plate", "voltworks:tin_ingot"), ("bronze_plate", "voltworks:bronze_ingot")):
         machine_recipe("compressor", f"{ingot.replace(':', '_')}_to_{plate}", ingot, plate, 1, 1, 8, 120)
     for dust, block in (("copper_dust", "minecraft:copper_block"), ("iron_dust", "minecraft:iron_block"), ("gold_dust", "minecraft:gold_block"), ("tin_dust", "tin_block"), ("bronze_dust", "bronze_block"), ("coal_dust", "coal_block")):
@@ -1835,7 +1883,9 @@ def loot(name: str, drop: str | None = None) -> None:
 
 def make_loot_and_tags() -> None:
     blocks = ["tin_ore", "deepslate_tin_ore", "tin_block", "bronze_block", "coal_block", "basic_machine_casing", "gelwood_sapling", "gelwood_log", "gelwood_leaves", "copper_cable", "insulated_cable", "gold_cable", "insulated_gold_cable", "transformer", "mfe", "geothermal_generator", "solar_panel",
-              "mv_macerator", "mv_compressor", "mv_extractor", "mv_electric_furnace", "electric_blast_furnace", "metal_former", "bronze_boiler", "steel_boiler", "electrolyzer", "centrifuge", "solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor",
+              "mv_macerator", "mv_compressor", "mv_extractor", "mv_electric_furnace", "electric_blast_furnace", "metal_former", "bronze_boiler", "steel_boiler", "electrolyzer", "centrifuge",
+              "industrial_blast_furnace", "ore_grinder", "steel_tank", "large_steam_turbine", "multiblock_hatch",
+              "solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor",
               "nickel_ore", "deepslate_nickel_ore", "aluminum_ore", "steel_block", "aluminum_block", "mv_machine_casing", "cupronickel_heating_coil"]
     for name in blocks:
         drop = "voltworks:raw_tin" if name in ("tin_ore", "deepslate_tin_ore") else "voltworks:raw_nickel" if name in ("nickel_ore", "deepslate_nickel_ore") else "voltworks:raw_aluminum" if name == "aluminum_ore" else "voltworks:basic_machine_casing" if name in ("solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor") else None
@@ -1966,6 +2016,7 @@ def main() -> None:
     make_gui("mv_machine_gui", [(26, 35), (116, 35), (71, 62),
                                 (134, 35), (152, 35), (134, 62), (152, 62)], arrow=True)
     make_gui("boiler_gui", [(26, 35)], arrow=False)
+    make_gui("tank_gui", [], arrow=False)
     make_icon()
     make_models_and_states()
     make_lang()

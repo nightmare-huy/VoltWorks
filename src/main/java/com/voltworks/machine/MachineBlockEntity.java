@@ -1,6 +1,7 @@
 package com.voltworks.machine;
 
 import com.voltworks.block.MachineBlock;
+import com.voltworks.block.MultiblockHatch;
 import com.voltworks.energy.IVUStorage;
 import com.voltworks.energy.SideMode;
 import com.voltworks.energy.VUData;
@@ -46,12 +47,16 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraftforge.common.util.LazyOptional;
 
+import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 
 
-public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEntity implements Container {
-    public static final int DATA_COUNT = 15;
+/** Common machine state: items, VU, tanks, sides and recipes. Multiblock
+ * controllers and hatches subclass it for structure-specific behaviour. */
+public class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEntity implements Container {
+    public static final int DATA_COUNT = 16;
     private static final int FUEL_SLOT = 0;
     private static final int BATTERY_SLOT = 1;
     private static final int INPUT_SLOT = 0;
@@ -69,6 +74,11 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
     private FormMode formMode = FormMode.PLATE;
     /** Fluid tanks (boilers: water in, steam out); empty on dry machines. */
     private final MachineTank[] tanks;
+    /** Multiblock structure state, kept fresh by the controller tick. */
+    private boolean multiblockFormed;
+    private int multiblockError;
+    private int multiblockValidateCooldown;
+    private final List<BlockPos> multiblockHatches = new ArrayList<>();
     private LazyOptional<IFluidHandler> fluidCapability;
     private final Map<Direction, LazyOptional<IFluidHandler>> sideFluidCapabilities = new EnumMap<>(Direction.class);
     private int burnTime;
@@ -100,6 +110,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
                 case 12 -> tanks.length > 1 ? tanks[1].getFluidAmount() : 0;
                 case 13 -> tanks.length > 2 ? BuiltInRegistries.FLUID.getId(tanks[2].getFluid().getFluid()) : 0;
                 case 14 -> tanks.length > 2 ? tanks[2].getFluidAmount() : 0;
+                case 15 -> multiblockError;
                 default -> 0;
             };
         }
@@ -150,6 +161,8 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
             tickGenerator(level);
         } else if (type.isBatteryBox()) {
             tickBatBox();
+        } else if (type.isMultiblock()) {
+            tickMultiblock(level);
         } else if (type.isFluidMachine()) {
             if (type.isBoiler()) {
                 tickBoiler();
@@ -229,6 +242,254 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
     }
 
     /**
+     * Multiblock controller tick: revalidates the structure on a slow timer
+     * (and right after neighbour changes), then runs the per-type work while
+     * it stands. A broken part stops the machine until it is fixed again.
+     */
+    protected void tickMultiblock(Level level) {
+        if (++multiblockValidateCooldown >= 20) {
+            multiblockValidateCooldown = 0;
+            revalidateMultiblock(level);
+        }
+        if (!multiblockFormed) {
+            lit = false;
+            progress = 0;
+            maxProgress = 0;
+            setTankLit(level, false);
+            return;
+        }
+        switch (type) {
+            case INDUSTRIAL_BLAST_FURNACE, ORE_GRINDER -> {
+                tickMachine(level);
+                autoEjectItems(level);
+            }
+            case LARGE_STEAM_TURBINE -> tickTurbine();
+            case STEEL_TANK -> {
+                lit = true;
+                setTankLit(level, true);
+            }
+            default -> {
+            }
+        }
+    }
+
+    /** The box a controller expects: odd width centred on the controller,
+     * the front face at the controller, extending up and behind. A height of
+     * zero marks a self-measuring structure (the steel tank). */
+    protected StructureSpec structureSpec() {
+        throw new IllegalStateException("structureSpec called on non-controller " + type);
+    }
+
+    /** Scans the box, links the hatches and records the error code the GUI
+     * shows:0 formed,1 missing or broken part,2 not enough hatches. */
+    private void revalidateMultiblock(Level level) {
+        StructureSpec spec = structureSpec();
+        Direction facing = currentFacing();
+        Direction right = facing.getClockWise();
+        Direction behind = facing.getOpposite();
+        int half = spec.width() / 2;
+        int height = spec.height();
+        if (height <= 0) {
+            // Self-measuring tank: count complete layers above the base.
+            height = 1;
+            while (height < spec.maxHeight() && completeLayer(level, right, behind, half, height)) {
+                height++;
+            }
+            if (height < spec.minHeight()) {
+                markMultiblock(level, false, 1);
+                return;
+            }
+            if (partialLayer(level, right, behind, half, height)) {
+                markMultiblock(level, false, 1);
+                return;
+            }
+        }
+        int hatches = 0;
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int dy = 0; dy < height; dy++) {
+            for (int dx = -half; dx <= half; dx++) {
+                for (int dz = 0; dz < spec.depth(); dz++) {
+                    if (dx == 0 && dy == 0 && dz == 0) {
+                        continue;
+                    }
+                    cursor.set(worldPosition).move(right, dx)
+                            .move(Direction.UP, dy).move(behind, dz);
+                    Block block = level.getBlockState(cursor).getBlock();
+                    if (block instanceof MultiblockHatch) {
+                        hatches++;
+                    } else if (block != Registration.MV_MACHINE_CASING.get()) {
+                        markMultiblock(level, false, 1);
+                        return;
+                    }
+                }
+            }
+        }
+        if (hatches < spec.minHatches()) {
+            markMultiblock(level, false, 2);
+            return;
+        }
+        markMultiblock(level, true, 0);
+    }
+
+    private Direction currentFacing() {
+        BlockState own = getBlockState();
+        return own.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)
+                ? own.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)
+                : Direction.NORTH;
+    }
+
+    /** True when the full layer at height {@code layer} is casing or hatch. */
+    private boolean completeLayer(Level level, Direction right, Direction behind, int half, int layer) {
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int dx = -half; dx <= half; dx++) {
+            for (int dz = 0; dz < 3; dz++) {
+                cursor.set(worldPosition).move(right, dx)
+                        .move(Direction.UP, layer).move(behind, dz);
+                Block block = level.getBlockState(cursor).getBlock();
+                if (block != Registration.MV_MACHINE_CASING.get() && !(block instanceof MultiblockHatch)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /** True when the layer at height {@code layer} still holds structure or a
+     * foreign block: a half-broken or obstructed top. All-air is clean. */
+    private boolean partialLayer(Level level, Direction right, Direction behind, int half, int layer) {
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        boolean any = false;
+        for (int dx = -half; dx <= half; dx++) {
+            for (int dz = 0; dz < 3; dz++) {
+                cursor.set(worldPosition).move(right, dx)
+                        .move(Direction.UP, layer).move(behind, dz);
+                BlockState cell = level.getBlockState(cursor);
+                Block block = cell.getBlock();
+                if (block == Registration.MV_MACHINE_CASING.get() || block instanceof MultiblockHatch) {
+                    any = true;
+                } else if (!cell.isAir()) {
+                    return true;
+                }
+            }
+        }
+        return any;
+    }
+
+    /** Applies a validation result: relinks hatches, sizes the tank and
+     * stores the GUI error code. */
+    private void markMultiblock(Level level, boolean formed, int error) {
+        boolean litChanged = formed != multiblockFormed;
+        multiblockFormed = formed;
+        multiblockError = error;
+        for (BlockPos old : multiblockHatches) {
+            if (level.getBlockEntity(old) instanceof MultiblockHatchBlockEntity hatch) {
+                hatch.unlinkController();
+            }
+        }
+        multiblockHatches.clear();
+        if (formed) {
+            StructureSpec spec = structureSpec();
+            Direction right = currentFacing().getClockWise();
+            Direction behind = currentFacing().getOpposite();
+            int half = spec.width() / 2;
+            int height = spec.height() <= 0 ? tankHeight(level, right, behind, half, spec) : spec.height();
+            BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+            for (int dy = 0; dy < height; dy++) {
+                for (int dx = -half; dx <= half; dx++) {
+                    for (int dz = 0; dz < spec.depth(); dz++) {
+                        if (dx == 0 && dy == 0 && dz == 0) {
+                            continue;
+                        }
+                        cursor.set(worldPosition).move(right, dx)
+                                .move(Direction.UP, dy).move(behind, dz);
+                        if (level.getBlockEntity(cursor) instanceof MultiblockHatchBlockEntity hatch) {
+                            hatch.linkController(worldPosition);
+                            multiblockHatches.add(cursor.immutable());
+                        }
+                    }
+                }
+            }
+            if (type == MachineType.STEEL_TANK) {
+                tanks[0].resize(spec.width() * height * spec.depth() * 10_000);
+            }
+        }
+        if (type == MachineType.STEEL_TANK && litChanged) {
+            setTankLit(level, formed);
+        }
+    }
+
+    private void setTankLit(Level level, boolean value) {
+        BlockState own = getBlockState();
+        if (own.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT)
+                && own.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT) != value) {
+            level.setBlock(worldPosition, own.setValue(
+                    net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT, value),
+                    net.minecraft.world.level.Block.UPDATE_CLIENTS);
+        }
+    }
+
+    private int tankHeight(Level level, Direction right, Direction behind, int half, StructureSpec spec) {
+        int height = 1;
+        while (height < spec.maxHeight() && completeLayer(level, right, behind, half, height)) {
+            height++;
+        }
+        return height;
+    }
+
+    /** Steam turbine:10 mB of steam becomes120 VU while the buffer has room. */
+    private void tickTurbine() {
+        FluidTank steam = tanks[0];
+        int produced = Math.min(120, getMaxVU() - getStoredVU());
+        if (produced <= 0 || steam.getFluidAmount() < 10) {
+            lit = false;
+            return;
+        }
+        steam.drain(10, IFluidHandler.FluidAction.EXECUTE);
+        setStoredVU(getStoredVU() + produced);
+        lit = true;
+    }
+
+    /** True while the multiblock structure stands. */
+    public boolean isFormed() {
+        return multiblockFormed;
+    }
+
+    /** Fluid currently in tank {@code index} (hatch GUI views). */
+    public FluidStack tankFluid(int index) {
+        return index >= 0 && index < tanks.length ? tanks[index].getFluid() : FluidStack.EMPTY;
+    }
+
+    /** Static capacity view of tank {@code index}. */
+    public int tankCapacity(int index) {
+        return index >= 0 && index < tanks.length ? tanks[index].getCapacity() : 0;
+    }
+
+    /** Whether tank {@code index} accepts the given fluid. */
+    public boolean tankAccepts(int index, FluidStack stack) {
+        return index >= 0 && index < tanks.length && tanks[index].isFluidValid(stack);
+    }
+
+    /** Asks the next server tick to rescan the multiblock shell. */
+    public void scheduleValidation() {
+        multiblockValidateCooldown = 20;
+    }
+
+    /** Hatch-facing fill: writes into the controller's fillable tanks. */
+    public int fillFromHatch(FluidStack resource, IFluidHandler.FluidAction action) {
+        return new SidedFluids(null).fill(resource, action);
+    }
+
+    /** Hatch-facing drain: reads from the controller's drainable tanks. */
+    public FluidStack drainFromHatch(FluidStack resource, IFluidHandler.FluidAction action) {
+        return new SidedFluids(null).drain(resource, action);
+    }
+
+    /** Hatch-facing drain by amount. */
+    public FluidStack drainFromHatch(int maxDrain, IFluidHandler.FluidAction action) {
+        return new SidedFluids(null).drain(maxDrain, action);
+    }
+
+    /**
      * Burns solid fuel with water into steam. The firebox only takes fuel
      * when there is water to boil and room for the steam, and a tick that
      * lacks either pauses without consuming the loaded fuel.
@@ -305,7 +566,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
             return;
         }
         for (MachineTank tank : tanks) {
-            if (!tank.output || tank.getFluidAmount() == 0) {
+            if (!tank.drainable || tank.getFluidAmount() == 0) {
                 continue;
             }
             for (Direction dir : Direction.values()) {
@@ -361,30 +622,33 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
 
     private MachineTank[] createTanks() {
         return switch (type) {
-            case BRONZE_BOILER -> new MachineTank[]{
-                    new MachineTank(type.getTankCapacity(0), Fluids.WATER, false),
-                    new MachineTank(type.getTankCapacity(1), VoltFluids.STEAM.get(), true)};
-            case STEEL_BOILER -> new MachineTank[]{
-                    new MachineTank(type.getTankCapacity(0), Fluids.WATER, false),
-                    new MachineTank(type.getTankCapacity(1), VoltFluids.STEAM.get(), true)};
+            case BRONZE_BOILER, STEEL_BOILER -> new MachineTank[]{
+                    new MachineTank(type.getTankCapacity(0), Fluids.WATER, true, false),
+                    new MachineTank(type.getTankCapacity(1), VoltFluids.STEAM.get(), false, true)};
             case ELECTROLYZER -> new MachineTank[]{
-                    new MachineTank(type.getTankCapacity(0), Fluids.WATER, false),
-                    new MachineTank(type.getTankCapacity(1), VoltFluids.HYDROGEN.get(), true),
-                    new MachineTank(type.getTankCapacity(2), VoltFluids.OXYGEN.get(), true)};
+                    new MachineTank(type.getTankCapacity(0), Fluids.WATER, true, false),
+                    new MachineTank(type.getTankCapacity(1), VoltFluids.HYDROGEN.get(), false, true),
+                    new MachineTank(type.getTankCapacity(2), VoltFluids.OXYGEN.get(), false, true)};
+            case LARGE_STEAM_TURBINE -> new MachineTank[]{
+                    new MachineTank(type.getTankCapacity(0), VoltFluids.STEAM.get(), true, false)};
+            case STEEL_TANK -> new MachineTank[]{
+                    new MachineTank(type.getTankCapacity(0), null, true, true)};
             default -> new MachineTank[0];
         };
     }
 
-    /** A fluid tank tagged as input (externally fillable) or output (machine
-     * produced, pushed and drainable on OUTPUT faces). */
+    /** A fluid tank tagged for the directions it allows: fillable tanks take
+     * fluid from INPUT faces, drainable tanks give it out on OUTPUT faces. */
     private final class MachineTank extends FluidTank {
         private final Fluid accept;
-        final boolean output;
+        final boolean fillable;
+        final boolean drainable;
 
-        MachineTank(int capacity, Fluid accept, boolean output) {
+        MachineTank(int capacity, Fluid accept, boolean fillable, boolean drainable) {
             super(capacity);
             this.accept = accept;
-            this.output = output;
+            this.fillable = fillable;
+            this.drainable = drainable;
         }
 
         @Override
@@ -394,7 +658,15 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
 
         @Override
         public boolean isFluidValid(FluidStack stack) {
-            return stack != null && stack.getFluid() == accept;
+            return stack != null && (accept == null || stack.getFluid() == accept);
+        }
+
+        /** Grows or shrinks the shell (steel tank validation). */
+        void resize(int newCapacity) {
+            this.capacity = newCapacity;
+            if (getFluidAmount() > newCapacity) {
+                setFluid(new FluidStack(getFluid().getFluid(), newCapacity));
+            }
         }
     }
 
@@ -443,7 +715,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
                 return 0;
             }
             for (MachineTank tank : tanks) {
-                if (!tank.output && tank.isFluidValid(resource)) {
+                if (tank.fillable && tank.isFluidValid(resource)) {
                     return tank.fill(resource, action);
                 }
             }
@@ -456,7 +728,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
                 return FluidStack.EMPTY;
             }
             for (MachineTank tank : tanks) {
-                if (tank.output && tank.getFluid().isFluidEqual(resource)) {
+                if (tank.drainable && tank.getFluid().isFluidEqual(resource)) {
                     return tank.drain(resource.getAmount(), action);
                 }
             }
@@ -469,7 +741,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
                 return FluidStack.EMPTY;
             }
             for (MachineTank tank : tanks) {
-                if (tank.output && tank.getFluidAmount() > 0) {
+                if (tank.drainable && tank.getFluidAmount() > 0) {
                     return tank.drain(maxDrain, action);
                 }
             }
@@ -660,6 +932,8 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
             case ELECTRIC_BLAST_FURNACE -> (RecipeType<MachineRecipe>) Registration.BLAST_FURNACE_RECIPE_TYPE.get();
             case METAL_FORMER -> (RecipeType<MachineRecipe>) Registration.METAL_FORMER_RECIPE_TYPE.get();
             case CENTRIFUGE -> (RecipeType<MachineRecipe>) Registration.CENTRIFUGE_RECIPE_TYPE.get();
+            case INDUSTRIAL_BLAST_FURNACE -> (RecipeType<MachineRecipe>) Registration.BLAST_FURNACE_RECIPE_TYPE.get();
+            case ORE_GRINDER -> (RecipeType<MachineRecipe>) Registration.ORE_GRINDER_RECIPE_TYPE.get();
             default -> throw new IllegalStateException("No custom recipe type for " + type);
         };
     }

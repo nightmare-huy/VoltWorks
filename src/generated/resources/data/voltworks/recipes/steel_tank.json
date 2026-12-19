@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SCS",
+    "S S",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "item": "voltworks:steel_plate"
+    },
+    "C": {
+      "item": "voltworks:copper_cable"
+    }
+  },
+  "result": {
+    "item": "voltworks:steel_tank"
+  }
+}

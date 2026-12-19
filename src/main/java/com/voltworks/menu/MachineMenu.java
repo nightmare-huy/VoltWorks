@@ -121,6 +121,11 @@ public class MachineMenu extends AbstractContainerMenu {
         return type.getTankCapacity(index);
     }
 
+    /** Multiblock structure error code:0 formed, otherwise the GUI shows why. */
+    public int getStructureError() {
+        return data.get(15);
+    }
+
     private void addPlayerSlots(Inventory inventory) {
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
@@ -205,7 +210,8 @@ public class MachineMenu extends AbstractContainerMenu {
                 return stack.getItem() instanceof com.voltworks.item.UpgradeItem;
             }
             if (type.isBatteryBox() || (type.isGenerator() && machineIndex == 1) || machineIndex == 2) {
-                if (type == MachineType.ELECTRIC_BLAST_FURNACE && machineIndex == 2) {
+                if ((type == MachineType.ELECTRIC_BLAST_FURNACE
+                        || type == MachineType.INDUSTRIAL_BLAST_FURNACE) && machineIndex == 2) {
                     // The blast furnace feeds its auxiliary ingredient
                     // (coal dust) through the discharge slot.
                     return true;

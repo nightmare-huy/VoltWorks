@@ -1,0 +1,13 @@
+{
+  "type": "voltworks:ore_grinder",
+  "input": {
+    "item": "minecraft:deepslate_iron_ore"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:iron_dust",
+    "count": 3
+  },
+  "energy": 16,
+  "time": 240
+}

@@ -19,7 +19,12 @@ public enum MachineType {
     BRONZE_BOILER("bronze_boiler", 0, false, false),
     STEEL_BOILER("steel_boiler", 0, false, false, VoltageTier.MV, VoltageTier.MV),
     ELECTROLYZER("electrolyzer", 16_000, true, false, VoltageTier.MV, VoltageTier.MV),
-    CENTRIFUGE("centrifuge", 16_000, true, false, VoltageTier.MV, VoltageTier.MV);
+    CENTRIFUGE("centrifuge", 16_000, true, false, VoltageTier.MV, VoltageTier.MV),
+    INDUSTRIAL_BLAST_FURNACE("industrial_blast_furnace", 16_000, true, false, VoltageTier.MV, VoltageTier.MV),
+    ORE_GRINDER("ore_grinder", 16_000, true, false, VoltageTier.MV, VoltageTier.MV),
+    STEEL_TANK("steel_tank", 0, false, false),
+    LARGE_STEAM_TURBINE("large_steam_turbine", 16_000, false, true, VoltageTier.MV, VoltageTier.MV),
+    MULTIBLOCK_HATCH("multiblock_hatch", 0, false, false);
 
     private final String blockName;
     private final int capacity;
@@ -101,6 +106,17 @@ public enum MachineType {
         return isBoiler() || this == ELECTROLYZER;
     }
 
+    /** Structure controllers: they only work while their multiblock is formed. */
+    public boolean isMultiblock() {
+        return this == INDUSTRIAL_BLAST_FURNACE || this == ORE_GRINDER
+                || this == STEEL_TANK || this == LARGE_STEAM_TURBINE;
+    }
+
+    /** Interface blocks that forward capabilities into the controller. */
+    public boolean isHatch() {
+        return this == MULTIBLOCK_HATCH;
+    }
+
     /** Whether this type runs on the MV tier (128 VU/t in and out). */
     public boolean isMV() {
         return inputTier.ordinal() > VoltageTier.LV.ordinal()
@@ -123,12 +139,16 @@ public enum MachineType {
             // Fluid-only machine: tanks instead of item slots, upgrades only.
             return 0;
         }
+        if (this == STEEL_TANK || this == LARGE_STEAM_TURBINE || this == MULTIBLOCK_HATCH) {
+            // Fluid-only structures and the hatch carry no item slots.
+            return 0;
+        }
         return isGenerator() || isBatteryBox() ? 2 : 3;
     }
 
     /** The MFE and every MV machine carry four upgrade modules. */
     public int getUpgradeSlots() {
-        if (isBoiler()) {
+        if (isBoiler() || this == STEEL_TANK || this == MULTIBLOCK_HATCH) {
             return 0;
         }
         return isMV() ? 4 : 2;
@@ -140,7 +160,8 @@ public enum MachineType {
         if (isBoiler()) {
             return 1;
         }
-        if (this == ELECTROLYZER) {
+        if (this == ELECTROLYZER || this == STEEL_TANK || this == LARGE_STEAM_TURBINE
+                || this == MULTIBLOCK_HATCH) {
             return 0;
         }
         return isMfe() ? 2 : 3;
@@ -164,7 +185,8 @@ public enum MachineType {
     public boolean hasCustomRecipe() {
         return this == MACERATOR || this == EXTRACTOR || this == COMPRESSOR
                 || this == MV_MACERATOR || this == MV_EXTRACTOR || this == MV_COMPRESSOR
-                || this == ELECTRIC_BLAST_FURNACE || this == METAL_FORMER || this == CENTRIFUGE;
+                || this == ELECTRIC_BLAST_FURNACE || this == METAL_FORMER || this == CENTRIFUGE
+                || this == INDUSTRIAL_BLAST_FURNACE || this == ORE_GRINDER;
     }
 
     /** Machines whose recipe depends on a GUI-selected mode (Metal Former). */
@@ -173,18 +195,33 @@ public enum MachineType {
     }
 
     /** Fluid tanks exposed by this machine (boilers: water + steam;
-     * electrolyzer: water + hydrogen + oxygen). */
+     * electrolyzer: water + hydrogen + oxygen; turbine: steam in;
+     * steel tank: one universal tank). */
     public int getTankCount() {
         if (isBoiler()) {
             return 2;
         }
-        return this == ELECTROLYZER ? 3 : 0;
+        if (this == ELECTROLYZER) {
+            return 3;
+        }
+        if (this == LARGE_STEAM_TURBINE || this == STEEL_TANK) {
+            return 1;
+        }
+        return 0;
     }
 
     /** Static tank size; index0 is always the water tank. */
     public int getTankCapacity(int index) {
         if (index < 0 || index >= getTankCount()) {
             return 0;
+        }
+        if (this == STEEL_TANK) {
+            // The tank grows with its structure; the shell holds a base fill
+            // that validation bumps to the real volume.
+            return 270_000;
+        }
+        if (this == LARGE_STEAM_TURBINE) {
+            return 16_000;
         }
         if (this == ELECTROLYZER) {
             return index == 0 ? 4_000 : 8_000;

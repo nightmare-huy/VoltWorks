@@ -1,0 +1,13 @@
+{
+  "type": "voltworks:ore_grinder",
+  "input": {
+    "item": "minecraft:deepslate_copper_ore"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:copper_dust",
+    "count": 3
+  },
+  "energy": 16,
+  "time": 240
+}

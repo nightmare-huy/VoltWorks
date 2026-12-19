@@ -11,6 +11,8 @@ import com.voltworks.block.TransformerBlock;
 import com.voltworks.block.TransformerBlockEntity;
 import com.voltworks.block.GelwoodSaplingBlock;
 import com.voltworks.block.MachineBlock;
+import com.voltworks.block.MultiblockControllerBlock;
+import com.voltworks.block.MultiblockHatch;
 import com.voltworks.item.BatPackItem;
 import com.voltworks.item.BatteryItem;
 import com.voltworks.item.ElectricChainsawItem;
@@ -26,6 +28,8 @@ import com.voltworks.item.WireCuttersItem;
 import com.voltworks.item.WrenchItem;
 import com.voltworks.machine.MachineBlockEntity;
 import com.voltworks.machine.MachineType;
+import com.voltworks.machine.MultiblockControllerBlockEntity;
+import com.voltworks.machine.MultiblockHatchBlockEntity;
 import com.voltworks.menu.MachineMenu;
 import com.voltworks.network.CableBlockEntity;
 import com.voltworks.recipe.MachineRecipe;
@@ -129,6 +133,14 @@ public final class Registration {
     public static final RegistryObject<Block> STEEL_BOILER = machine("steel_boiler", MachineType.STEEL_BOILER);
     public static final RegistryObject<Block> ELECTROLYZER = machine("electrolyzer", MachineType.ELECTROLYZER);
     public static final RegistryObject<Block> CENTRIFUGE = machine("centrifuge", MachineType.CENTRIFUGE);
+    public static final RegistryObject<Block> INDUSTRIAL_BLAST_FURNACE =
+            machine("industrial_blast_furnace", MachineType.INDUSTRIAL_BLAST_FURNACE);
+    public static final RegistryObject<Block> ORE_GRINDER = machine("ore_grinder", MachineType.ORE_GRINDER);
+    public static final RegistryObject<Block> STEEL_TANK = machine("steel_tank", MachineType.STEEL_TANK);
+    public static final RegistryObject<Block> LARGE_STEAM_TURBINE =
+            machine("large_steam_turbine", MachineType.LARGE_STEAM_TURBINE);
+    public static final RegistryObject<Block> MULTIBLOCK_HATCH = block("multiblock_hatch",
+            () -> new MultiblockHatch(machineProperties()));
 
     // Liquid rubber fluid block: the only VoltWorks fluid that exists in the world.
     public static final RegistryObject<LiquidBlock> LIQUID_RUBBER_BLOCK = BLOCKS.register("liquid_rubber",
@@ -281,11 +293,28 @@ public final class Registration {
     public static final RegistryObject<Item> STEEL_BOILER_ITEM = blockItem("steel_boiler", STEEL_BOILER);
     public static final RegistryObject<Item> ELECTROLYZER_ITEM = blockItem("electrolyzer", ELECTROLYZER);
     public static final RegistryObject<Item> CENTRIFUGE_ITEM = blockItem("centrifuge", CENTRIFUGE);
+    public static final RegistryObject<Item> INDUSTRIAL_BLAST_FURNACE_ITEM =
+            blockItem("industrial_blast_furnace", INDUSTRIAL_BLAST_FURNACE);
+    public static final RegistryObject<Item> ORE_GRINDER_ITEM = blockItem("ore_grinder", ORE_GRINDER);
+    public static final RegistryObject<Item> STEEL_TANK_ITEM = blockItem("steel_tank", STEEL_TANK);
+    public static final RegistryObject<Item> LARGE_STEAM_TURBINE_ITEM =
+            blockItem("large_steam_turbine", LARGE_STEAM_TURBINE);
+    public static final RegistryObject<Item> MULTIBLOCK_HATCH_ITEM = blockItem("multiblock_hatch", MULTIBLOCK_HATCH);
 
     public static final RegistryObject<BlockEntityType<MachineBlockEntity>> MACHINE_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("machine", () -> BlockEntityType.Builder.of(MachineBlockEntity::new,
                     GENERATOR.get(), BATBOX.get(), ELECTRIC_FURNACE.get(), MACERATOR.get(), EXTRACTOR.get(),
                     COMPRESSOR.get()).build(null));
+    public static final RegistryObject<BlockEntityType<MultiblockControllerBlockEntity>> MULTIBLOCK_CONTROLLER_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("multiblock_controller", () -> BlockEntityType.Builder
+                    .of(MultiblockControllerBlockEntity::new,
+                            INDUSTRIAL_BLAST_FURNACE.get(), ORE_GRINDER.get(),
+                            STEEL_TANK.get(), LARGE_STEAM_TURBINE.get())
+                    .build(null));
+    public static final RegistryObject<BlockEntityType<MultiblockHatchBlockEntity>> MULTIBLOCK_HATCH_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("multiblock_hatch", () -> BlockEntityType.Builder
+                    .of(MultiblockHatchBlockEntity::new, MULTIBLOCK_HATCH.get())
+                    .build(null));
     public static final RegistryObject<BlockEntityType<CableBlockEntity>> CABLE_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("cable", () -> BlockEntityType.Builder.of(CableBlockEntity::new,
                     COPPER_CABLE.get(), INSULATED_CABLE.get(), GOLD_CABLE.get(),
@@ -320,10 +349,14 @@ public final class Registration {
             () -> machineRecipeType("voltworks:blast_furnace"));
     public static final RegistryObject<RecipeSerializer<?>> BLAST_FURNACE_SERIALIZER = RECIPE_SERIALIZERS.register("blast_furnace",
             () -> machineSerializer(BLAST_FURNACE_RECIPE_TYPE));
+    public static final RegistryObject<RecipeType<?>> ORE_GRINDER_RECIPE_TYPE = RECIPE_TYPES.register("ore_grinder",
+            () -> machineRecipeType("voltworks:ore_grinder"));
     public static final RegistryObject<RecipeType<?>> CENTRIFUGE_RECIPE_TYPE = RECIPE_TYPES.register("centrifuge",
             () -> machineRecipeType("voltworks:centrifuge"));
     public static final RegistryObject<RecipeType<?>> METAL_FORMER_RECIPE_TYPE = RECIPE_TYPES.register("metal_former",
             () -> machineRecipeType("voltworks:metal_former"));
+    public static final RegistryObject<RecipeSerializer<?>> ORE_GRINDER_SERIALIZER = RECIPE_SERIALIZERS.register("ore_grinder",
+            () -> machineSerializer(ORE_GRINDER_RECIPE_TYPE));
     public static final RegistryObject<RecipeSerializer<?>> CENTRIFUGE_SERIALIZER = RECIPE_SERIALIZERS.register("centrifuge",
             () -> machineSerializer(CENTRIFUGE_RECIPE_TYPE));
     public static final RegistryObject<RecipeSerializer<?>> METAL_FORMER_SERIALIZER = RECIPE_SERIALIZERS.register("metal_former",
@@ -364,6 +397,8 @@ public final class Registration {
                 ELECTRIC_FURNACE_ITEM, MACERATOR_ITEM, EXTRACTOR_ITEM, COMPRESSOR_ITEM,
                 MV_MACERATOR_ITEM, MV_COMPRESSOR_ITEM, MV_EXTRACTOR_ITEM, MV_ELECTRIC_FURNACE_ITEM,
                 ELECTRIC_BLAST_FURNACE_ITEM, METAL_FORMER_ITEM, STEEL_BOILER_ITEM, ELECTROLYZER_ITEM, CENTRIFUGE_ITEM,
+                INDUSTRIAL_BLAST_FURNACE_ITEM, ORE_GRINDER_ITEM, STEEL_TANK_ITEM, LARGE_STEAM_TURBINE_ITEM,
+                MULTIBLOCK_HATCH_ITEM,
                 OVERCLOCKER_UPGRADE, ENERGY_UPGRADE,
                 NICKEL_ORE_ITEM, DEEPSLATE_NICKEL_ORE_ITEM, ALUMINUM_ORE_ITEM, RAW_NICKEL, RAW_ALUMINUM,
                 NICKEL_DUST, NICKEL_INGOT, NICKEL_PLATE, STEEL_DUST, STEEL_INGOT, STEEL_PLATE,
@@ -400,7 +435,9 @@ public final class Registration {
     }
 
     private static RegistryObject<Block> machine(String name, MachineType type) {
-        return block(name, () -> new MachineBlock(type, machineProperties()));
+        return block(name, () -> type.isMultiblock()
+                ? new MultiblockControllerBlock(type, machineProperties())
+                : new MachineBlock(type, machineProperties()));
     }
 
     private static RegistryObject<Item> item(String name, Supplier<? extends Item> supplier) {

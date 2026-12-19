@@ -508,6 +508,42 @@
         }
       ]
     },
+    "assets/voltworks/blockstates/industrial_blast_furnace.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/industrial_blast_furnace_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/industrial_blast_furnace_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/industrial_blast_furnace_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/industrial_blast_furnace_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/industrial_blast_furnace_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/industrial_blast_furnace_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/industrial_blast_furnace_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/industrial_blast_furnace_front_on",
+          "y": 270
+        }
+      }
+    },
     "assets/voltworks/blockstates/insulated_cable.json": {
       "multipart": [
         {
@@ -622,6 +658,42 @@
         }
       ]
     },
+    "assets/voltworks/blockstates/large_steam_turbine.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/large_steam_turbine_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/large_steam_turbine_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/large_steam_turbine_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/large_steam_turbine_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/large_steam_turbine_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/large_steam_turbine_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/large_steam_turbine_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/large_steam_turbine_front_on",
+          "y": 270
+        }
+      }
+    },
     "assets/voltworks/blockstates/macerator.json": {
       "variants": {
         "facing=east,lit=false": {
@@ -726,6 +798,42 @@
         },
         "facing=west,lit=true": {
           "model": "voltworks:block/mfe_front_on",
+          "y": 270
+        }
+      }
+    },
+    "assets/voltworks/blockstates/multiblock_hatch.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/multiblock_hatch_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/multiblock_hatch_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/multiblock_hatch_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/multiblock_hatch_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/multiblock_hatch_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/multiblock_hatch_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/multiblock_hatch_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/multiblock_hatch_front_on",
           "y": 270
         }
       }
@@ -888,6 +996,42 @@
         }
       }
     },
+    "assets/voltworks/blockstates/ore_grinder.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/ore_grinder_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/ore_grinder_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/ore_grinder_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/ore_grinder_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/ore_grinder_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/ore_grinder_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/ore_grinder_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/ore_grinder_front_on",
+          "y": 270
+        }
+      }
+    },
     "assets/voltworks/blockstates/solar_panel.json": {
       "variants": {
         "": {
@@ -970,6 +1114,42 @@
         },
         "facing=west,lit=true": {
           "model": "voltworks:block/steel_boiler_front_on",
+          "y": 270
+        }
+      }
+    },
+    "assets/voltworks/blockstates/steel_tank.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/steel_tank_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/steel_tank_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/steel_tank_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/steel_tank_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/steel_tank_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/steel_tank_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/steel_tank_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/steel_tank_front_on",
           "y": 270
         }
       }
@@ -1085,6 +1265,7 @@
       "block.voltworks.gold_cable": "Gold Cable (Uninsulated)",
       "block.voltworks.gold_dust": "Gold Dust",
       "block.voltworks.gold_wire": "Gold Wire",
+      "block.voltworks.industrial_blast_furnace": "Industrial Blast Furnace",
       "block.voltworks.insulated_cable": "Insulated Copper Cable",
       "block.voltworks.insulated_gold_cable": "Insulated Gold Cable",
       "block.voltworks.invar_dust": "Invar Dust",
@@ -1094,12 +1275,14 @@
       "block.voltworks.iron_plate": "Iron Plate",
       "block.voltworks.iron_rod": "Iron Rod",
       "block.voltworks.iron_wire": "Iron Wire",
+      "block.voltworks.large_steam_turbine": "Large Steam Turbine",
       "block.voltworks.liquid_rubber_bucket": "Rubber Bucket",
       "block.voltworks.macerator": "Macerator",
       "block.voltworks.metal_former": "Metal Former",
       "block.voltworks.mfe": "MV MFE",
       "block.voltworks.mining_drill": "Mining Drill",
       "block.voltworks.multi_tool": "Electric Multi-Tool",
+      "block.voltworks.multiblock_hatch": "Multiblock Hatch",
       "block.voltworks.mv_compressor": "MV Compressor",
       "block.voltworks.mv_electric_furnace": "MV Electric Furnace",
       "block.voltworks.mv_extractor": "MV Extractor",
@@ -1109,6 +1292,7 @@
       "block.voltworks.nickel_ingot": "Nickel Ingot",
       "block.voltworks.nickel_ore": "Nickel Ore",
       "block.voltworks.nickel_plate": "Nickel Plate",
+      "block.voltworks.ore_grinder": "Ore Grinder",
       "block.voltworks.ore_scanner": "Ore Scanner",
       "block.voltworks.overclocker_upgrade": "Overclocker Upgrade",
       "block.voltworks.raw_aluminum": "Raw Aluminum",
@@ -1125,6 +1309,7 @@
       "block.voltworks.steel_ingot": "Steel Ingot",
       "block.voltworks.steel_plate": "Steel Plate",
       "block.voltworks.steel_rod": "Steel Rod",
+      "block.voltworks.steel_tank": "Steel Tank",
       "block.voltworks.steel_turbine_rotor": "Steel Turbine Rotor",
       "block.voltworks.steel_wire": "Steel Wire",
       "block.voltworks.sticky_resin": "Sticky Resin",
@@ -1160,6 +1345,8 @@
       "gui.voltworks.form.tooltip": "Forming mode: plate, wire or rod",
       "gui.voltworks.form.tooltip2": "Only recipes of the active mode run",
       "gui.voltworks.form.wire": "Wire",
+      "gui.voltworks.structure.e1": "Structure incomplete: replace the missing blocks",
+      "gui.voltworks.structure.e2": "Structure needs more hatches (interface blocks)",
       "gui.voltworks.tank.amount": "%s / %s mB",
       "gui.voltworks.tank.empty": "Empty",
       "guide.voltworks.c1.p1": "Volt Units (VU) are the energy of Voltworks. Machines store VU in buffers and spend it every tick while working.",
@@ -1237,6 +1424,7 @@
       "item.voltworks.gold_cable": "Gold Cable (Uninsulated)",
       "item.voltworks.gold_dust": "Gold Dust",
       "item.voltworks.gold_wire": "Gold Wire",
+      "item.voltworks.industrial_blast_furnace": "Industrial Blast Furnace",
       "item.voltworks.insulated_cable": "Insulated Copper Cable",
       "item.voltworks.insulated_gold_cable": "Insulated Gold Cable",
       "item.voltworks.invar_dust": "Invar Dust",
@@ -1246,12 +1434,14 @@
       "item.voltworks.iron_plate": "Iron Plate",
       "item.voltworks.iron_rod": "Iron Rod",
       "item.voltworks.iron_wire": "Iron Wire",
+      "item.voltworks.large_steam_turbine": "Large Steam Turbine",
       "item.voltworks.liquid_rubber_bucket": "Rubber Bucket",
       "item.voltworks.macerator": "Macerator",
       "item.voltworks.metal_former": "Metal Former",
       "item.voltworks.mfe": "MV MFE",
       "item.voltworks.mining_drill": "Mining Drill",
       "item.voltworks.multi_tool": "Electric Multi-Tool",
+      "item.voltworks.multiblock_hatch": "Multiblock Hatch",
       "item.voltworks.mv_compressor": "MV Compressor",
       "item.voltworks.mv_electric_furnace": "MV Electric Furnace",
       "item.voltworks.mv_extractor": "MV Extractor",
@@ -1261,6 +1451,7 @@
       "item.voltworks.nickel_ingot": "Nickel Ingot",
       "item.voltworks.nickel_ore": "Nickel Ore",
       "item.voltworks.nickel_plate": "Nickel Plate",
+      "item.voltworks.ore_grinder": "Ore Grinder",
       "item.voltworks.ore_scanner": "Ore Scanner",
       "item.voltworks.overclocker_upgrade": "Overclocker Upgrade",
       "item.voltworks.raw_aluminum": "Raw Aluminum",
@@ -1277,6 +1468,7 @@
       "item.voltworks.steel_ingot": "Steel Ingot",
       "item.voltworks.steel_plate": "Steel Plate",
       "item.voltworks.steel_rod": "Steel Rod",
+      "item.voltworks.steel_tank": "Steel Tank",
       "item.voltworks.steel_turbine_rotor": "Steel Turbine Rotor",
       "item.voltworks.steel_wire": "Steel Wire",
       "item.voltworks.sticky_resin": "Sticky Resin",
@@ -1378,6 +1570,7 @@
       "block.voltworks.gold_cable": "Золотой кабель (неизолированный)",
       "block.voltworks.gold_dust": "Золотая пыль",
       "block.voltworks.gold_wire": "Золотая проволока",
+      "block.voltworks.industrial_blast_furnace": "Промышленная плавильня",
       "block.voltworks.insulated_cable": "Изолированный медный кабель",
       "block.voltworks.insulated_gold_cable": "Изолированный золотой кабель",
       "block.voltworks.invar_dust": "Инварная пыль",
@@ -1387,12 +1580,14 @@
       "block.voltworks.iron_plate": "Железная пластина",
       "block.voltworks.iron_rod": "Железный стержень",
       "block.voltworks.iron_wire": "Железная проволока",
+      "block.voltworks.large_steam_turbine": "Большая паровая турбина",
       "block.voltworks.liquid_rubber_bucket": "Ковш с жидкой резиной",
       "block.voltworks.macerator": "Дробитель",
       "block.voltworks.metal_former": "Металлоформовщик",
       "block.voltworks.mfe": "MV MFE",
       "block.voltworks.mining_drill": "Шахтёрский бур",
       "block.voltworks.multi_tool": "Электро-мультитул",
+      "block.voltworks.multiblock_hatch": "Мультиблочный шлюз",
       "block.voltworks.mv_compressor": "MV пресс",
       "block.voltworks.mv_electric_furnace": "MV электропечь",
       "block.voltworks.mv_extractor": "MV экстрактор",
@@ -1402,6 +1597,7 @@
       "block.voltworks.nickel_ingot": "Никелевый слиток",
       "block.voltworks.nickel_ore": "Никелевая руда",
       "block.voltworks.nickel_plate": "Никелевая пластина",
+      "block.voltworks.ore_grinder": "Рудная дробилка",
       "block.voltworks.ore_scanner": "Сканер руд",
       "block.voltworks.overclocker_upgrade": "Ускоритель",
       "block.voltworks.raw_aluminum": "Сырой алюминий",
@@ -1418,6 +1614,7 @@
       "block.voltworks.steel_ingot": "Стальной слиток",
       "block.voltworks.steel_plate": "Стальная пластина",
       "block.voltworks.steel_rod": "Стальной стержень",
+      "block.voltworks.steel_tank": "Стальной резервуар",
       "block.voltworks.steel_turbine_rotor": "Стальной ротор турбины",
       "block.voltworks.steel_wire": "Стальная проволока",
       "block.voltworks.sticky_resin": "Липкая смола",
@@ -1453,6 +1650,8 @@
       "gui.voltworks.form.tooltip": "Режим формовки: пластина, проволока или стержень",
       "gui.voltworks.form.tooltip2": "Работают только рецепты активного режима",
       "gui.voltworks.form.wire": "Проволока",
+      "gui.voltworks.structure.e1": "Структура неполная: замените недостающие блоки",
+      "gui.voltworks.structure.e2": "Структуре не хватает шлюзов (интерфейсных блоков)",
       "gui.voltworks.tank.amount": "%s / %s мБ",
       "gui.voltworks.tank.empty": "Пусто",
       "guide.voltworks.c1.p1": "Вольт-единицы (VU) - энергия Voltworks. Механизмы хранят VU в буферах и тратят каждый тик во время работы.",
@@ -1530,6 +1729,7 @@
       "item.voltworks.gold_cable": "Золотой кабель (неизолированный)",
       "item.voltworks.gold_dust": "Золотая пыль",
       "item.voltworks.gold_wire": "Золотая проволока",
+      "item.voltworks.industrial_blast_furnace": "Промышленная плавильня",
       "item.voltworks.insulated_cable": "Изолированный медный кабель",
       "item.voltworks.insulated_gold_cable": "Изолированный золотой кабель",
       "item.voltworks.invar_dust": "Инварная пыль",
@@ -1539,12 +1739,14 @@
       "item.voltworks.iron_plate": "Железная пластина",
       "item.voltworks.iron_rod": "Железный стержень",
       "item.voltworks.iron_wire": "Железная проволока",
+      "item.voltworks.large_steam_turbine": "Большая паровая турбина",
       "item.voltworks.liquid_rubber_bucket": "Ковш с жидкой резиной",
       "item.voltworks.macerator": "Дробитель",
       "item.voltworks.metal_former": "Металлоформовщик",
       "item.voltworks.mfe": "MV MFE",
       "item.voltworks.mining_drill": "Шахтёрский бур",
       "item.voltworks.multi_tool": "Электро-мультитул",
+      "item.voltworks.multiblock_hatch": "Мультиблочный шлюз",
       "item.voltworks.mv_compressor": "MV пресс",
       "item.voltworks.mv_electric_furnace": "MV электропечь",
       "item.voltworks.mv_extractor": "MV экстрактор",
@@ -1554,6 +1756,7 @@
       "item.voltworks.nickel_ingot": "Никелевый слиток",
       "item.voltworks.nickel_ore": "Никелевая руда",
       "item.voltworks.nickel_plate": "Никелевая пластина",
+      "item.voltworks.ore_grinder": "Рудная дробилка",
       "item.voltworks.ore_scanner": "Сканер руд",
       "item.voltworks.overclocker_upgrade": "Ускоритель",
       "item.voltworks.raw_aluminum": "Сырой алюминий",
@@ -1570,6 +1773,7 @@
       "item.voltworks.steel_ingot": "Стальной слиток",
       "item.voltworks.steel_plate": "Стальная пластина",
       "item.voltworks.steel_rod": "Стальной стержень",
+      "item.voltworks.steel_tank": "Стальной резервуар",
       "item.voltworks.steel_turbine_rotor": "Стальной ротор турбины",
       "item.voltworks.steel_wire": "Стальная проволока",
       "item.voltworks.sticky_resin": "Липкая смола",
@@ -2518,6 +2722,30 @@
         "wire": "voltworks:block/gold_cable"
       }
     },
+    "assets/voltworks/models/block/industrial_blast_furnace_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/industrial_blast_furnace_front_off",
+        "particle": "voltworks:block/industrial_blast_furnace_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/industrial_blast_furnace_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/industrial_blast_furnace_front_on",
+        "particle": "voltworks:block/industrial_blast_furnace_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
     "assets/voltworks/models/block/insulated_cable.json": {
       "parent": "minecraft:block/cube_all",
       "textures": {
@@ -3076,6 +3304,30 @@
         "wire": "voltworks:block/insulated_gold_cable"
       }
     },
+    "assets/voltworks/models/block/large_steam_turbine_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/large_steam_turbine_front_off",
+        "particle": "voltworks:block/large_steam_turbine_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/large_steam_turbine_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/large_steam_turbine_front_on",
+        "particle": "voltworks:block/large_steam_turbine_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
     "assets/voltworks/models/block/macerator_front_off.json": {
       "parent": "minecraft:block/cube",
       "textures": {
@@ -3143,6 +3395,30 @@
         "east": "voltworks:block/machine_side",
         "north": "voltworks:block/mfe_front_on",
         "particle": "voltworks:block/mfe_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/multiblock_hatch_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/multiblock_hatch_front_off",
+        "particle": "voltworks:block/multiblock_hatch_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/multiblock_hatch_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/multiblock_hatch_front_on",
+        "particle": "voltworks:block/multiblock_hatch_front_on",
         "south": "voltworks:block/machine_side",
         "up": "voltworks:block/machine_top",
         "west": "voltworks:block/machine_side"
@@ -3254,6 +3530,30 @@
       "parent": "minecraft:block/cube_all",
       "textures": {
         "all": "voltworks:block/nickel_ore"
+      }
+    },
+    "assets/voltworks/models/block/ore_grinder_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/ore_grinder_front_off",
+        "particle": "voltworks:block/ore_grinder_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/ore_grinder_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/ore_grinder_front_on",
+        "particle": "voltworks:block/ore_grinder_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
       }
     },
     "assets/voltworks/models/block/solar_panel.json": {
@@ -3382,6 +3682,30 @@
         "east": "voltworks:block/machine_side",
         "north": "voltworks:block/steel_boiler_front_on",
         "particle": "voltworks:block/steel_boiler_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/steel_tank_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/steel_tank_front_off",
+        "particle": "voltworks:block/steel_tank_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/steel_tank_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/steel_tank_front_on",
+        "particle": "voltworks:block/steel_tank_front_on",
         "south": "voltworks:block/machine_side",
         "up": "voltworks:block/machine_top",
         "west": "voltworks:block/machine_side"
@@ -3711,6 +4035,10 @@
         "layer0": "voltworks:item/gold_wire"
       }
     },
+    "assets/voltworks/models/item/industrial_blast_furnace.json": {
+      "parent": "voltworks:block/industrial_blast_furnace_front_off",
+      "textures": {}
+    },
     "assets/voltworks/models/item/insulated_cable.json": {
       "parent": "voltworks:block/insulated_cable",
       "textures": {}
@@ -3761,6 +4089,10 @@
         "layer0": "voltworks:item/iron_wire"
       }
     },
+    "assets/voltworks/models/item/large_steam_turbine.json": {
+      "parent": "voltworks:block/large_steam_turbine_front_off",
+      "textures": {}
+    },
     "assets/voltworks/models/item/liquid_rubber_bucket.json": {
       "parent": "minecraft:item/generated",
       "textures": {
@@ -3790,6 +4122,10 @@
       "textures": {
         "layer0": "voltworks:item/multi_tool"
       }
+    },
+    "assets/voltworks/models/item/multiblock_hatch.json": {
+      "parent": "voltworks:block/multiblock_hatch_front_off",
+      "textures": {}
     },
     "assets/voltworks/models/item/mv_compressor.json": {
       "parent": "voltworks:block/mv_compressor_front_off",
@@ -3832,6 +4168,10 @@
       "textures": {
         "layer0": "voltworks:item/nickel_plate"
       }
+    },
+    "assets/voltworks/models/item/ore_grinder.json": {
+      "parent": "voltworks:block/ore_grinder_front_off",
+      "textures": {}
     },
     "assets/voltworks/models/item/ore_scanner.json": {
       "parent": "minecraft:item/generated",
@@ -3920,6 +4260,10 @@
       "textures": {
         "layer0": "voltworks:item/steel_rod"
       }
+    },
+    "assets/voltworks/models/item/steel_tank.json": {
+      "parent": "voltworks:block/steel_tank_front_off",
+      "textures": {}
     },
     "assets/voltworks/models/item/steel_turbine_rotor.json": {
       "parent": "minecraft:item/generated",
@@ -4698,6 +5042,25 @@
       ],
       "type": "minecraft:block"
     },
+    "data/voltworks/loot_tables/blocks/industrial_blast_furnace.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:industrial_blast_furnace",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
     "data/voltworks/loot_tables/blocks/insulated_cable.json": {
       "pools": [
         {
@@ -4728,6 +5091,25 @@
           "entries": [
             {
               "name": "voltworks:insulated_gold_cable",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/large_steam_turbine.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:large_steam_turbine",
               "type": "minecraft:item"
             }
           ],
@@ -4785,6 +5167,25 @@
           "entries": [
             {
               "name": "voltworks:mfe",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/multiblock_hatch.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:multiblock_hatch",
               "type": "minecraft:item"
             }
           ],
@@ -4907,6 +5308,25 @@
       ],
       "type": "minecraft:block"
     },
+    "data/voltworks/loot_tables/blocks/ore_grinder.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:ore_grinder",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
     "data/voltworks/loot_tables/blocks/solar_panel.json": {
       "pools": [
         {
@@ -4975,6 +5395,25 @@
           "entries": [
             {
               "name": "voltworks:steel_boiler",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/steel_tank.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:steel_tank",
               "type": "minecraft:item"
             }
           ],
@@ -5894,6 +6333,34 @@
       },
       "type": "minecraft:crafting_shapeless"
     },
+    "data/voltworks/recipes/industrial_blast_furnace.json": {
+      "key": {
+        "A": {
+          "item": "voltworks:advanced_circuit"
+        },
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "L": {
+          "item": "voltworks:electric_blast_furnace"
+        },
+        "M": {
+          "item": "voltworks:mv_machine_casing"
+        },
+        "S": {
+          "item": "voltworks:steel_plate"
+        }
+      },
+      "pattern": [
+        "SCS",
+        "AMA",
+        "CLC"
+      ],
+      "result": {
+        "item": "voltworks:industrial_blast_furnace"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
     "data/voltworks/recipes/insulated_cable.json": {
       "ingredients": [
         {
@@ -5964,6 +6431,34 @@
         "item": "voltworks:iron_plate"
       },
       "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/large_steam_turbine.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "L": {
+          "item": "voltworks:bronze_boiler"
+        },
+        "M": {
+          "item": "voltworks:mv_machine_casing"
+        },
+        "S": {
+          "item": "voltworks:steel_plate"
+        },
+        "T": {
+          "item": "voltworks:steel_turbine_rotor"
+        }
+      },
+      "pattern": [
+        "SCS",
+        "MTM",
+        "CLC"
+      ],
+      "result": {
+        "item": "voltworks:large_steam_turbine"
+      },
+      "type": "minecraft:crafting_shaped"
     },
     "data/voltworks/recipes/macerator.json": {
       "key": {
@@ -6703,6 +7198,26 @@
       },
       "type": "minecraft:crafting_shapeless"
     },
+    "data/voltworks/recipes/multiblock_hatch.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "S": {
+          "item": "voltworks:steel_plate"
+        }
+      },
+      "pattern": [
+        "SCS",
+        "C C",
+        "SCS"
+      ],
+      "result": {
+        "count": 2,
+        "item": "voltworks:multiblock_hatch"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
     "data/voltworks/recipes/mv_compressor.json": {
       "key": {
         "A": {
@@ -6841,6 +7356,177 @@
         "item": "voltworks:nickel_plate"
       },
       "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/ore_grinder.json": {
+      "key": {
+        "A": {
+          "item": "voltworks:advanced_circuit"
+        },
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "L": {
+          "item": "voltworks:macerator"
+        },
+        "M": {
+          "item": "voltworks:mv_machine_casing"
+        },
+        "S": {
+          "item": "voltworks:steel_plate"
+        }
+      },
+      "pattern": [
+        "SCS",
+        "AMA",
+        "CLC"
+      ],
+      "result": {
+        "item": "voltworks:ore_grinder"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/ore_grinder/minecraft_copper_ore_to_copper_dust.json": {
+      "energy": 16,
+      "input": {
+        "item": "minecraft:copper_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 3,
+        "item": "voltworks:copper_dust"
+      },
+      "time": 240,
+      "type": "voltworks:ore_grinder"
+    },
+    "data/voltworks/recipes/ore_grinder/minecraft_deepslate_copper_ore_to_copper_dust.json": {
+      "energy": 16,
+      "input": {
+        "item": "minecraft:deepslate_copper_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 3,
+        "item": "voltworks:copper_dust"
+      },
+      "time": 240,
+      "type": "voltworks:ore_grinder"
+    },
+    "data/voltworks/recipes/ore_grinder/minecraft_deepslate_gold_ore_to_gold_dust.json": {
+      "energy": 16,
+      "input": {
+        "item": "minecraft:deepslate_gold_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 3,
+        "item": "voltworks:gold_dust"
+      },
+      "time": 240,
+      "type": "voltworks:ore_grinder"
+    },
+    "data/voltworks/recipes/ore_grinder/minecraft_deepslate_iron_ore_to_iron_dust.json": {
+      "energy": 16,
+      "input": {
+        "item": "minecraft:deepslate_iron_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 3,
+        "item": "voltworks:iron_dust"
+      },
+      "time": 240,
+      "type": "voltworks:ore_grinder"
+    },
+    "data/voltworks/recipes/ore_grinder/minecraft_gold_ore_to_gold_dust.json": {
+      "energy": 16,
+      "input": {
+        "item": "minecraft:gold_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 3,
+        "item": "voltworks:gold_dust"
+      },
+      "time": 240,
+      "type": "voltworks:ore_grinder"
+    },
+    "data/voltworks/recipes/ore_grinder/minecraft_iron_ore_to_iron_dust.json": {
+      "energy": 16,
+      "input": {
+        "item": "minecraft:iron_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 3,
+        "item": "voltworks:iron_dust"
+      },
+      "time": 240,
+      "type": "voltworks:ore_grinder"
+    },
+    "data/voltworks/recipes/ore_grinder/voltworks_aluminum_ore_to_aluminum_dust.json": {
+      "energy": 16,
+      "input": {
+        "item": "voltworks:aluminum_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 3,
+        "item": "voltworks:aluminum_dust"
+      },
+      "time": 240,
+      "type": "voltworks:ore_grinder"
+    },
+    "data/voltworks/recipes/ore_grinder/voltworks_deepslate_nickel_ore_to_nickel_dust.json": {
+      "energy": 16,
+      "input": {
+        "item": "voltworks:deepslate_nickel_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 3,
+        "item": "voltworks:nickel_dust"
+      },
+      "time": 240,
+      "type": "voltworks:ore_grinder"
+    },
+    "data/voltworks/recipes/ore_grinder/voltworks_deepslate_tin_ore_to_tin_dust.json": {
+      "energy": 16,
+      "input": {
+        "item": "voltworks:deepslate_tin_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 3,
+        "item": "voltworks:tin_dust"
+      },
+      "time": 240,
+      "type": "voltworks:ore_grinder"
+    },
+    "data/voltworks/recipes/ore_grinder/voltworks_nickel_ore_to_nickel_dust.json": {
+      "energy": 16,
+      "input": {
+        "item": "voltworks:nickel_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 3,
+        "item": "voltworks:nickel_dust"
+      },
+      "time": 240,
+      "type": "voltworks:ore_grinder"
+    },
+    "data/voltworks/recipes/ore_grinder/voltworks_tin_ore_to_tin_dust.json": {
+      "energy": 16,
+      "input": {
+        "item": "voltworks:tin_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 3,
+        "item": "voltworks:tin_dust"
+      },
+      "time": 240,
+      "type": "voltworks:ore_grinder"
     },
     "data/voltworks/recipes/ore_scanner.json": {
       "key": {
@@ -7028,6 +7714,25 @@
         "item": "voltworks:steel_plate"
       },
       "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/steel_tank.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "S": {
+          "item": "voltworks:steel_plate"
+        }
+      },
+      "pattern": [
+        "SCS",
+        "S S",
+        "SCS"
+      ],
+      "result": {
+        "item": "voltworks:steel_tank"
+      },
+      "type": "minecraft:crafting_shaped"
     },
     "data/voltworks/recipes/steel_turbine_rotor.json": {
       "key": {
