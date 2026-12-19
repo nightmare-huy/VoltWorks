@@ -340,8 +340,15 @@ public final class VoltWorksGameTests {
         helper.runAfterDelay(120, () -> {
             MachineBlockEntity turbine = machine(helper, controller);
             check(helper, turbine.isFormed(), "Large Steam Turbine shell did not form");
-            check(helper, boiler.isLit(), "Bronze Boiler did not light with coal and water; "
-                    + boiler.debugBurn());
+            MachineBlockEntity boilerNow = machine(helper, boilerPos);
+            net.minecraft.world.level.block.entity.BlockEntityTicker<MachineBlockEntity> ticker =
+                    ((net.minecraft.world.level.block.EntityBlock) Registration.BRONZE_BOILER.get())
+                            .getTicker(helper.getLevel(),
+                                    Registration.BRONZE_BOILER.get().defaultBlockState(),
+                                    Registration.MACHINE_BLOCK_ENTITY.get());
+            check(helper, boilerNow.isLit(), "Bronze Boiler did not light with coal and water; "
+                    + "same=" + (boilerNow == boiler) + " ticker=" + (ticker != null)
+                    + " " + boilerNow.debugBurn());
             check(helper, turbine.getStoredVU() > 0,
                     "Steam never reached the turbine through the hatch; VU="
                             + turbine.getStoredVU());
