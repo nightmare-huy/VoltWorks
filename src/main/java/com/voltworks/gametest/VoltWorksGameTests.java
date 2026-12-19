@@ -339,6 +339,58 @@ public final class VoltWorksGameTests {
         });
     }
 
+    @GameTest(templateNamespace = VoltWorks.MOD_ID, template = "empty7x7x7", timeoutTicks = 120)
+    public static void transformerStepsMvDownToLv(GameTestHelper helper) {
+        // MFE (MV source) -> cable -> transformer primary (MV in) ->
+        // transformer secondary (LV out) -> cable -> macerator.
+        BlockPos mfePos = new BlockPos(0, 1, 0);
+        BlockPos firstCable = new BlockPos(1, 1, 0);
+        BlockPos transformerPos = new BlockPos(2, 1, 0);
+        BlockPos secondCable = new BlockPos(3, 1, 0);
+        BlockPos maceratorPos = new BlockPos(4, 1, 0);
+        placeMachine(helper, mfePos, Registration.MFE.get(), Direction.EAST);
+        // Gold insulation is MV-rated; a copper wire would short out the
+        // moment the MFE joins the network.
+        helper.setBlock(firstCable, Registration.INSULATED_GOLD_CABLE.get());
+        placeMachine(helper, transformerPos, Registration.TRANSFORMER.get(), Direction.WEST);
+        helper.setBlock(secondCable, Registration.INSULATED_CABLE.get());
+        placeMachine(helper, maceratorPos, Registration.MACERATOR.get(), Direction.NORTH);
+        machine(helper, mfePos).getVuStorage().setStoredVU(400_000);
+
+        helper.runAfterDelay(80, () -> {
+            MachineBlockEntity macerator = machine(helper, maceratorPos);
+            check(helper, macerator.getStoredVU() > 0,
+                    "Step-down transformer did not feed the LV macerator; VU="
+                            + macerator.getStoredVU());
+            check(helper, !helper.getBlockState(maceratorPos).isAir(),
+                    "LV macerator exploded on correctly stepped-down power");
+            check(helper, !helper.getBlockState(secondCable).isAir(),
+                    "LV cable burned although the transformer capped the tier");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(templateNamespace = VoltWorks.MOD_ID, template = "empty7x7x7", timeoutTicks = 120)
+    public static void mvOverloadBurnsLvCableAndExplodesMachine(GameTestHelper helper) {
+        // MFE (MV) wired straight into an LV cable and an LV machine: the
+        // network runs at MV, the cable shorts out and the machine blows up.
+        BlockPos mfePos = new BlockPos(0, 1, 0);
+        BlockPos cablePos = new BlockPos(1, 1, 0);
+        BlockPos maceratorPos = new BlockPos(2, 1, 0);
+        placeMachine(helper, mfePos, Registration.MFE.get(), Direction.EAST);
+        helper.setBlock(cablePos, Registration.INSULATED_CABLE.get());
+        placeMachine(helper, maceratorPos, Registration.MACERATOR.get(), Direction.NORTH);
+        machine(helper, mfePos).getVuStorage().setStoredVU(400_000);
+
+        helper.runAfterDelay(60, () -> {
+            check(helper, helper.getBlockState(cablePos).isAir(),
+                    "LV cable survived a direct MV network (no burnout)");
+            check(helper, helper.getBlockState(maceratorPos).isAir(),
+                    "LV machine survived direct MV feed instead of exploding");
+            helper.succeed();
+        });
+    }
+
     private static void placeMachine(GameTestHelper helper, BlockPos pos, Block block, Direction facing) {
         helper.setBlock(pos, block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, facing));
     }
