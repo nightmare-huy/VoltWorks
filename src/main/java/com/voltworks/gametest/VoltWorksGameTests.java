@@ -378,6 +378,17 @@ public final class VoltWorksGameTests {
                         + " boilerChunk=" + (abs.getX() >> 4) + "," + (abs.getZ() >> 4)
                         + " ctlrChunk=" + (controllerAbs.getX() >> 4) + "," + (controllerAbs.getZ() >> 4)
                         + " ctlrTicks=" + turbine.serverTicks;
+                try {
+                    java.lang.reflect.Field f = net.minecraft.world.level.chunk.LevelChunk.class
+                            .getDeclaredField("tickersInLevel");
+                    f.setAccessible(true);
+                    java.util.Map<?, ?> tickers = (java.util.Map<?, ?>) f
+                            .get(helper.getLevel().getChunkAt(abs));
+                    where += " tickerInMap=" + tickers.containsKey(abs)
+                            + " mapSize=" + tickers.size();
+                } catch (ReflectiveOperationException e) {
+                    where += " tickerInMap=ERR-" + e.getClass().getSimpleName();
+                }
                 check(helper, reReg || manual, "Bronze Boiler did not light; reReg=" + reReg
                         + " manual=" + manual + " serverTicks=" + after.serverTicks
                         + " tickerQueries=" + ((MachineBlock) Registration.BRONZE_BOILER.get()).tickerQueries
