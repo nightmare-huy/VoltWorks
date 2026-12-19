@@ -21,8 +21,10 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
-      - name: Set up Gradle
+      - name: Set up Gradle 8.8
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -51,7 +53,7 @@ jobs:
         id: unit
         run: |
           set -o pipefail
-          ./gradlew test --no-daemon 2>&1 | tee unit.log
+          gradle test --no-daemon 2>&1 | tee unit.log
       - name: Publish unit test diagnostics
         if: always() && steps.unit.outcome == 'failure'
         run: |
@@ -62,7 +64,7 @@ jobs:
         if: success()
         run: |
           set -o pipefail
-          ./gradlew runData --no-daemon 2>&1 | tee datagen.log
+          gradle runData --no-daemon 2>&1 | tee datagen.log
       - name: Publish DataGen diagnostics
         if: always() && steps.datagen.outcome == 'failure'
         run: |
@@ -73,7 +75,7 @@ jobs:
         if: success()
         run: |
           set -o pipefail
-          ./gradlew build --no-daemon 2>&1 | tee build.log
+          gradle build --no-daemon 2>&1 | tee build.log
       - name: Publish build diagnostics
         if: always() && steps.assemble.outcome == 'failure'
         run: |
@@ -84,7 +86,7 @@ jobs:
         if: success()
         run: |
           set +e
-          timeout 240s ./gradlew runGameTestServer --no-daemon > gametest.log 2>&1
+          timeout 240s gradle runGameTestServer --no-daemon > gametest.log 2>&1
           status=$?
           set -e
           if [ "$status" -ne 0 ]; then
@@ -105,7 +107,7 @@ jobs:
           echo 'eula=true' > run/eula.txt
           touch run/server.properties
           set +e
-          timeout 120s ./gradlew runServer --no-daemon > server.log 2>&1
+          timeout 120s gradle runServer --no-daemon > server.log 2>&1
           status=$?
           set -e
           if grep -q 'Done (' server.log; then
