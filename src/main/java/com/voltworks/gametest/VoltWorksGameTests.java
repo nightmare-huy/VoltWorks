@@ -20,6 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.entity.EquipmentSlot;
+import com.voltworks.item.ElectricToolEvents;
 import com.voltworks.item.JetpackItem;
 import com.voltworks.item.NanoArmorItem;
 import com.voltworks.item.VUItemCharge;
