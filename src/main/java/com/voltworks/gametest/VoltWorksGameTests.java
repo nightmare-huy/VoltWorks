@@ -19,6 +19,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.entity.EquipmentSlot;
+import com.voltworks.item.JetpackItem;
+import com.voltworks.item.NanoArmorItem;
+import com.voltworks.item.VUItemCharge;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -390,6 +396,164 @@ public final class VoltWorksGameTests {
             check(helper, helper.getBlockState(maceratorPos).isAir(),
                     "LV machine survived direct MV feed instead of exploding");
             helper.succeed();
+        });
+    }
+
+    @GameTest(templateNamespace = VoltWorks.MOD_ID, template = "empty3x3x3", timeoutTicks = 60)
+    public static void jetpackBoostBurnsChargeAndDryPackFalls(GameTestHelper helper) {
+        helper.runAfterDelay(5, () -> {
+            Player player = helper.makeMockSurvivalPlayer();
+            player.getAbilities().mayfly = false;
+            ItemStack pack = new ItemStack(Registration.JETPACK.get());
+            VUItemCharge.set(pack, JetpackItem.CAPACITY, 10_000);
+            player.setItemSlot(EquipmentSlot.CHEST, pack);
+
+            ElectricToolEvents.onRightClickAir(
+                    new PlayerInteractEvent.RightClickItem(player, InteractionHand.MAIN_HAND));
+            check(helper, player.getDeltaMovement().y > 0.5D,
+                    "Jetpack produced no thrust; dy=" + player.getDeltaMovement().y);
+            check(helper, VUItemCharge.get(pack, JetpackItem.CAPACITY)
+                            == 10_000 - JetpackItem.BOOST_COST,
+                    "Jetpack did not spend exactly one boost charge");
+
+            // A dry pack must not push the wearer after the cooldown lapses.
+            VUItemCharge.set(pack, JetpackItem.CAPACITY, 0);
+            player.setDeltaMovement(0.0D, 0.0D, 0.0D);
+            helper.runAfterDelay(JetpackItem.BOOST_COOLDOWN + 2, () -> {
+                ElectricToolEvents.onRightClickAir(
+                        new PlayerInteractEvent.RightClickItem(player, InteractionHand.MAIN_HAND));
+                check(helper, player.getDeltaMovement().y == 0.0D,
+                        "Dry jetpack still boosted; dy=" + player.getDeltaMovement().y);
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(templateNamespace = VoltWorks.MOD_ID, template = "empty3x3x3", timeoutTicks = 60)
+    public static void nanoSuitSoaksDamageFromItsCharge(GameTestHelper helper) {
+        helper.runAfterDelay(5, () -> {
+            Player player = helper.makeMockSurvivalPlayer();
+            ItemStack helmet = new ItemStack(Registration.NANO_HELMET.get());
+            ItemStack chest = new ItemStack(Registration.NANO_CHESTPLATE.get());
+            ItemStack legs = new ItemStack(Registration.NANO_LEGGINGS.get());
+            ItemStack boots = new ItemStack(Registration.NANO_BOOTS.get());
+            for (ItemStack piece : new ItemStack[]{helmet, chest, legs, boots}) {
+                VUItemCharge.set(piece, NanoArmorItem.CAPACITY, NanoArmorItem.CAPACITY);
+            }
+            player.setItemSlot(EquipmentSlot.HEAD, helmet);
+            player.setItemSlot(EquipmentSlot.CHEST, chest);
+            player.setItemSlot(EquipmentSlot.LEGS, legs);
+            player.setItemSlot(EquipmentSlot.FEET, boots);
+
+            LivingHurtEvent full = new LivingHurtEvent(
+                    player, player.damageSources().generic(), 4.0F);
+            ElectricToolEvents.onLivingHurt(full);
+            check(helper, full.getAmount() == 0.0F,
+                    "Charged suit did not soak the hit; amount=" + full.getAmount());
+            int spent = 4 * NanoArmorItem.VU_PER_DAMAGE;
+            int left = VUItemCharge.get(helmet, NanoArmorItem.CAPACITY)
+                    + VUItemCharge.get(chest, NanoArmorItem.CAPACITY)
+                    + VUItemCharge.get(legs, NanoArmorItem.CAPACITY)
+                    + VUItemCharge.get(boots, NanoArmorItem.CAPACITY);
+            check(helper, left == 4 * NanoArmorItem.CAPACITY - spent,
+                    "Suit spent the wrong charge; left=" + left);
+
+            // Nearly empty suit: only what the buffer covers is absorbed.
+            VUItemCharge.set(helmet, NanoArmorItem.CAPACITY, 50);
+            VUItemCharge.set(chest, NanoArmorItem.CAPACITY, 0);
+            VUItemCharge.set(legs, NanoArmorItem.CAPACITY, 0);
+            VUItemCharge.set(boots, NanoArmorItem.CAPACITY, 0);
+            LivingHurtEvent partial = new LivingHurtEvent(
+                    player, player.damageSources().generic(), 4.0F);
+            ElectricToolEvents.onLivingHurt(partial);
+            check(helper, Math.abs(partial.getAmount() - 3.5F) < 1.0E-4F,
+                    "Partial absorb wrong; amount=" + partial.getAmount());
+            check(helper, VUItemCharge.get(helmet, NanoArmorItem.CAPACITY) == 0,
+                    "Suit kept charge it should have spent");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(templateNamespace = VoltWorks.MOD_ID, template = "empty7x7x7", timeoutTicks = 180)
+    public static void steelTankMeasuresItsOwnHeight(GameTestHelper helper) {
+        BlockPos controller = new BlockPos(3, 0, 3);
+        placeMachine(helper, controller, Registration.STEEL_TANK.get(), Direction.NORTH);
+        // Minimum shell: three layers, one hatch.
+        for (int y = 0; y <= 2; y++) {
+            for (int x = 2; x <= 4; x++) {
+                for (int z = 3; z <= 5; z++) {
+                    BlockPos cell = new BlockPos(x, y, z);
+                    if (!cell.equals(controller)) {
+                        helper.setBlock(cell, cell.equals(new BlockPos(2, 1, 4))
+                                ? Registration.MULTIBLOCK_HATCH.get()
+                                : Registration.MV_MACHINE_CASING.get());
+                    }
+                }
+            }
+        }
+
+        helper.runAfterDelay(30, () -> {
+            MachineBlockEntity tank = machine(helper, controller);
+            check(helper, tank.isFormed(), "Tank did not form at minimum height");
+
+            // A complete fourth layer grows the tank.
+            for (int x = 2; x <= 4; x++) {
+                for (int z = 3; z <= 5; z++) {
+                    helper.setBlock(new BlockPos(x, 3, z), Registration.MV_MACHINE_CASING.get());
+                }
+            }
+            helper.runAfterDelay(30, () -> {
+                check(helper, tank.isFormed(), "Tank lost formation while growing");
+
+                // A half-built fifth layer is an incomplete structure.
+                for (int x = 2; x <= 3; x++) {
+                    for (int z = 3; z <= 4; z++) {
+                        helper.setBlock(new BlockPos(x, 4, z), Registration.MV_MACHINE_CASING.get());
+                    }
+                }
+                helper.runAfterDelay(30, () -> {
+                    check(helper, !tank.isFormed(),
+                            "Tank formed with a half-built layer on top");
+
+                    // Clearing the partial layer returns it to the grown shape.
+                    for (int x = 2; x <= 3; x++) {
+                        for (int z = 3; z <= 4; z++) {
+                            helper.setBlock(new BlockPos(x, 4, z), Blocks.AIR);
+                        }
+                    }
+                    helper.runAfterDelay(30, () -> {
+                        check(helper, tank.isFormed(),
+                                "Tank did not reform after the partial layer was cleared");
+
+                        // Breaking a wall block invalidates the structure.
+                        helper.setBlock(new BlockPos(4, 1, 4), Blocks.AIR);
+                        helper.runAfterDelay(30, () -> {
+                            check(helper, !tank.isFormed(),
+                                    "Tank stayed formed after a wall block broke");
+                            helper.succeed();
+                        });
+                    });
+                });
+            });
+        });
+    }
+
+    @GameTest(templateNamespace = VoltWorks.MOD_ID, template = "empty3x3x3", timeoutTicks = 60)
+    public static void hologramRunsForTenSeconds(GameTestHelper helper) {
+        BlockPos controller = new BlockPos(1, 0, 1);
+        placeMachine(helper, controller, Registration.ORE_GRINDER.get(), Direction.NORTH);
+        helper.runAfterDelay(5, () -> {
+            MachineBlockEntity grinder = machine(helper, controller);
+            grinder.startHologram();
+            check(helper, grinder.getHologramRemaining() == 200,
+                    "Hologram did not start at 200 ticks; remaining="
+                            + grinder.getHologramRemaining());
+            helper.runAfterDelay(10, () -> {
+                check(helper, grinder.getHologramRemaining() == 190,
+                        "Hologram countdown wrong; remaining="
+                                + grinder.getHologramRemaining());
+                helper.succeed();
+            });
         });
     }
 

@@ -483,6 +483,11 @@ public class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEnti
         setChanged();
     }
 
+    /** Server-side preview countdown in ticks (200 at full duration). */
+    public int getHologramRemaining() {
+        return hologramRemaining;
+    }
+
     /** Client-side: whether the preview is still on screen. */
     public boolean isHologramActive() {
         return level != null && level.isClientSide && System.currentTimeMillis() < hologramEndsAt;
