@@ -1983,22 +1983,27 @@ def _nbt_compound_list(name: str, values: list[bytes]) -> bytes:
 
 
 def write_empty_gametest_template() -> None:
-    """Write an original 3x3x3 air structure for Forge 47 GameTests."""
-    blocks = []
-    for z in range(3):
-        for y in range(3):
-            for x in range(3):
-                blocks.append(_nbt_int_list("pos", [x, y, z]) +
-                              _nbt_tag(3, "state", struct.pack(">i", 0)) + b"\0")
-    palette = _nbt_tag(8, "Name", _nbt_name("minecraft:air")) + b"\0"
-    root = _nbt_tag(10, "", _nbt_int_list("size", [3, 3, 3]) +
-                    _nbt_compound_list("entities", []) +
-                    _nbt_compound_list("blocks", blocks) +
-                    _nbt_compound_list("palette", [palette]) +
-                    _nbt_tag(3, "DataVersion", struct.pack(">i", 3120)) + b"\0")
-    destination = MAIN / "data/voltworks/structures/empty3x3x3.nbt"
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_bytes(gzip.compress(root, compresslevel=9, mtime=0))
+    """Write original all-air structures for Forge 47 GameTests.
+
+    The3x3x3 room covers the single machines; the7x7x7 room leaves space
+    for the multiblock shells (up to3x5x3 plus a boiler beside them).
+    """
+    for size in (3, 7):
+        blocks = []
+        for z in range(size):
+            for y in range(size):
+                for x in range(size):
+                    blocks.append(_nbt_int_list("pos", [x, y, z]) +
+                                  _nbt_tag(3, "state", struct.pack(">i", 0)) + b"\0")
+        palette = _nbt_tag(8, "Name", _nbt_name("minecraft:air")) + b"\0"
+        root = _nbt_tag(10, "", _nbt_int_list("size", [size, size, size]) +
+                        _nbt_compound_list("entities", []) +
+                        _nbt_compound_list("blocks", blocks) +
+                        _nbt_compound_list("palette", [palette]) +
+                        _nbt_tag(3, "DataVersion", struct.pack(">i", 3120)) + b"\0")
+        destination = MAIN / f"data/voltworks/structures/empty{size}x{size}x{size}.nbt"
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(gzip.compress(root, compresslevel=9, mtime=0))
 
 
 def main() -> None:

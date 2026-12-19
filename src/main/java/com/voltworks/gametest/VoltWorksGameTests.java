@@ -259,6 +259,86 @@ public final class VoltWorksGameTests {
         });
     }
 
+    @GameTest(templateNamespace = VoltWorks.MOD_ID, template = "empty7x7x7", timeoutTicks = 400)
+    public static void multiblockGrinderFormsTriplesOreAndBreaks(GameTestHelper helper) {
+        // Controller front-bottom-centre facing north: the3x3 shell grows
+        // east, up and south from it.
+        BlockPos controller = new BlockPos(3, 0, 3);
+        placeMachine(helper, controller, Registration.ORE_GRINDER.get(), Direction.NORTH);
+        for (int y = 0; y <= 2; y++) {
+            for (int x = 2; x <= 4; x++) {
+                for (int z = 3; z <= 5; z++) {
+                    BlockPos cell = new BlockPos(x, y, z);
+                    if (cell.equals(controller)) {
+                        continue;
+                    }
+                    boolean hatch = (x == 2 && y == 1 && z == 4) || (x == 4 && y == 1 && z == 4);
+                    helper.setBlock(cell, hatch ? Registration.MULTIBLOCK_HATCH.get()
+                            : Registration.MV_MACHINE_CASING.get());
+                }
+            }
+        }
+
+        helper.runAfterDelay(30, () -> {
+            MachineBlockEntity grinder = machine(helper, controller);
+            check(helper, grinder.isFormed(), "Ore Grinder shell did not form");
+            grinder.getVuStorage().setStoredVU(200_000);
+            grinder.setItem(0, new ItemStack(Items.RAW_IRON, 1));
+
+            helper.runAfterDelay(120, () -> {
+                checkOutput(helper, grinder, Registration.IRON_DUST.get(), 3,
+                        "Ore Grinder must triple raw iron into dust");
+
+                // Break one corner casing; the timer-based rescan has to
+                // notice within a second even without a neighbour event.
+                helper.setBlock(new BlockPos(2, 0, 5), Blocks.AIR);
+                helper.runAfterDelay(30, () -> {
+                    check(helper, !grinder.isFormed(),
+                            "Ore Grinder stayed formed after a casing broke");
+                    helper.succeed();
+                });
+            });
+        });
+    }
+
+    @GameTest(templateNamespace = VoltWorks.MOD_ID, template = "empty7x7x7", timeoutTicks = 300)
+    public static void boilerSteamDrivesTurbineThroughHatch(GameTestHelper helper) {
+        // Turbine shell3x5x3 with one hatch on the front face; a bronze
+        // boiler stands directly west of the hatch, front aimed at it.
+        BlockPos controller = new BlockPos(3, 0, 3);
+        BlockPos hatch = new BlockPos(2, 1, 3);
+        placeMachine(helper, controller, Registration.LARGE_STEAM_TURBINE.get(), Direction.NORTH);
+        for (int y = 0; y <= 4; y++) {
+            for (int x = 2; x <= 4; x++) {
+                for (int z = 3; z <= 5; z++) {
+                    BlockPos cell = new BlockPos(x, y, z);
+                    if (cell.equals(controller)) {
+                        continue;
+                    }
+                    helper.setBlock(cell, cell.equals(hatch)
+                            ? Registration.MULTIBLOCK_HATCH.get()
+                            : Registration.MV_MACHINE_CASING.get());
+                }
+            }
+        }
+        BlockPos boilerPos = new BlockPos(1, 1, 3);
+        placeMachine(helper, boilerPos, Registration.BRONZE_BOILER.get(), Direction.EAST);
+        MachineBlockEntity boiler = machine(helper, boilerPos);
+        boiler.fillWater(4_000);
+        boiler.setItem(0, new ItemStack(Items.COAL, 1));
+        boiler.toggleAutoEject();
+
+        helper.runAfterDelay(120, () -> {
+            MachineBlockEntity turbine = machine(helper, controller);
+            check(helper, turbine.isFormed(), "Large Steam Turbine shell did not form");
+            check(helper, boiler.isLit(), "Bronze Boiler did not light with coal and water");
+            check(helper, turbine.getStoredVU() > 0,
+                    "Steam never reached the turbine through the hatch; VU="
+                            + turbine.getStoredVU());
+            helper.succeed();
+        });
+    }
+
     private static void placeMachine(GameTestHelper helper, BlockPos pos, Block block, Direction facing) {
         helper.setBlock(pos, block.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, facing));
     }
