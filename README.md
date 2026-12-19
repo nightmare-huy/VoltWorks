@@ -1,6 +1,6 @@
 # Voltworks
 
-Voltworks — технологический мод для **Minecraft 1.20.1 / Forge 47.4.0 / Java 17**, использующий Official Mojang Mappings. Текущий MVP ограничен тиром **LV**: собственная энергия **VU (Volt Units)** без Forge Energy.
+Voltworks — технологический мод для **Minecraft 1.20.1 / Forge 47.4.0 / Java 17**, использующий Official Mojang Mappings. Собственная энергия **VU (Volt Units)** без Forge Energy; тиры **LV и MV**.
 
 ## Что реализовано
 
@@ -12,11 +12,15 @@ Voltworks — технологический мод для **Minecraft 1.20.1 / 
 - Неизолированный/изолированный медный кабель; неизолированный кабель наносит урон при передаче энергии.
 - Wrench (поворот и безопасное снятие), RE-Battery с NBT-зарядом, полосой и capability.
 - Solid Fuel Generator (4 000 VU, 10 VU/t), BatBox (40 000 VU, выход только с лицевой стороны) и четыре LV-механизма.
+- Тир MV: MFE (400 000 VU, 128 VU/t), трансформатор step-down/step-up с первичной гранью FACING, MV-механизмы с четырьмя апгрейдами; перегрузка LV-сети MV-источником сжигает кабели и взрывает механизмы.
+- Мультиблоки: Ore Grinder, Industrial Blast Furnace, Large Steam Turbine и сам измеряющийся Steel Tank; sneak+ПКМ проецирует голограмму оболочки на10 секунд. Дробилка утраивает руду в пыль, котлы гонят пар через хэтчи в турбину.
+- Электроснаряжение: Mining Laser (мгленная добыча за VU), Electric Jetpack (500 VU за рывок), Lappack (300 000 VU) и Nano Suit (поглощение урона за заряд).
+- Руководство VoltWorks Manual (EN/RU) с главами по энергии, материалам, сетям, MV, мультиблокам и экипировке.
 - Electric Furnace на vanilla smelting recipes; Macerator, Extractor и Compressor на собственных `RecipeType`/`RecipeSerializer`.
 - `AbstractContainerMenu` + `AbstractContainerScreen`, high/low 16-bit синхронизация VU и прогресса.
 - Текстуры 16×16 собраны из вендорных источников: ваниль, Mekanism (MIT), Create (MIT), GregTech CEu (LGPL-3.0), IC2 (без лицензии — по решению владельца проекта), `on/off` фасады, GUI 256×256 и иконка; атрибуция в `docs/THIRD_PARTY_TEXTURES.md`, маппинг источников в `scripts/texture_sources/SOURCES.json`.
 - DataGen manifest provider для blockstates, моделей, рецептов, loot tables, тегов, `en_us`/`ru_ru` и worldgen.
-- JUnit 5 tests для VU, high/low `ContainerData` и сети; Forge GameTests проверяют реальные тики генератора, кабелей, BatBox, mechanisms, recipes и wrench.
+- JUnit 5 tests для VU, high/low `ContainerData`, сети, трансформатора и апгрейдов; Forge GameTests проверяют реальные тики генератора, кабелей, BatBox, механизмов, recipes, wrench, трансформатора, перегрузки, мультиблоков, джетпака, Нано-брони и голограммы.
 - CI отдельно запускает `test`, `runData`, `build`, `runGameTestServer` и dedicated-server smoke test, проверяет логи на missing assets/broken recipes.
 
 ## Сборка
