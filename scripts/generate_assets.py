@@ -3,10 +3,11 @@
 
 Textures are ASSEMBLED from vendored source art instead of being drawn from
 scratch: vanilla Minecraft textures (Mojang, mirrored on GitHub), Mekanism
-(MIT) and Create (MIT) pieces live in ``scripts/texture_sources/`` together
-with the provenance note in ``docs/THIRD_PARTY_TEXTURES.md``.  Transforms are
-limited to lossless operations: cropping first animation frames, luminance
-duotone ramps, indicator recolors and compositing bands onto panels.
+(MIT), Create (MIT), GregTech CEu (LGPL-3.0) and IndustrialCraft 2 pieces
+live in ``scripts/texture_sources/`` together with the provenance note in
+``docs/THIRD_PARTY_TEXTURES.md``.  Transforms are limited to lossless
+operations: cropping first animation frames, luminance duotone ramps,
+indicator recolors and compositing bands onto panels.
 
 Run with: python3 scripts/generate_assets.py
 """
@@ -101,19 +102,6 @@ def duotone(image: Image.Image, dark: str, light: str) -> Image.Image:
     return output
 
 
-def recolor_green(image: Image.Image, to: tuple[int, int, int]) -> Image.Image:
-    """Extinguish green indicator pixels (BatBox off state)."""
-    source = image.load()
-    output = image.copy()
-    target = output.load()
-    for y in range(image.height):
-        for x in range(image.width):
-            red, green, blue, alpha = source[x, y]
-            if alpha and green > red + 18 and green > blue + 18:
-                target[x, y] = (*to, alpha)
-    return output
-
-
 def make_block_textures() -> None:
     direct = {
         "tin_ore": "mekanism/block/tin_ore.png",
@@ -121,10 +109,10 @@ def make_block_textures() -> None:
         "tin_block": "mekanism/block/block_tin.png",
         "bronze_block": "mekanism/block/block_bronze.png",
         "coal_block": "vanilla/blocks/coal_block.png",
-        "basic_machine_casing": "mekanism/block/steel_casing.png",
-        "machine_side": "mekanism/block/steel_casing.png",
-        "machine_top": "mekanism/block/steel_casing.png",
-        "machine_bottom": "mekanism/block/steel_casing.png",
+        "basic_machine_casing": "ic2/block/general/machine_side.png",
+        "machine_side": "ic2/block/general/machine_side.png",
+        "machine_top": "ic2/block/general/machine_top.png",
+        "machine_bottom": "ic2/block/general/machine_bottom.png",
     }
     for name, source in direct.items():
         save(frame16(load_src(source)), "block", name)
@@ -136,40 +124,35 @@ def make_block_textures() -> None:
         ("gelwood_sapling", "vanilla/blocks/oak_sapling.png", "#2E553A", "#70B060"),
     ):
         save(duotone(load_src(source), dark, light), "block", name)
-    # Cables: a Mekanism conductor band rotated onto a dark sheath derived
-    # from the vanilla iron block.
-    for name, band, band_dark, band_light, bg_dark, bg_light in (
-        ("copper_cable", "mekanism/block/basic_universal_cable.png",
-         "#7A3E1E", "#F6C79B", "#12151A", "#2A3037"),
-        ("insulated_cable", "mekanism/block/basic_pressurized_tube.png",
-         "#20262B", "#5A646D", "#15181B", "#333A41"),
+    # Cables: IC2 copper cable block textures — bare conductor and the
+    # default white-insulated variant (IC2 blockstate default color).
+    for name, source in (
+        ("copper_cable", "ic2/block/wiring/copper_cable_0.png"),
+        ("insulated_cable", "ic2/block/wiring/copper_cable_1_white.png"),
     ):
-        canvas = duotone(load_src("vanilla/blocks/iron_block.png"), bg_dark, bg_light)
-        strip = frame16(load_src(band)).rotate(90, expand=False)
-        canvas.alpha_composite(duotone(strip, band_dark, band_light))
-        save(canvas, "block", name)
-    # Machine fronts: Mekanism machine faces (animated frames flattened to the
-    # first frame). The solid-fuel generator keeps the vanilla furnace face,
-    # which also provides the lit variant.
+        save(frame16(load_src(source)), "block", name)
+    # Machine fronts: IC2 processing/generator faces with their active
+    # variants — the same machine lineup this mod implements.
     fronts = {
-        "electric_furnace": ("mekanism/block/energized_smelter/front.png",
-                             "mekanism/block/energized_smelter/front_active.png"),
-        "macerator": ("mekanism/block/crusher/front.png",
-                      "mekanism/block/crusher/front_active.png"),
-        "extractor": ("mekanism/block/enrichment_chamber/front.png",
-                      "mekanism/block/enrichment_chamber/front_active.png"),
-        "compressor": ("mekanism/block/osmium_compressor/front.png",
-                       "mekanism/block/osmium_compressor/front_active.png"),
-        "solid_fuel_generator": ("vanilla/blocks/furnace_front.png",
-                                 "vanilla/blocks/furnace_front_on.png"),
+        "electric_furnace": ("ic2/block/machine/electric_furnace_front.png",
+                             "ic2/block/machine/electric_furnace_front_active.png"),
+        "macerator": ("ic2/block/machine/macerator_front.png",
+                      "ic2/block/machine/macerator_front_active.png"),
+        "extractor": ("ic2/block/machine/extractor_front.png",
+                      "ic2/block/machine/extractor_front_active.png"),
+        "compressor": ("ic2/block/machine/compressor_front.png",
+                       "ic2/block/machine/compressor_front_active.png"),
+        "solid_fuel_generator": ("ic2/block/machine/generator_front.png",
+                                 "ic2/block/machine/generator_front_active.png"),
     }
     for kind, (off, on) in fronts.items():
         save(frame16(load_src(off)), "block", f"{kind}_front_off")
         save(frame16(load_src(on)), "block", f"{kind}_front_on")
-    # BatBox: Mekanism bin face; the off state extinguishes its green LEDs.
-    bin_face = frame16(load_src("mekanism/block/bin_front.png"))
-    save(recolor_green(bin_face, (46, 52, 58)), "block", "batbox_front_off")
-    save(bin_face, "block", "batbox_front_on")
+    # BatBox: IC2 ships a single batbox face without an active variant, so
+    # the off and on states share that texture.
+    batbox_face = frame16(load_src("ic2/block/machine/batbox_front.png"))
+    save(batbox_face, "block", "batbox_front_off")
+    save(batbox_face, "block", "batbox_front_on")
 
 
 def make_item_textures() -> None:
@@ -185,7 +168,7 @@ def make_item_textures() -> None:
         "coal_dust": "mekanism/item/dust_coal.png",
         "electronic_circuit": "mekanism/item/basic_control_circuit.png",
         "re_battery": "mekanism/item/energy_tablet.png",
-        "wrench": "create/item/wrench.png",
+        "wrench": "gregtech/item/wrench.png",
         "tree_tap": "create/block/spout.png",
         "iron_plate": "create/item/iron_sheet.png",
         "copper_plate": "create/item/copper_sheet.png",
@@ -243,9 +226,9 @@ def make_gui(name: str, slots: list[tuple[int, int]], arrow: bool) -> None:
     save(base, "gui", name)
     # Inventory icons assembled from the matching block textures.
     icon_sources = {
-        "machine": "mekanism/block/steel_casing.png",
-        "generator": "vanilla/blocks/furnace_front.png",
-        "batbox": "mekanism/block/bin_front.png",
+        "machine": "ic2/block/general/machine_side.png",
+        "generator": "ic2/block/machine/generator_front.png",
+        "batbox": "ic2/block/machine/batbox_front.png",
     }
     key = name.split("_")[0]
     save(frame16(load_src(icon_sources[key])), "gui", f"icon_{key}")

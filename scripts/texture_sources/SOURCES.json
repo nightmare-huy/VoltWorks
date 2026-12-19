@@ -4,7 +4,7 @@
   "outputs": {
     "block/basic_machine_casing.png": {
       "src": [
-        "mekanism/block/steel_casing.png"
+        "ic2/block/general/machine_side.png"
       ],
       "transform": [
         "first_frame_or_16"
@@ -12,16 +12,15 @@
     },
     "block/batbox_front_off.png": {
       "src": [
-        "mekanism/block/bin_front.png"
+        "ic2/block/machine/batbox_front.png"
       ],
       "transform": [
-        "first_frame_or_16",
-        "recolor_green((46, 52, 58))"
+        "first_frame_or_16"
       ]
     },
     "block/batbox_front_on.png": {
       "src": [
-        "mekanism/block/bin_front.png"
+        "ic2/block/machine/batbox_front.png"
       ],
       "transform": [
         "first_frame_or_16"
@@ -45,7 +44,7 @@
     },
     "block/compressor_front_off.png": {
       "src": [
-        "mekanism/block/osmium_compressor/front.png"
+        "ic2/block/machine/compressor_front.png"
       ],
       "transform": [
         "first_frame_or_16"
@@ -53,7 +52,7 @@
     },
     "block/compressor_front_on.png": {
       "src": [
-        "mekanism/block/osmium_compressor/front_active.png"
+        "ic2/block/machine/compressor_front_active.png"
       ],
       "transform": [
         "first_frame_or_16"
@@ -61,13 +60,10 @@
     },
     "block/copper_cable.png": {
       "src": [
-        "vanilla/blocks/iron_block.png",
-        "mekanism/block/basic_universal_cable.png"
+        "ic2/block/wiring/copper_cable_0.png"
       ],
       "transform": [
-        "duotone(#12151A,#2A3037)",
-        "first_frame_or_16",
-        "duotone(#7A3E1E,#F6C79B)"
+        "first_frame_or_16"
       ]
     },
     "block/deepslate_tin_ore.png": {
@@ -80,7 +76,7 @@
     },
     "block/electric_furnace_front_off.png": {
       "src": [
-        "mekanism/block/energized_smelter/front.png"
+        "ic2/block/machine/electric_furnace_front.png"
       ],
       "transform": [
         "first_frame_or_16"
@@ -88,7 +84,7 @@
     },
     "block/electric_furnace_front_on.png": {
       "src": [
-        "mekanism/block/energized_smelter/front_active.png"
+        "ic2/block/machine/electric_furnace_front_active.png"
       ],
       "transform": [
         "first_frame_or_16"
@@ -96,7 +92,7 @@
     },
     "block/extractor_front_off.png": {
       "src": [
-        "mekanism/block/enrichment_chamber/front.png"
+        "ic2/block/machine/extractor_front.png"
       ],
       "transform": [
         "first_frame_or_16"
@@ -104,7 +100,7 @@
     },
     "block/extractor_front_on.png": {
       "src": [
-        "mekanism/block/enrichment_chamber/front_active.png"
+        "ic2/block/machine/extractor_front_active.png"
       ],
       "transform": [
         "first_frame_or_16"
@@ -144,18 +140,15 @@
     },
     "block/insulated_cable.png": {
       "src": [
-        "vanilla/blocks/iron_block.png",
-        "mekanism/block/basic_pressurized_tube.png"
+        "ic2/block/wiring/copper_cable_1_white.png"
       ],
       "transform": [
-        "duotone(#15181B,#333A41)",
-        "first_frame_or_16",
-        "duotone(#20262B,#5A646D)"
+        "first_frame_or_16"
       ]
     },
     "block/macerator_front_off.png": {
       "src": [
-        "mekanism/block/crusher/front.png"
+        "ic2/block/machine/macerator_front.png"
       ],
       "transform": [
         "first_frame_or_16"
@@ -163,7 +156,7 @@
     },
     "block/macerator_front_on.png": {
       "src": [
-        "mekanism/block/crusher/front_active.png"
+        "ic2/block/machine/macerator_front_active.png"
       ],
       "transform": [
         "first_frame_or_16"
@@ -171,7 +164,7 @@
     },
     "block/machine_bottom.png": {
       "src": [
-        "mekanism/block/steel_casing.png"
+        "ic2/block/general/machine_bottom.png"
       ],
       "transform": [
         "first_frame_or_16"
@@ -179,7 +172,7 @@
     },
     "block/machine_side.png": {
       "src": [
-        "mekanism/block/steel_casing.png"
+        "ic2/block/general/machine_side.png"
       ],
       "transform": [
         "first_frame_or_16"
@@ -187,7 +180,7 @@
     },
     "block/machine_top.png": {
       "src": [
-        "mekanism/block/steel_casing.png"
+        "ic2/block/general/machine_top.png"
       ],
       "transform": [
         "first_frame_or_16"
@@ -195,7 +188,7 @@
     },
     "block/solid_fuel_generator_front_off.png": {
       "src": [
-        "vanilla/blocks/furnace_front.png"
+        "ic2/block/machine/generator_front.png"
       ],
       "transform": [
         "first_frame_or_16"
@@ -203,7 +196,7 @@
     },
     "block/solid_fuel_generator_front_on.png": {
       "src": [
-        "vanilla/blocks/furnace_front_on.png"
+        "ic2/block/machine/generator_front_active.png"
       ],
       "transform": [
         "first_frame_or_16"
@@ -249,7 +242,7 @@
     },
     "gui/icon_batbox.png": {
       "src": [
-        "mekanism/block/bin_front.png"
+        "ic2/block/machine/batbox_front.png"
       ],
       "transform": [
         "first_frame_or_16"
@@ -257,7 +250,7 @@
     },
     "gui/icon_generator.png": {
       "src": [
-        "vanilla/blocks/furnace_front.png"
+        "ic2/block/machine/generator_front.png"
       ],
       "transform": [
         "first_frame_or_16"
@@ -265,7 +258,7 @@
     },
     "gui/icon_machine.png": {
       "src": [
-        "mekanism/block/steel_casing.png"
+        "ic2/block/general/machine_side.png"
       ],
       "transform": [
         "first_frame_or_16"
@@ -431,7 +424,7 @@
     },
     "item/wrench.png": {
       "src": [
-        "create/item/wrench.png"
+        "gregtech/item/wrench.png"
       ],
       "transform": [
         "first_frame_or_16"

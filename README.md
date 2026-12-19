@@ -14,7 +14,7 @@ Voltworks — технологический мод для **Minecraft 1.20.1 / 
 - Solid Fuel Generator (4 000 VU, 10 VU/t), BatBox (40 000 VU, выход только с лицевой стороны) и четыре LV-механизма.
 - Electric Furnace на vanilla smelting recipes; Macerator, Extractor и Compressor на собственных `RecipeType`/`RecipeSerializer`.
 - `AbstractContainerMenu` + `AbstractContainerScreen`, high/low 16-bit синхронизация VU и прогресса.
-- Текстуры 16×16 собраны из ванили и MIT-модов (Mekanism, Create), `on/off` фасады, GUI 256×256 и иконка; атрибуция в `docs/THIRD_PARTY_TEXTURES.md`, маппинг источников в `scripts/texture_sources/SOURCES.json`.
+- Текстуры 16×16 собраны из вендорных источников: ваниль, Mekanism (MIT), Create (MIT), GregTech CEu (LGPL-3.0), IC2 (без лицензии — по решению владельца проекта), `on/off` фасады, GUI 256×256 и иконка; атрибуция в `docs/THIRD_PARTY_TEXTURES.md`, маппинг источников в `scripts/texture_sources/SOURCES.json`.
 - DataGen manifest provider для blockstates, моделей, рецептов, loot tables, тегов, `en_us`/`ru_ru` и worldgen.
 - JUnit 5 tests для VU, high/low `ContainerData` и сети; Forge GameTests проверяют реальные тики генератора, кабелей, BatBox, mechanisms, recipes и wrench.
 - CI отдельно запускает `test`, `runData`, `build`, `runGameTestServer` и dedicated-server smoke test, проверяет логи на missing assets/broken recipes.
