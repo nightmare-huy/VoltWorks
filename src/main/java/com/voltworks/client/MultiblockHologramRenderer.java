@@ -53,9 +53,4 @@ public final class MultiblockHologramRenderer implements BlockEntityRenderer<Mul
         // The preview may extend well past the controller's chunk view.
         return true;
     }
-
-    @Override
-    public boolean rendersInLabel(MultiblockControllerBlockEntity controller) {
-        return false;
-    }
 }
