@@ -494,6 +494,42 @@
         }
       }
     },
+    "assets/voltworks/blockstates/mfe.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/mfe_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/mfe_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/mfe_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/mfe_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/mfe_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/mfe_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/mfe_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/mfe_front_on",
+          "y": 270
+        }
+      }
+    },
     "assets/voltworks/blockstates/mv_machine_casing.json": {
       "variants": {
         "": {
@@ -661,6 +697,7 @@
       "block.voltworks.iron_dust": "Iron Dust",
       "block.voltworks.iron_plate": "Iron Plate",
       "block.voltworks.macerator": "Macerator",
+      "block.voltworks.mfe": "MV MFE",
       "block.voltworks.mining_drill": "Mining Drill",
       "block.voltworks.multi_tool": "Electric Multi-Tool",
       "block.voltworks.mv_machine_casing": "MV Machine Casing",
@@ -775,6 +812,7 @@
       "item.voltworks.iron_dust": "Iron Dust",
       "item.voltworks.iron_plate": "Iron Plate",
       "item.voltworks.macerator": "Macerator",
+      "item.voltworks.mfe": "MV MFE",
       "item.voltworks.mining_drill": "Mining Drill",
       "item.voltworks.multi_tool": "Electric Multi-Tool",
       "item.voltworks.mv_machine_casing": "MV Machine Casing",
@@ -893,6 +931,7 @@
       "block.voltworks.iron_dust": "Железная пыль",
       "block.voltworks.iron_plate": "Железная пластина",
       "block.voltworks.macerator": "Дробитель",
+      "block.voltworks.mfe": "MV MFE",
       "block.voltworks.mining_drill": "Шахтёрский бур",
       "block.voltworks.multi_tool": "Электро-мультитул",
       "block.voltworks.mv_machine_casing": "MV корпус механизма",
@@ -1007,6 +1046,7 @@
       "item.voltworks.iron_dust": "Железная пыль",
       "item.voltworks.iron_plate": "Железная пластина",
       "item.voltworks.macerator": "Дробитель",
+      "item.voltworks.mfe": "MV MFE",
       "item.voltworks.mining_drill": "Шахтёрский бур",
       "item.voltworks.multi_tool": "Электро-мультитул",
       "item.voltworks.mv_machine_casing": "MV корпус механизма",
@@ -2382,6 +2422,30 @@
         "west": "voltworks:block/machine_side"
       }
     },
+    "assets/voltworks/models/block/mfe_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/mfe_front_off",
+        "particle": "voltworks:block/mfe_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/mfe_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/mfe_front_on",
+        "particle": "voltworks:block/mfe_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
     "assets/voltworks/models/block/mv_machine_casing.json": {
       "parent": "minecraft:block/cube_all",
       "textures": {
@@ -2744,6 +2808,10 @@
     },
     "assets/voltworks/models/item/macerator.json": {
       "parent": "voltworks:block/macerator_front_off",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/mfe.json": {
+      "parent": "voltworks:block/mfe_front_off",
       "textures": {}
     },
     "assets/voltworks/models/item/mining_drill.json": {
@@ -3577,6 +3645,25 @@
           "entries": [
             {
               "name": "voltworks:basic_machine_casing",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/mfe.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:mfe",
               "type": "minecraft:item"
             }
           ],
@@ -4814,6 +4901,28 @@
       },
       "time": 160,
       "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/mfe.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "S": {
+          "item": "voltworks:steel_plate"
+        },
+        "T": {
+          "item": "voltworks:transformer"
+        }
+      },
+      "pattern": [
+        "SCS",
+        "TCT",
+        "SCS"
+      ],
+      "result": {
+        "item": "voltworks:mfe"
+      },
+      "type": "minecraft:crafting_shaped"
     },
     "data/voltworks/recipes/minecraft_gold_ingot_from_gold_dust.json": {
       "cookingtime": 200,

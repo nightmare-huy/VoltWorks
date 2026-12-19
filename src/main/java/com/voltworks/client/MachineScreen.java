@@ -29,7 +29,8 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         this.inventoryLabelX = 8;
         this.inventoryLabelY = 72;
         this.texture = new ResourceLocation(VoltWorks.MOD_ID,
-                menu.getMachineType().isBatBox() ? "textures/gui/batbox_gui.png"
+                menu.getMachineType().isMfe() ? "textures/gui/mfe_gui.png"
+                        : menu.getMachineType().isBatBox() ? "textures/gui/batbox_gui.png"
                         : menu.getMachineType().isGenerator() ? "textures/gui/generator_gui.png"
                         : "textures/gui/machine_gui.png");
     }
@@ -42,7 +43,8 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
         int energyWidth = menu.getMaxVU() <= 0 ? 0
                 : Math.max(0, Math.min(154, (int) (154.0F * menu.getStoredVU() / menu.getMaxVU())));
-        int energyColor = menu.getMachineType().isBatBox() ? 0xFF62B982 : 0xFF6E9EAA;
+        int energyColor = menu.getMachineType().isMfe() ? 0xFFD98A33
+                : menu.getMachineType().isBatBox() ? 0xFF62B982 : 0xFF6E9EAA;
         graphics.fill(x + 11, y + 53, x + 11 + energyWidth, y + 58, energyColor);
         for (int tick = 15; tick < 154; tick += 15) {
             graphics.fill(x + 11 + tick, y + 57, x + 12 + tick, y + 58, 0xFF33464F);

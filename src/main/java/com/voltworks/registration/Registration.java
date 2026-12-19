@@ -98,6 +98,7 @@ public final class Registration {
 
     public static final RegistryObject<Block> GENERATOR = machine("solid_fuel_generator", MachineType.GENERATOR);
     public static final RegistryObject<Block> BATBOX = machine("batbox", MachineType.BATBOX);
+    public static final RegistryObject<Block> MFE = machine("mfe", MachineType.MFE);
     public static final RegistryObject<Block> ELECTRIC_FURNACE = machine("electric_furnace", MachineType.ELECTRIC_FURNACE);
     public static final RegistryObject<Block> MACERATOR = machine("macerator", MachineType.MACERATOR);
     public static final RegistryObject<Block> EXTRACTOR = machine("extractor", MachineType.EXTRACTOR);
@@ -218,6 +219,7 @@ public final class Registration {
     public static final RegistryObject<Item> TRANSFORMER_ITEM = blockItem("transformer", TRANSFORMER);
     public static final RegistryObject<Item> GENERATOR_ITEM = blockItem("solid_fuel_generator", GENERATOR);
     public static final RegistryObject<Item> BATBOX_ITEM = blockItem("batbox", BATBOX);
+    public static final RegistryObject<Item> MFE_ITEM = blockItem("mfe", MFE);
     public static final RegistryObject<Item> ELECTRIC_FURNACE_ITEM = blockItem("electric_furnace", ELECTRIC_FURNACE);
     public static final RegistryObject<Item> MACERATOR_ITEM = blockItem("macerator", MACERATOR);
     public static final RegistryObject<Item> EXTRACTOR_ITEM = blockItem("extractor", EXTRACTOR);
@@ -287,7 +289,7 @@ public final class Registration {
                 IRON_PLATE, COPPER_PLATE, TIN_PLATE, BRONZE_PLATE,
                 ELECTRONIC_CIRCUIT, RE_BATTERY,
                 COPPER_CABLE_ITEM, INSULATED_CABLE_ITEM, GOLD_CABLE_ITEM, INSULATED_GOLD_CABLE_ITEM, TRANSFORMER_ITEM,
-                GENERATOR_ITEM, BATBOX_ITEM,
+                GENERATOR_ITEM, BATBOX_ITEM, MFE_ITEM,
                 ELECTRIC_FURNACE_ITEM, MACERATOR_ITEM, EXTRACTOR_ITEM, COMPRESSOR_ITEM,
                 OVERCLOCKER_UPGRADE, ENERGY_UPGRADE,
                 NICKEL_ORE_ITEM, DEEPSLATE_NICKEL_ORE_ITEM, ALUMINUM_ORE_ITEM, RAW_NICKEL, RAW_ALUMINUM,

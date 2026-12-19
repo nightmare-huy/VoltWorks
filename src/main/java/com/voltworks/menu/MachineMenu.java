@@ -33,11 +33,10 @@ public class MachineMenu extends AbstractContainerMenu {
         this.type = type;
         this.container = container;
         this.data = data;
-        checkContainerSize(container, MachineBlockEntity.SLOT_COUNT);
+        checkContainerSize(container, type.getSlotCount());
         checkContainerDataCount(data, MachineBlockEntity.DATA_COUNT);
         addDataSlots(data);
-        this.machineSlotCount = (type.isGenerator() || type.isBatBox() ? 2 : 3)
-                + com.voltworks.machine.UpgradeEffects.SLOTS;
+        this.machineSlotCount = type.getMachineSlots() + type.getUpgradeSlots();
         addMachineSlots();
         addPlayerSlots(playerInventory);
     }
@@ -46,13 +45,13 @@ public class MachineMenu extends AbstractContainerMenu {
         BlockPos pos = buffer.readBlockPos();
         MachineType type = playerInventory.player.level().getBlockState(pos).getBlock() instanceof MachineBlock block
                 ? block.getMachineType() : MachineType.ELECTRIC_FURNACE;
-        return new MachineMenu(id, playerInventory, type, new SimpleContainer(MachineBlockEntity.SLOT_COUNT),
+        return new MachineMenu(id, playerInventory, type, new SimpleContainer(type.getSlotCount()),
                 new SimpleContainerData(MachineBlockEntity.DATA_COUNT));
     }
 
     private void addMachineSlots() {
-        if (type.isBatBox()) {
-            // Top slot charges a battery; bottom slot discharges one into the BatBox.
+        if (type.isBatteryBox()) {
+            // Top slot charges a battery; bottom slot discharges one into the box.
             addSlot(new MachineSlot(container, 0, 26, 35, 0));
             addSlot(new MachineSlot(container, 1, 26, 62, 1));
         } else if (type.isGenerator()) {
@@ -63,9 +62,17 @@ public class MachineMenu extends AbstractContainerMenu {
             addSlot(new MachineSlot(container, 1, 116, 35, 1));
             addSlot(new MachineSlot(container, 2, 71, 62, 2));
         }
-        // Two upgrade slots shared by every machine type.
-        addSlot(new MachineSlot(container, MachineBlockEntity.UPGRADE_SLOT_1, 152, 35, MachineBlockEntity.UPGRADE_SLOT_1));
-        addSlot(new MachineSlot(container, MachineBlockEntity.UPGRADE_SLOT_2, 152, 62, MachineBlockEntity.UPGRADE_SLOT_2));
+        // Two upgrade slots on every LV type; the MFE carries a2x2 grid.
+        int start = type.getUpgradeSlotStart();
+        if (type.getUpgradeSlots() == 4) {
+            addSlot(new MachineSlot(container, start, 134, 35, start));
+            addSlot(new MachineSlot(container, start + 1, 152, 35, start + 1));
+            addSlot(new MachineSlot(container, start + 2, 134, 62, start + 2));
+            addSlot(new MachineSlot(container, start + 3, 152, 62, start + 3));
+        } else {
+            addSlot(new MachineSlot(container, start, 152, 35, start));
+            addSlot(new MachineSlot(container, start + 1, 152, 62, start + 1));
+        }
     }
 
     /** Server-side GUI button: cycles the furnace smelting mode. */
@@ -162,11 +169,10 @@ public class MachineMenu extends AbstractContainerMenu {
 
         @Override
         public boolean mayPlace(ItemStack stack) {
-            if (machineIndex == MachineBlockEntity.UPGRADE_SLOT_1
-                    || machineIndex == MachineBlockEntity.UPGRADE_SLOT_2) {
+            if (type.isUpgradeSlot(machineIndex)) {
                 return stack.getItem() instanceof com.voltworks.item.UpgradeItem;
             }
-            if (type.isBatBox() || (type.isGenerator() && machineIndex == 1) || machineIndex == 2) {
+            if (type.isBatteryBox() || (type.isGenerator() && machineIndex == 1) || machineIndex == 2) {
                 // Battery and discharge slots accept any chargeable VU item.
                 return stack.getCapability(com.voltworks.energy.VUCapability.VU_STORAGE, null).isPresent();
             }

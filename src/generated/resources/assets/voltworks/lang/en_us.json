@@ -27,6 +27,8 @@
   "item.voltworks.insulated_gold_cable": "Insulated Gold Cable",
   "block.voltworks.transformer": "Transformer",
   "item.voltworks.transformer": "Transformer",
+  "block.voltworks.mfe": "MV MFE",
+  "item.voltworks.mfe": "MV MFE",
   "block.voltworks.solid_fuel_generator": "Solid Fuel Generator",
   "item.voltworks.solid_fuel_generator": "Solid Fuel Generator",
   "block.voltworks.batbox": "LV BatBox",

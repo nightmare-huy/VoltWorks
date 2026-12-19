@@ -40,7 +40,6 @@ import java.util.Map;
 
 
 public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEntity implements Container {
-    public static final int SLOT_COUNT = 5;
     public static final int DATA_COUNT = 8;
     private static final int FUEL_SLOT = 0;
     private static final int BATTERY_SLOT = 1;
@@ -52,7 +51,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
     public static final int UPGRADE_SLOT_2 = 4;
 
     private final MachineType type;
-    private final NonNullList<ItemStack> items = NonNullList.withSize(SLOT_COUNT, ItemStack.EMPTY);
+    private final NonNullList<ItemStack> items;
     private final EnumMap<Direction, SideMode> sideModes = new EnumMap<>(Direction.class);
     private int progress;
     private int maxProgress;
@@ -99,8 +98,9 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
 
     private MachineBlockEntity(BlockPos pos, BlockState state, MachineType type) {
         super(Registration.MACHINE_BLOCK_ENTITY.get(), pos, state, new VUStorage(type.getCapacity(),
-                VoltageTier.LV, VoltageTier.LV, type.canReceive(), type.canExtract()));
+                type.getInputTier(), type.getOutputTier(), type.canReceive(), type.canExtract()));
         this.type = type;
+        this.items = NonNullList.withSize(type.getSlotCount(), ItemStack.EMPTY);
         this.outputFace = state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)
                 ? state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)
                 : Direction.NORTH;
@@ -123,7 +123,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
         boolean oldLit = lit;
         if (type.isGenerator()) {
             tickGenerator(level);
-        } else if (type.isBatBox()) {
+        } else if (type.isBatteryBox()) {
             tickBatBox();
         } else {
             tickMachine(level);
@@ -348,7 +348,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
 
     /** Pushes finished items into an adjacent chest/hopper when enabled. */
     private void autoEjectItems(Level level) {
-        if (!autoEject || type.isGenerator() || type.isBatBox()) {
+        if (!autoEject || type.isGenerator() || type.isBatteryBox()) {
             return;
         }
         ItemStack output = items.get(OUTPUT_SLOT);
@@ -421,7 +421,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
 
     /** Effective mode of a face, including type defaults. */
     public SideMode getSideMode(Direction side) {
-        if (type.isBatBox()) {
+        if (type.isBatteryBox()) {
             return side == outputFace ? SideMode.OUTPUT : SideMode.INPUT;
         }
         SideMode stored = sideModes.get(side);
@@ -445,7 +445,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
 
     /** Moves the single BatBox output port to {@code side}. */
     public void setOutputFace(Direction side) {
-        if (type.isBatBox()) {
+        if (type.isBatteryBox()) {
             outputFace = side;
             setChanged();
         }
@@ -493,7 +493,8 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
     /** Number of installed upgrades of one kind. */
     public int upgradeCount(UpgradeItem.Kind kind) {
         int count = 0;
-        for (int slot : new int[]{UPGRADE_SLOT_1, UPGRADE_SLOT_2}) {
+        for (int slot = type.getUpgradeSlotStart();
+             slot < type.getUpgradeSlotStart() + type.getUpgradeSlots(); slot++) {
             ItemStack stack = items.get(slot);
             if (stack.getItem() instanceof UpgradeItem upgrade && upgrade.getKind() == kind) {
                 count++;
@@ -549,7 +550,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
 
     @Override
     public int getContainerSize() {
-        return SLOT_COUNT;
+        return items.size();
     }
 
     @Override
@@ -571,7 +572,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
     public ItemStack removeItem(int slot, int amount) {
         ItemStack result = ContainerHelper.removeItem(items, slot, amount);
         if (!result.isEmpty()) {
-            if (slot == UPGRADE_SLOT_1 || slot == UPGRADE_SLOT_2) {
+            if (type.isUpgradeSlot(slot)) {
                 refreshUpgradeCapacity();
             }
             setChanged();
@@ -590,7 +591,7 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
         if (stack.getCount() > getMaxStackSize()) {
             stack.setCount(getMaxStackSize());
         }
-        if (slot == UPGRADE_SLOT_1 || slot == UPGRADE_SLOT_2) {
+        if (type.isUpgradeSlot(slot)) {
             refreshUpgradeCapacity();
         }
         setChanged();

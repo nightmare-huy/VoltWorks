@@ -57,7 +57,7 @@ public final class WrenchItem extends Item {
                     ? "message.voltworks.autoreject_on" : "message.voltworks.autoreject_off"));
             return true;
         }
-        if (machine.getMachineType().isBatBox()) {
+        if (machine.getMachineType().isBatteryBox()) {
             machine.setOutputFace(face);
             playerDisplay(player, Component.translatable("message.voltworks.output_moved", face.getName()));
         } else {
