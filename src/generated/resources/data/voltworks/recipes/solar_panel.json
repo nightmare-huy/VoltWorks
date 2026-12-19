@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GGG",
+    "RER",
+    "CCC"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "E": {
+      "item": "voltworks:electronic_circuit"
+    },
+    "C": {
+      "item": "voltworks:copper_cable"
+    }
+  },
+  "result": {
+    "item": "voltworks:solar_panel"
+  }
+}

@@ -215,6 +215,69 @@ def draw_mfe_front(lit: bool) -> Image.Image:
     return img
 
 
+def draw_geothermal_front() -> Image.Image:
+    """Original16x16 geothermal face: steel panel with a molten lava window."""
+    base = (0x7E, 0x86, 0x8C)
+    dark = (0x4A, 0x50, 0x55)
+    light = (0xB9, 0xC0, 0xC5)
+    brass = (0xC9, 0x9A, 0x34)
+    brass_d = (0x8A, 0x6A, 0x1F)
+    img = Image.new("RGBA", (16, 16), dark + (255,))
+    px = img.load()
+    for y in range(1, 15):
+        for x in range(1, 15):
+            c = base
+            if x == 1 or y == 1:
+                c = light
+            if x == 14 or y == 14:
+                c = dark
+            px[x, y] = c + (255,)
+    # Brass window frame.
+    for x in range(2, 14):
+        px[x, 3] = brass + (255,)
+        px[x, 12] = brass_d + (255,)
+    for y in range(3, 13):
+        px[2, y] = brass + (255,)
+        px[13, y] = brass_d + (255,)
+    # Molten window with deterministic speckle.
+    for y in range(4, 12):
+        for x in range(3, 13):
+            n = _noise(x, y, 21)
+            if n < 60:
+                c = (0xA8, 0x3A, 0x10)
+            elif n < 150:
+                c = (0xE8, 0x74, 0x2A)
+            else:
+                c = (0xF4, 0xBC, 0x72)
+            px[x, y] = c + (255,)
+    return img
+
+
+def draw_solar_top() -> Image.Image:
+    """Original16x16 photovoltaic top: dark blue cell grid, brass frame."""
+    cell = (0x1B, 0x2A, 0x4A)
+    cell_l = (0x2E, 0x44, 0x70)
+    grid = (0x0E, 0x17, 0x30)
+    brass = (0xC9, 0x9A, 0x34)
+    brass_d = (0x8A, 0x6A, 0x1F)
+    img = Image.new("RGBA", (16, 16), grid + (255,))
+    px = img.load()
+    for y in range(2, 14):
+        for x in range(2, 14):
+            if x % 4 == 2 or y % 4 == 2:
+                px[x, y] = grid + (255,)
+            else:
+                n = _noise(x, y, 33)
+                c = cell_l if n > 170 else cell
+                px[x, y] = c + (255,)
+    for i in range(1, 15):
+        px[i, 1] = brass + (255,)
+        px[i, 14] = brass_d + (255,)
+        px[1, i] = brass + (255,)
+        px[14, i] = brass_d + (255,)
+    return img
+
+
 def make_block_textures() -> None:
     direct = {
         "tin_ore": "mekanism/block/tin_ore.png",
@@ -276,6 +339,8 @@ def make_block_textures() -> None:
     # MFE: original procedural face (MV warm steel + brass charge window).
     save(draw_mfe_front(lit=False), "block", "mfe_front_off")
     save(draw_mfe_front(lit=True), "block", "mfe_front_on")
+    save(draw_geothermal_front(), "block", "geothermal_front")
+    save(draw_solar_top(), "block", "solar_top")
     # MV world/material blocks: original procedural art (warm steel direction).
     save(draw_ore("#D7DBE0", "#8F959B"), "block", "nickel_ore")
     save(draw_ore("#D7DBE0", "#8F959B", deep=True), "block", "deepslate_nickel_ore")
@@ -987,6 +1052,39 @@ def make_models_and_states() -> None:
             entry.update(rot)
             variants[f"facing={facing},mode={mode}"] = entry
     dump("assets/voltworks/blockstates/transformer.json", {"variants": variants})
+    # MV generators: custom faces on the shared warm-steel casing chrome.
+    dump("assets/voltworks/models/block/geothermal_generator.json", {
+        "parent": "block/block",
+        "textures": {"front": "voltworks:block/geothermal_front",
+                     "side": "voltworks:block/mv_machine_casing"},
+        "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": {
+            "north": {"texture": "#front", "uv": [0, 0, 16, 16]},
+            "south": {"texture": "#side", "uv": [0, 0, 16, 16]},
+            "east": {"texture": "#side", "uv": [0, 0, 16, 16]},
+            "west": {"texture": "#side", "uv": [0, 0, 16, 16]},
+            "up": {"texture": "#side", "uv": [0, 0, 16, 16]},
+            "down": {"texture": "#side", "uv": [0, 0, 16, 16]}}}]})
+    dump("assets/voltworks/models/item/geothermal_generator.json",
+         model("voltworks:block/geothermal_generator", {}))
+    geo_variants = {}
+    for facing, rotation in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+        geo_variants[f"facing={facing}"] = {"model": "voltworks:block/geothermal_generator",
+                                            "y": rotation}
+    dump("assets/voltworks/blockstates/geothermal_generator.json", {"variants": geo_variants})
+    dump("assets/voltworks/models/block/solar_panel.json", {
+        "parent": "block/block",
+        "textures": {"top": "voltworks:block/solar_top",
+                     "side": "voltworks:block/mv_machine_casing"},
+        "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": {
+            "up": {"texture": "#top", "uv": [0, 0, 16, 16]},
+            "down": {"texture": "#side", "uv": [0, 0, 16, 16]},
+            "north": {"texture": "#side", "uv": [0, 0, 16, 16]},
+            "south": {"texture": "#side", "uv": [0, 0, 16, 16]},
+            "east": {"texture": "#side", "uv": [0, 0, 16, 16]},
+            "west": {"texture": "#side", "uv": [0, 0, 16, 16]}}}]})
+    dump("assets/voltworks/models/item/solar_panel.json", model("voltworks:block/solar_panel", {}))
+    dump("assets/voltworks/blockstates/solar_panel.json",
+         {"variants": {"": {"model": "voltworks:block/solar_panel"}}})
     for name in machines:
         variants = {}
         for facing, rotation in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
@@ -1020,7 +1118,11 @@ EN = {
     "copper_cable": "Copper Cable (Uninsulated)", "insulated_cable": "Insulated Copper Cable",
     "gold_cable": "Gold Cable (Uninsulated)", "insulated_gold_cable": "Insulated Gold Cable",
     "transformer": "Transformer",
-    "mfe": "MV MFE", "solid_fuel_generator": "Solid Fuel Generator", "batbox": "LV BatBox",
+    "mfe": "MV MFE",
+    "geothermal_generator": "Геотермальный генератор",
+    "solar_panel": "Солнечная панель MV",
+    "geothermal_generator": "Geothermal Generator",
+    "solar_panel": "MV Solar Panel", "solid_fuel_generator": "Solid Fuel Generator", "batbox": "LV BatBox",
     "electric_furnace": "Electric Furnace", "macerator": "Macerator", "extractor": "Extractor", "compressor": "Compressor", "raw_tin": "Raw Tin", "tin_ingot": "Tin Ingot",
     "bronze_ingot": "Bronze Ingot", "rubber": "Rubber", "sticky_resin": "Sticky Resin", "copper_dust": "Copper Dust", "tin_dust": "Tin Dust", "iron_dust": "Iron Dust",
     "gold_dust": "Gold Dust", "bronze_dust": "Bronze Dust", "coal_dust": "Coal Dust", "iron_plate": "Iron Plate", "copper_plate": "Copper Plate", "tin_plate": "Tin Plate",
@@ -1265,6 +1367,12 @@ def make_recipes() -> None:
          {"S": "voltworks:steel_plate", "C": "voltworks:copper_cable", "E": "voltworks:electronic_circuit"}))
     dump("data/voltworks/recipes/mfe.json", shaped("mfe", ["SCS", "TCT", "SCS"],
          {"S": "voltworks:steel_plate", "T": "voltworks:transformer", "C": "voltworks:copper_cable"}))
+    dump("data/voltworks/recipes/geothermal_generator.json", shaped("geothermal_generator",
+         ["RCR", "GCG", "CCC"], {"R": "minecraft:redstone", "G": "minecraft:glass",
+                                 "C": "voltworks:copper_cable"}))
+    dump("data/voltworks/recipes/solar_panel.json", shaped("solar_panel",
+         ["GGG", "RER", "CCC"], {"G": "minecraft:glass", "R": "minecraft:redstone",
+                                 "E": "voltworks:electronic_circuit", "C": "voltworks:copper_cable"}))
     dump("data/voltworks/recipes/basic_machine_casing.json", shaped("basic_machine_casing", ["PPP", "P P", "PPP"], {"P": "voltworks:iron_plate"}))
     dump("data/voltworks/recipes/electronic_circuit.json", shaped("electronic_circuit", [" C ", "RPR", " C "], {"C": "voltworks:copper_cable", "R": "minecraft:redstone", "P": "voltworks:iron_plate"}))
     dump("data/voltworks/recipes/re_battery.json", shaped("re_battery", ["PCP", "R R", "PPP"], {"P": "voltworks:iron_plate", "C": "voltworks:copper_cable", "R": "voltworks:rubber"}))
@@ -1389,7 +1497,7 @@ def loot(name: str, drop: str | None = None) -> None:
 
 
 def make_loot_and_tags() -> None:
-    blocks = ["tin_ore", "deepslate_tin_ore", "tin_block", "bronze_block", "coal_block", "basic_machine_casing", "gelwood_sapling", "gelwood_log", "gelwood_leaves", "copper_cable", "insulated_cable", "gold_cable", "insulated_gold_cable", "transformer", "mfe", "solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor",
+    blocks = ["tin_ore", "deepslate_tin_ore", "tin_block", "bronze_block", "coal_block", "basic_machine_casing", "gelwood_sapling", "gelwood_log", "gelwood_leaves", "copper_cable", "insulated_cable", "gold_cable", "insulated_gold_cable", "transformer", "mfe", "geothermal_generator", "solar_panel", "solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor",
               "nickel_ore", "deepslate_nickel_ore", "aluminum_ore", "steel_block", "aluminum_block", "mv_machine_casing", "cupronickel_heating_coil"]
     for name in blocks:
         drop = "voltworks:raw_tin" if name in ("tin_ore", "deepslate_tin_ore") else "voltworks:raw_nickel" if name in ("nickel_ore", "deepslate_nickel_ore") else "voltworks:raw_aluminum" if name == "aluminum_ore" else "voltworks:basic_machine_casing" if name in ("solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor") else None

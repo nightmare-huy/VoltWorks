@@ -287,6 +287,26 @@
         }
       }
     },
+    "assets/voltworks/blockstates/geothermal_generator.json": {
+      "variants": {
+        "facing=east": {
+          "model": "voltworks:block/geothermal_generator",
+          "y": 90
+        },
+        "facing=north": {
+          "model": "voltworks:block/geothermal_generator",
+          "y": 0
+        },
+        "facing=south": {
+          "model": "voltworks:block/geothermal_generator",
+          "y": 180
+        },
+        "facing=west": {
+          "model": "voltworks:block/geothermal_generator",
+          "y": 270
+        }
+      }
+    },
     "assets/voltworks/blockstates/gold_cable.json": {
       "multipart": [
         {
@@ -544,6 +564,13 @@
         }
       }
     },
+    "assets/voltworks/blockstates/solar_panel.json": {
+      "variants": {
+        "": {
+          "model": "voltworks:block/solar_panel"
+        }
+      }
+    },
     "assets/voltworks/blockstates/solid_fuel_generator.json": {
       "variants": {
         "facing=east,lit=false": {
@@ -686,6 +713,7 @@
       "block.voltworks.gelwood_leaves": "Gelwood Leaves",
       "block.voltworks.gelwood_log": "Gelwood Log",
       "block.voltworks.gelwood_sapling": "Gelwood Sapling",
+      "block.voltworks.geothermal_generator": "Geothermal Generator",
       "block.voltworks.gold_cable": "Gold Cable (Uninsulated)",
       "block.voltworks.gold_dust": "Gold Dust",
       "block.voltworks.gold_wire": "Gold Wire",
@@ -713,6 +741,7 @@
       "block.voltworks.re_battery": "RE-Battery",
       "block.voltworks.rubber": "Rubber",
       "block.voltworks.soft_mallet": "Soft Mallet",
+      "block.voltworks.solar_panel": "MV Solar Panel",
       "block.voltworks.solid_fuel_generator": "Solid Fuel Generator",
       "block.voltworks.steel_block": "Block of Steel",
       "block.voltworks.steel_dust": "Steel Dust",
@@ -801,6 +830,7 @@
       "item.voltworks.gelwood_leaves": "Gelwood Leaves",
       "item.voltworks.gelwood_log": "Gelwood Log",
       "item.voltworks.gelwood_sapling": "Gelwood Sapling",
+      "item.voltworks.geothermal_generator": "Geothermal Generator",
       "item.voltworks.gold_cable": "Gold Cable (Uninsulated)",
       "item.voltworks.gold_dust": "Gold Dust",
       "item.voltworks.gold_wire": "Gold Wire",
@@ -828,6 +858,7 @@
       "item.voltworks.re_battery": "RE-Battery",
       "item.voltworks.rubber": "Rubber",
       "item.voltworks.soft_mallet": "Soft Mallet",
+      "item.voltworks.solar_panel": "MV Solar Panel",
       "item.voltworks.solid_fuel_generator": "Solid Fuel Generator",
       "item.voltworks.steel_block": "Block of Steel",
       "item.voltworks.steel_dust": "Steel Dust",
@@ -1559,6 +1590,83 @@
       "parent": "minecraft:block/cross",
       "textures": {
         "cross": "voltworks:block/gelwood_sapling"
+      }
+    },
+    "assets/voltworks/models/block/geothermal_generator.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#side",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "east": {
+              "texture": "#side",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "north": {
+              "texture": "#front",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "south": {
+              "texture": "#side",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "up": {
+              "texture": "#side",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "west": {
+              "texture": "#side",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            }
+          },
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            16,
+            16,
+            16
+          ]
+        }
+      ],
+      "parent": "block/block",
+      "textures": {
+        "front": "voltworks:block/geothermal_front",
+        "side": "voltworks:block/mv_machine_casing"
       }
     },
     "assets/voltworks/models/block/gold_cable.json": {
@@ -2458,6 +2566,83 @@
         "all": "voltworks:block/nickel_ore"
       }
     },
+    "assets/voltworks/models/block/solar_panel.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#side",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "east": {
+              "texture": "#side",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "north": {
+              "texture": "#side",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "south": {
+              "texture": "#side",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "up": {
+              "texture": "#top",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            },
+            "west": {
+              "texture": "#side",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            }
+          },
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            16,
+            16,
+            16
+          ]
+        }
+      ],
+      "parent": "block/block",
+      "textures": {
+        "side": "voltworks:block/mv_machine_casing",
+        "top": "voltworks:block/solar_top"
+      }
+    },
     "assets/voltworks/models/block/solid_fuel_generator_front_off.json": {
       "parent": "minecraft:block/cube",
       "textures": {
@@ -2752,6 +2937,10 @@
         "layer0": "voltworks:block/gelwood_sapling"
       }
     },
+    "assets/voltworks/models/item/geothermal_generator.json": {
+      "parent": "voltworks:block/geothermal_generator",
+      "textures": {}
+    },
     "assets/voltworks/models/item/gold_cable.json": {
       "parent": "voltworks:block/gold_cable",
       "textures": {}
@@ -2899,6 +3088,10 @@
       "textures": {
         "layer0": "voltworks:item/soft_mallet"
       }
+    },
+    "assets/voltworks/models/item/solar_panel.json": {
+      "parent": "voltworks:block/solar_panel",
+      "textures": {}
     },
     "assets/voltworks/models/item/solid_fuel_generator.json": {
       "parent": "voltworks:block/solid_fuel_generator_front_off",
@@ -3577,6 +3770,25 @@
       ],
       "type": "minecraft:block"
     },
+    "data/voltworks/loot_tables/blocks/geothermal_generator.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:geothermal_generator",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
     "data/voltworks/loot_tables/blocks/gold_cable.json": {
       "pools": [
         {
@@ -3702,6 +3914,25 @@
           "entries": [
             {
               "name": "voltworks:raw_nickel",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/solar_panel.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:solar_panel",
               "type": "minecraft:item"
             }
           ],
@@ -4426,6 +4657,28 @@
       "time": 120,
       "type": "voltworks:extractor"
     },
+    "data/voltworks/recipes/geothermal_generator.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "G": {
+          "item": "minecraft:glass"
+        },
+        "R": {
+          "item": "minecraft:redstone"
+        }
+      },
+      "pattern": [
+        "RCR",
+        "GCG",
+        "CCC"
+      ],
+      "result": {
+        "item": "voltworks:geothermal_generator"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
     "data/voltworks/recipes/gold_cable.json": {
       "key": {
         "G": {
@@ -5100,6 +5353,31 @@
       ],
       "result": {
         "item": "voltworks:soft_mallet"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/solar_panel.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "E": {
+          "item": "voltworks:electronic_circuit"
+        },
+        "G": {
+          "item": "minecraft:glass"
+        },
+        "R": {
+          "item": "minecraft:redstone"
+        }
+      },
+      "pattern": [
+        "GGG",
+        "RER",
+        "CCC"
+      ],
+      "result": {
+        "item": "voltworks:solar_panel"
       },
       "type": "minecraft:crafting_shaped"
     },
