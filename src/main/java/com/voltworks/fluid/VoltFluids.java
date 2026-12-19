@@ -92,19 +92,19 @@ public final class VoltFluids {
             });
 
     public static final RegistryObject<Fluid> STEAM = FLUIDS.register("steam",
-            () -> new ForgeFlowingFluid.Source(pair(STEAM_TYPE, STEAM, STEAM_FLOWING)));
+            () -> new ForgeFlowingFluid.Source(steamPair()));
     public static final RegistryObject<Fluid> STEAM_FLOWING = FLUIDS.register("flowing_steam",
-            () -> new ForgeFlowingFluid.Flowing(pair(STEAM_TYPE, STEAM, STEAM_FLOWING)));
+            () -> new ForgeFlowingFluid.Flowing(steamPair()));
 
     public static final RegistryObject<Fluid> OXYGEN = FLUIDS.register("oxygen",
-            () -> new ForgeFlowingFluid.Source(pair(OXYGEN_TYPE, OXYGEN, OXYGEN_FLOWING)));
+            () -> new ForgeFlowingFluid.Source(oxygenPair()));
     public static final RegistryObject<Fluid> OXYGEN_FLOWING = FLUIDS.register("flowing_oxygen",
-            () -> new ForgeFlowingFluid.Flowing(pair(OXYGEN_TYPE, OXYGEN, OXYGEN_FLOWING)));
+            () -> new ForgeFlowingFluid.Flowing(oxygenPair()));
 
     public static final RegistryObject<Fluid> HYDROGEN = FLUIDS.register("hydrogen",
-            () -> new ForgeFlowingFluid.Source(pair(HYDROGEN_TYPE, HYDROGEN, HYDROGEN_FLOWING)));
+            () -> new ForgeFlowingFluid.Source(hydrogenPair()));
     public static final RegistryObject<Fluid> HYDROGEN_FLOWING = FLUIDS.register("flowing_hydrogen",
-            () -> new ForgeFlowingFluid.Flowing(pair(HYDROGEN_TYPE, HYDROGEN, HYDROGEN_FLOWING)));
+            () -> new ForgeFlowingFluid.Flowing(hydrogenPair()));
 
     /** Liquid rubber is the only fluid with a world block and a bucket. */
     public static final RegistryObject<Fluid> LIQUID_RUBBER = FLUIDS.register("liquid_rubber",
@@ -113,6 +113,21 @@ public final class VoltFluids {
             () -> new ForgeFlowingFluid.Flowing(rubberPair()));
 
     private VoltFluids() {
+    }
+
+    // The pair helpers live in methods: javac forbids a field's simple name
+    // inside its own initializer, while a method body may reference any field
+    // because the supplier runs long after class initialisation.
+    private static ForgeFlowingFluid.Properties steamPair() {
+        return pair(STEAM_TYPE, STEAM, STEAM_FLOWING);
+    }
+
+    private static ForgeFlowingFluid.Properties oxygenPair() {
+        return pair(OXYGEN_TYPE, OXYGEN, OXYGEN_FLOWING);
+    }
+
+    private static ForgeFlowingFluid.Properties hydrogenPair() {
+        return pair(HYDROGEN_TYPE, HYDROGEN, HYDROGEN_FLOWING);
     }
 
     /** Shared properties for a tank-only fluid pair (no world block). */

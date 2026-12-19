@@ -128,7 +128,9 @@ public final class Registration {
 
     // Liquid rubber fluid block: the only VoltWorks fluid that exists in the world.
     public static final RegistryObject<LiquidBlock> LIQUID_RUBBER_BLOCK = BLOCKS.register("liquid_rubber",
-            () -> new LiquidBlock(com.voltworks.fluid.VoltFluids.LIQUID_RUBBER_FLOWING,
+            () -> new LiquidBlock(
+                    () -> (net.minecraft.world.level.material.FlowingFluid)
+                            com.voltworks.fluid.VoltFluids.LIQUID_RUBBER_FLOWING.get(),
                     BlockBehaviour.Properties.copy(Blocks.WATER)));
 
     // MV materials: ores, alloy blocks, steel casing and the blast-furnace coil column.
