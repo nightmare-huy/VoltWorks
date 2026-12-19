@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "voltworks:block/cupronickel_heating_coil"
+    }
+  }
+}

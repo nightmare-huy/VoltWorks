@@ -17,17 +17,26 @@ public final class MachineRecipe implements Recipe<Container> {
     private final RecipeSerializer<MachineRecipe> serializer;
     private final Ingredient input;
     private final int inputCount;
+    /** Optional second ingredient consumed from slot 1 (e.g. coal dust + iron for steel). */
+    private final Ingredient input2;
     private final ItemStack output;
     private final int energyPerTick;
     private final int processTime;
 
     public MachineRecipe(ResourceLocation id, RecipeType<MachineRecipe> type, RecipeSerializer<MachineRecipe> serializer,
                          Ingredient input, int inputCount, ItemStack output, int energyPerTick, int processTime) {
+        this(id, type, serializer, input, inputCount, null, output, energyPerTick, processTime);
+    }
+
+    public MachineRecipe(ResourceLocation id, RecipeType<MachineRecipe> type, RecipeSerializer<MachineRecipe> serializer,
+                         Ingredient input, int inputCount, Ingredient input2, ItemStack output,
+                         int energyPerTick, int processTime) {
         this.id = id;
         this.type = type;
         this.serializer = serializer;
         this.input = input;
         this.inputCount = Math.max(1, inputCount);
+        this.input2 = input2;
         this.output = output;
         this.energyPerTick = Math.max(1, energyPerTick);
         this.processTime = Math.max(1, processTime);
@@ -39,7 +48,17 @@ public final class MachineRecipe implements Recipe<Container> {
             return false;
         }
         ItemStack stack = container.getItem(0);
-        return stack.getCount() >= inputCount && input.test(stack);
+        if (stack.getCount() < inputCount || !input.test(stack)) {
+            return false;
+        }
+        if (input2 == null) {
+            return true;
+        }
+        if (container.getContainerSize() < 2) {
+            return false;
+        }
+        ItemStack second = container.getItem(1);
+        return second.getCount() >= 1 && input2.test(second);
     }
 
     @Override
@@ -61,6 +80,9 @@ public final class MachineRecipe implements Recipe<Container> {
     public NonNullList<Ingredient> getIngredients() {
         NonNullList<Ingredient> ingredients = NonNullList.create();
         ingredients.add(input);
+        if (input2 != null) {
+            ingredients.add(input2);
+        }
         return ingredients;
     }
 
@@ -81,6 +103,11 @@ public final class MachineRecipe implements Recipe<Container> {
 
     public Ingredient getInput() {
         return input;
+    }
+
+    /** @return the optional second ingredient, or null when the recipe uses one slot. */
+    public Ingredient getInput2() {
+        return input2;
     }
 
     public int getInputCount() {

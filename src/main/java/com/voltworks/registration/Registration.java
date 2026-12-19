@@ -95,6 +95,22 @@ public final class Registration {
     public static final RegistryObject<Block> EXTRACTOR = machine("extractor", MachineType.EXTRACTOR);
     public static final RegistryObject<Block> COMPRESSOR = machine("compressor", MachineType.COMPRESSOR);
 
+    // MV materials: ores, alloy blocks, steel casing and the blast-furnace coil column.
+    public static final RegistryObject<Block> NICKEL_ORE = block("nickel_ore",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
+    public static final RegistryObject<Block> DEEPSLATE_NICKEL_ORE = block("deepslate_nickel_ore",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.DEEPSLATE_IRON_ORE)));
+    public static final RegistryObject<Block> ALUMINUM_ORE = block("aluminum_ore",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
+    public static final RegistryObject<Block> STEEL_BLOCK = block("steel_block",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+    public static final RegistryObject<Block> ALUMINUM_BLOCK = block("aluminum_block",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+    public static final RegistryObject<Block> MV_MACHINE_CASING = block("mv_machine_casing",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+    public static final RegistryObject<Block> CUPRONICKEL_HEATING_COIL = block("cupronickel_heating_coil",
+            () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+
     public static final RegistryObject<Item> RAW_TIN = item("raw_tin", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> TIN_INGOT = item("tin_ingot", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> BRONZE_INGOT = item("bronze_ingot", () -> new Item(new Item.Properties()));
@@ -142,6 +158,42 @@ public final class Registration {
     public static final RegistryObject<Item> ENERGY_UPGRADE = item("energy_upgrade",
             () -> new UpgradeItem(UpgradeItem.Kind.ENERGY, new Item.Properties().stacksTo(16)));
 
+    // MV raw materials and alloys.
+    public static final RegistryObject<Item> RAW_NICKEL = item("raw_nickel", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> RAW_ALUMINUM = item("raw_aluminum", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> NICKEL_DUST = item("nickel_dust", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> NICKEL_INGOT = item("nickel_ingot", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> NICKEL_PLATE = item("nickel_plate", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> STEEL_DUST = item("steel_dust", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> STEEL_INGOT = item("steel_ingot", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> STEEL_PLATE = item("steel_plate", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> INVAR_DUST = item("invar_dust", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> INVAR_INGOT = item("invar_ingot", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> INVAR_PLATE = item("invar_plate", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ALUMINUM_DUST = item("aluminum_dust", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ALUMINUM_INGOT = item("aluminum_ingot", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ALUMINUM_PLATE = item("aluminum_plate", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> TITANIUM_DUST = item("titanium_dust", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> TITANIUM_INGOT = item("titanium_ingot", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> TITANIUM_PLATE = item("titanium_plate", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> CARBON_FIBER = item("carbon_fiber", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> CARBON_MESH = item("carbon_mesh", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> CARBON_PLATE = item("carbon_plate", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> GOLD_WIRE = item("gold_wire", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ADVANCED_CIRCUIT = item("advanced_circuit", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> STEEL_TURBINE_ROTOR = item("steel_turbine_rotor",
+            () -> new Item(new Item.Properties().durability(16_000)));
+    public static final RegistryObject<Item> TITANIUM_CARBON_TURBINE_ROTOR = item("titanium_carbon_turbine_rotor",
+            () -> new Item(new Item.Properties().durability(64_000)));
+
+    public static final RegistryObject<Item> NICKEL_ORE_ITEM = blockItem("nickel_ore", NICKEL_ORE);
+    public static final RegistryObject<Item> DEEPSLATE_NICKEL_ORE_ITEM = blockItem("deepslate_nickel_ore", DEEPSLATE_NICKEL_ORE);
+    public static final RegistryObject<Item> ALUMINUM_ORE_ITEM = blockItem("aluminum_ore", ALUMINUM_ORE);
+    public static final RegistryObject<Item> STEEL_BLOCK_ITEM = blockItem("steel_block", STEEL_BLOCK);
+    public static final RegistryObject<Item> ALUMINUM_BLOCK_ITEM = blockItem("aluminum_block", ALUMINUM_BLOCK);
+    public static final RegistryObject<Item> MV_MACHINE_CASING_ITEM = blockItem("mv_machine_casing", MV_MACHINE_CASING);
+    public static final RegistryObject<Item> CUPRONICKEL_HEATING_COIL_ITEM = blockItem("cupronickel_heating_coil", CUPRONICKEL_HEATING_COIL);
+
     public static final RegistryObject<Item> TIN_ORE_ITEM = blockItem("tin_ore", TIN_ORE);
     public static final RegistryObject<Item> DEEPSLATE_TIN_ORE_ITEM = blockItem("deepslate_tin_ore", DEEPSLATE_TIN_ORE);
     public static final RegistryObject<Item> TIN_BLOCK_ITEM = blockItem("tin_block", TIN_BLOCK);
@@ -184,6 +236,10 @@ public final class Registration {
             () -> machineSerializer(EXTRACTOR_RECIPE_TYPE));
     public static final RegistryObject<RecipeSerializer<?>> COMPRESSOR_SERIALIZER = RECIPE_SERIALIZERS.register("compressor",
             () -> machineSerializer(COMPRESSOR_RECIPE_TYPE));
+    public static final RegistryObject<RecipeType<?>> BLAST_FURNACE_RECIPE_TYPE = RECIPE_TYPES.register("blast_furnace",
+            () -> machineRecipeType("voltworks:blast_furnace"));
+    public static final RegistryObject<RecipeSerializer<?>> BLAST_FURNACE_SERIALIZER = RECIPE_SERIALIZERS.register("blast_furnace",
+            () -> machineSerializer(BLAST_FURNACE_RECIPE_TYPE));
 
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> GELWOOD_TREE_FEATURE = FEATURES.register("gelwood_tree",
             () -> new GelwoodTreeFeature(NoneFeatureConfiguration.CODEC));
@@ -219,6 +275,13 @@ public final class Registration {
                 GENERATOR_ITEM, BATBOX_ITEM,
                 ELECTRIC_FURNACE_ITEM, MACERATOR_ITEM, EXTRACTOR_ITEM, COMPRESSOR_ITEM,
                 OVERCLOCKER_UPGRADE, ENERGY_UPGRADE,
+                NICKEL_ORE_ITEM, DEEPSLATE_NICKEL_ORE_ITEM, ALUMINUM_ORE_ITEM, RAW_NICKEL, RAW_ALUMINUM,
+                NICKEL_DUST, NICKEL_INGOT, NICKEL_PLATE, STEEL_DUST, STEEL_INGOT, STEEL_PLATE,
+                INVAR_DUST, INVAR_INGOT, INVAR_PLATE, ALUMINUM_DUST, ALUMINUM_INGOT, ALUMINUM_PLATE,
+                TITANIUM_DUST, TITANIUM_INGOT, TITANIUM_PLATE,
+                STEEL_BLOCK_ITEM, ALUMINUM_BLOCK_ITEM, MV_MACHINE_CASING_ITEM, CUPRONICKEL_HEATING_COIL_ITEM,
+                CARBON_FIBER, CARBON_MESH, CARBON_PLATE, GOLD_WIRE, ADVANCED_CIRCUIT,
+                STEEL_TURBINE_ROTOR, TITANIUM_CARBON_TURBINE_ROTOR,
                 WRENCH, TREE_TAP, WIRE_CUTTERS, SOFT_MALLET,
                 MINING_DRILL, DIAMOND_DRILL, CHAINSAW, MULTI_TOOL,
                 ORE_SCANNER, BATPACK);

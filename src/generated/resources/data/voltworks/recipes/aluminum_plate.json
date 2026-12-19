@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "voltworks:aluminum_ingot"
+    }
+  ],
+  "result": {
+    "item": "voltworks:aluminum_plate"
+  }
+}

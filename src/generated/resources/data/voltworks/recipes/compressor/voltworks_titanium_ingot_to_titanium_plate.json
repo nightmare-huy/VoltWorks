@@ -1,0 +1,12 @@
+{
+  "type": "voltworks:compressor",
+  "input": {
+    "item": "voltworks:titanium_ingot"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:titanium_plate"
+  },
+  "energy": 8,
+  "time": 120
+}

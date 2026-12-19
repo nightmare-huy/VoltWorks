@@ -1,0 +1,12 @@
+{
+  "type": "voltworks:macerator",
+  "input": {
+    "item": "voltworks:invar_ingot"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:invar_dust"
+  },
+  "energy": 8,
+  "time": 160
+}

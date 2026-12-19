@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "voltworks:nickel_dust"
+  },
+  "result": {
+    "item": "voltworks:nickel_ingot"
+  },
+  "experience": 0.2,
+  "cookingtime": 200
+}

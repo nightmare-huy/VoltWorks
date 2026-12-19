@@ -10,6 +10,10 @@ import java.util.Optional;
 public enum VoltageTier {
     LV(32, "LV"),
     MV(128, "MV");
+    // Future tier, deliberately not registered yet: HV(512, "HV"). Ordering by
+    // ordinal keeps isAtMost()/tierId() working the day it is added — overload
+    // checks compare maxInputTier against the source tier, so an HV source
+    // feeding an MV block will abort exactly like MV feeding LV does today.
 
     private final int maxPacketVU;
     private final String displayName;

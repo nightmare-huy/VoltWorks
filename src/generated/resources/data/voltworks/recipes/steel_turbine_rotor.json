@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P P",
+    "S S",
+    "P P"
+  ],
+  "key": {
+    "P": {
+      "item": "voltworks:steel_plate"
+    },
+    "S": {
+      "item": "voltworks:steel_ingot"
+    }
+  },
+  "result": {
+    "item": "voltworks:steel_turbine_rotor"
+  }
+}

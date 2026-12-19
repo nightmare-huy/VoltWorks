@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "voltworks:invar_ingot"
+    }
+  ],
+  "result": {
+    "item": "voltworks:invar_plate"
+  }
+}

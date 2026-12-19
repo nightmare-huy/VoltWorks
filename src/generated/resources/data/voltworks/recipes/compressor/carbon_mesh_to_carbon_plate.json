@@ -1,0 +1,12 @@
+{
+  "type": "voltworks:compressor",
+  "input": {
+    "item": "voltworks:carbon_mesh"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:carbon_plate"
+  },
+  "energy": 16,
+  "time": 240
+}

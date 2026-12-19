@@ -1,5 +1,19 @@
 {
   "files": {
+    "assets/voltworks/blockstates/aluminum_block.json": {
+      "variants": {
+        "": {
+          "model": "voltworks:block/aluminum_block"
+        }
+      }
+    },
+    "assets/voltworks/blockstates/aluminum_ore.json": {
+      "variants": {
+        "": {
+          "model": "voltworks:block/aluminum_ore"
+        }
+      }
+    },
     "assets/voltworks/blockstates/basic_machine_casing.json": {
       "variants": {
         "": {
@@ -149,6 +163,20 @@
           }
         }
       ]
+    },
+    "assets/voltworks/blockstates/cupronickel_heating_coil.json": {
+      "variants": {
+        "": {
+          "model": "voltworks:block/cupronickel_heating_coil"
+        }
+      }
+    },
+    "assets/voltworks/blockstates/deepslate_nickel_ore.json": {
+      "variants": {
+        "": {
+          "model": "voltworks:block/deepslate_nickel_ore"
+        }
+      }
     },
     "assets/voltworks/blockstates/deepslate_tin_ore.json": {
       "variants": {
@@ -352,6 +380,20 @@
         }
       }
     },
+    "assets/voltworks/blockstates/mv_machine_casing.json": {
+      "variants": {
+        "": {
+          "model": "voltworks:block/mv_machine_casing"
+        }
+      }
+    },
+    "assets/voltworks/blockstates/nickel_ore.json": {
+      "variants": {
+        "": {
+          "model": "voltworks:block/nickel_ore"
+        }
+      }
+    },
     "assets/voltworks/blockstates/solid_fuel_generator.json": {
       "variants": {
         "facing=east,lit=false": {
@@ -388,6 +430,13 @@
         }
       }
     },
+    "assets/voltworks/blockstates/steel_block.json": {
+      "variants": {
+        "": {
+          "model": "voltworks:block/steel_block"
+        }
+      }
+    },
     "assets/voltworks/blockstates/tin_block.json": {
       "variants": {
         "": {
@@ -403,6 +452,12 @@
       }
     },
     "assets/voltworks/lang/en_us.json": {
+      "block.voltworks.advanced_circuit": "Advanced Circuit",
+      "block.voltworks.aluminum_block": "Block of Aluminum",
+      "block.voltworks.aluminum_dust": "Aluminum Dust",
+      "block.voltworks.aluminum_ingot": "Aluminum Ingot",
+      "block.voltworks.aluminum_ore": "Aluminum Ore",
+      "block.voltworks.aluminum_plate": "Aluminum Plate",
       "block.voltworks.basic_machine_casing": "Basic Machine Casing",
       "block.voltworks.batbox": "LV BatBox",
       "block.voltworks.batpack": "BatPack",
@@ -410,6 +465,9 @@
       "block.voltworks.bronze_dust": "Bronze Dust",
       "block.voltworks.bronze_ingot": "Bronze Ingot",
       "block.voltworks.bronze_plate": "Bronze Plate",
+      "block.voltworks.carbon_fiber": "Carbon Fiber",
+      "block.voltworks.carbon_mesh": "Carbon Mesh",
+      "block.voltworks.carbon_plate": "Carbon Plate",
       "block.voltworks.chainsaw": "Electric Chainsaw",
       "block.voltworks.coal_block": "Block of Coal",
       "block.voltworks.coal_dust": "Coal Dust",
@@ -417,6 +475,8 @@
       "block.voltworks.copper_cable": "Copper Cable (Uninsulated)",
       "block.voltworks.copper_dust": "Copper Dust",
       "block.voltworks.copper_plate": "Copper Plate",
+      "block.voltworks.cupronickel_heating_coil": "Cupronickel Heating Coil",
+      "block.voltworks.deepslate_nickel_ore": "Deepslate Nickel Ore",
       "block.voltworks.deepslate_tin_ore": "Deepslate Tin Ore",
       "block.voltworks.diamond_drill": "Diamond Drill",
       "block.voltworks.electric_furnace": "Electric Furnace",
@@ -427,25 +487,45 @@
       "block.voltworks.gelwood_log": "Gelwood Log",
       "block.voltworks.gelwood_sapling": "Gelwood Sapling",
       "block.voltworks.gold_dust": "Gold Dust",
+      "block.voltworks.gold_wire": "Gold Wire",
       "block.voltworks.insulated_cable": "Insulated Copper Cable",
+      "block.voltworks.invar_dust": "Invar Dust",
+      "block.voltworks.invar_ingot": "Invar Ingot",
+      "block.voltworks.invar_plate": "Invar Plate",
       "block.voltworks.iron_dust": "Iron Dust",
       "block.voltworks.iron_plate": "Iron Plate",
       "block.voltworks.macerator": "Macerator",
       "block.voltworks.mining_drill": "Mining Drill",
       "block.voltworks.multi_tool": "Electric Multi-Tool",
+      "block.voltworks.mv_machine_casing": "MV Machine Casing",
+      "block.voltworks.nickel_dust": "Nickel Dust",
+      "block.voltworks.nickel_ingot": "Nickel Ingot",
+      "block.voltworks.nickel_ore": "Nickel Ore",
+      "block.voltworks.nickel_plate": "Nickel Plate",
       "block.voltworks.ore_scanner": "Ore Scanner",
       "block.voltworks.overclocker_upgrade": "Overclocker Upgrade",
+      "block.voltworks.raw_aluminum": "Raw Aluminum",
+      "block.voltworks.raw_nickel": "Raw Nickel",
       "block.voltworks.raw_tin": "Raw Tin",
       "block.voltworks.re_battery": "RE-Battery",
       "block.voltworks.rubber": "Rubber",
       "block.voltworks.soft_mallet": "Soft Mallet",
       "block.voltworks.solid_fuel_generator": "Solid Fuel Generator",
+      "block.voltworks.steel_block": "Block of Steel",
+      "block.voltworks.steel_dust": "Steel Dust",
+      "block.voltworks.steel_ingot": "Steel Ingot",
+      "block.voltworks.steel_plate": "Steel Plate",
+      "block.voltworks.steel_turbine_rotor": "Steel Turbine Rotor",
       "block.voltworks.sticky_resin": "Sticky Resin",
       "block.voltworks.tin_block": "Block of Tin",
       "block.voltworks.tin_dust": "Tin Dust",
       "block.voltworks.tin_ingot": "Tin Ingot",
       "block.voltworks.tin_ore": "Tin Ore",
       "block.voltworks.tin_plate": "Tin Plate",
+      "block.voltworks.titanium_carbon_turbine_rotor": "Titanium-Carbon Turbine Rotor",
+      "block.voltworks.titanium_dust": "Titanium Dust",
+      "block.voltworks.titanium_ingot": "Titanium Ingot",
+      "block.voltworks.titanium_plate": "Titanium Plate",
       "block.voltworks.tree_tap": "Tree Tap",
       "block.voltworks.voltworks_manual": "VoltWorks Manual",
       "block.voltworks.wire_cutters": "Wire Cutters",
@@ -483,6 +563,12 @@
       "guide.voltworks.c6.t": "Tools and Upgrades",
       "guide.voltworks.title": "VoltWorks Manual",
       "guide.voltworks.toc": "Contents",
+      "item.voltworks.advanced_circuit": "Advanced Circuit",
+      "item.voltworks.aluminum_block": "Block of Aluminum",
+      "item.voltworks.aluminum_dust": "Aluminum Dust",
+      "item.voltworks.aluminum_ingot": "Aluminum Ingot",
+      "item.voltworks.aluminum_ore": "Aluminum Ore",
+      "item.voltworks.aluminum_plate": "Aluminum Plate",
       "item.voltworks.basic_machine_casing": "Basic Machine Casing",
       "item.voltworks.batbox": "LV BatBox",
       "item.voltworks.batpack": "BatPack",
@@ -490,6 +576,9 @@
       "item.voltworks.bronze_dust": "Bronze Dust",
       "item.voltworks.bronze_ingot": "Bronze Ingot",
       "item.voltworks.bronze_plate": "Bronze Plate",
+      "item.voltworks.carbon_fiber": "Carbon Fiber",
+      "item.voltworks.carbon_mesh": "Carbon Mesh",
+      "item.voltworks.carbon_plate": "Carbon Plate",
       "item.voltworks.chainsaw": "Electric Chainsaw",
       "item.voltworks.coal_block": "Block of Coal",
       "item.voltworks.coal_dust": "Coal Dust",
@@ -497,6 +586,8 @@
       "item.voltworks.copper_cable": "Copper Cable (Uninsulated)",
       "item.voltworks.copper_dust": "Copper Dust",
       "item.voltworks.copper_plate": "Copper Plate",
+      "item.voltworks.cupronickel_heating_coil": "Cupronickel Heating Coil",
+      "item.voltworks.deepslate_nickel_ore": "Deepslate Nickel Ore",
       "item.voltworks.deepslate_tin_ore": "Deepslate Tin Ore",
       "item.voltworks.diamond_drill": "Diamond Drill",
       "item.voltworks.electric_furnace": "Electric Furnace",
@@ -507,25 +598,45 @@
       "item.voltworks.gelwood_log": "Gelwood Log",
       "item.voltworks.gelwood_sapling": "Gelwood Sapling",
       "item.voltworks.gold_dust": "Gold Dust",
+      "item.voltworks.gold_wire": "Gold Wire",
       "item.voltworks.insulated_cable": "Insulated Copper Cable",
+      "item.voltworks.invar_dust": "Invar Dust",
+      "item.voltworks.invar_ingot": "Invar Ingot",
+      "item.voltworks.invar_plate": "Invar Plate",
       "item.voltworks.iron_dust": "Iron Dust",
       "item.voltworks.iron_plate": "Iron Plate",
       "item.voltworks.macerator": "Macerator",
       "item.voltworks.mining_drill": "Mining Drill",
       "item.voltworks.multi_tool": "Electric Multi-Tool",
+      "item.voltworks.mv_machine_casing": "MV Machine Casing",
+      "item.voltworks.nickel_dust": "Nickel Dust",
+      "item.voltworks.nickel_ingot": "Nickel Ingot",
+      "item.voltworks.nickel_ore": "Nickel Ore",
+      "item.voltworks.nickel_plate": "Nickel Plate",
       "item.voltworks.ore_scanner": "Ore Scanner",
       "item.voltworks.overclocker_upgrade": "Overclocker Upgrade",
+      "item.voltworks.raw_aluminum": "Raw Aluminum",
+      "item.voltworks.raw_nickel": "Raw Nickel",
       "item.voltworks.raw_tin": "Raw Tin",
       "item.voltworks.re_battery": "RE-Battery",
       "item.voltworks.rubber": "Rubber",
       "item.voltworks.soft_mallet": "Soft Mallet",
       "item.voltworks.solid_fuel_generator": "Solid Fuel Generator",
+      "item.voltworks.steel_block": "Block of Steel",
+      "item.voltworks.steel_dust": "Steel Dust",
+      "item.voltworks.steel_ingot": "Steel Ingot",
+      "item.voltworks.steel_plate": "Steel Plate",
+      "item.voltworks.steel_turbine_rotor": "Steel Turbine Rotor",
       "item.voltworks.sticky_resin": "Sticky Resin",
       "item.voltworks.tin_block": "Block of Tin",
       "item.voltworks.tin_dust": "Tin Dust",
       "item.voltworks.tin_ingot": "Tin Ingot",
       "item.voltworks.tin_ore": "Tin Ore",
       "item.voltworks.tin_plate": "Tin Plate",
+      "item.voltworks.titanium_carbon_turbine_rotor": "Titanium-Carbon Turbine Rotor",
+      "item.voltworks.titanium_dust": "Titanium Dust",
+      "item.voltworks.titanium_ingot": "Titanium Ingot",
+      "item.voltworks.titanium_plate": "Titanium Plate",
       "item.voltworks.tree_tap": "Tree Tap",
       "item.voltworks.voltworks_manual": "VoltWorks Manual",
       "item.voltworks.wire_cutters": "Wire Cutters",
@@ -564,6 +675,12 @@
       "tooltip.voltworks.vu": "Stored: %s / %s VU"
     },
     "assets/voltworks/lang/ru_ru.json": {
+      "block.voltworks.advanced_circuit": "Продвинутая схема",
+      "block.voltworks.aluminum_block": "Блок алюминия",
+      "block.voltworks.aluminum_dust": "Алюминиевая пыль",
+      "block.voltworks.aluminum_ingot": "Алюминиевый слиток",
+      "block.voltworks.aluminum_ore": "Алюминиевая руда",
+      "block.voltworks.aluminum_plate": "Алюминиевая пластина",
       "block.voltworks.basic_machine_casing": "Базовый корпус механизма",
       "block.voltworks.batbox": "LV BatBox",
       "block.voltworks.batpack": "BatPack",
@@ -571,6 +688,9 @@
       "block.voltworks.bronze_dust": "Бронзовая пыль",
       "block.voltworks.bronze_ingot": "Бронзовый слиток",
       "block.voltworks.bronze_plate": "Бронзовая пластина",
+      "block.voltworks.carbon_fiber": "Углеродное волокно",
+      "block.voltworks.carbon_mesh": "Углеродная сетка",
+      "block.voltworks.carbon_plate": "Углеродная пластина",
       "block.voltworks.chainsaw": "Электропила",
       "block.voltworks.coal_block": "Блок угля",
       "block.voltworks.coal_dust": "Угольная пыль",
@@ -578,6 +698,8 @@
       "block.voltworks.copper_cable": "Медный кабель (неизолированный)",
       "block.voltworks.copper_dust": "Медная пыль",
       "block.voltworks.copper_plate": "Медная пластина",
+      "block.voltworks.cupronickel_heating_coil": "Нагревательная спираль из купроникеля",
+      "block.voltworks.deepslate_nickel_ore": "Глубокосланцевая никелевая руда",
       "block.voltworks.deepslate_tin_ore": "Глубокосланцевая оловянная руда",
       "block.voltworks.diamond_drill": "Алмазный бур",
       "block.voltworks.electric_furnace": "Электропечь",
@@ -588,25 +710,45 @@
       "block.voltworks.gelwood_log": "Древесина гевеи",
       "block.voltworks.gelwood_sapling": "Саженец гевеи",
       "block.voltworks.gold_dust": "Золотая пыль",
+      "block.voltworks.gold_wire": "Золотая проволока",
       "block.voltworks.insulated_cable": "Изолированный медный кабель",
+      "block.voltworks.invar_dust": "Инварная пыль",
+      "block.voltworks.invar_ingot": "Инварный слиток",
+      "block.voltworks.invar_plate": "Инварная пластина",
       "block.voltworks.iron_dust": "Железная пыль",
       "block.voltworks.iron_plate": "Железная пластина",
       "block.voltworks.macerator": "Дробитель",
       "block.voltworks.mining_drill": "Шахтёрский бур",
       "block.voltworks.multi_tool": "Электро-мультитул",
+      "block.voltworks.mv_machine_casing": "MV корпус механизма",
+      "block.voltworks.nickel_dust": "Никелевая пыль",
+      "block.voltworks.nickel_ingot": "Никелевый слиток",
+      "block.voltworks.nickel_ore": "Никелевая руда",
+      "block.voltworks.nickel_plate": "Никелевая пластина",
       "block.voltworks.ore_scanner": "Сканер руд",
       "block.voltworks.overclocker_upgrade": "Ускоритель",
+      "block.voltworks.raw_aluminum": "Сырой алюминий",
+      "block.voltworks.raw_nickel": "Сырой никель",
       "block.voltworks.raw_tin": "Сырое олово",
       "block.voltworks.re_battery": "RE-Battery",
       "block.voltworks.rubber": "Резина",
       "block.voltworks.soft_mallet": "Киянка",
       "block.voltworks.solid_fuel_generator": "Генератор на твёрдом топливе",
+      "block.voltworks.steel_block": "Блок стали",
+      "block.voltworks.steel_dust": "Стальная пыль",
+      "block.voltworks.steel_ingot": "Стальной слиток",
+      "block.voltworks.steel_plate": "Стальная пластина",
+      "block.voltworks.steel_turbine_rotor": "Стальной ротор турбины",
       "block.voltworks.sticky_resin": "Липкая смола",
       "block.voltworks.tin_block": "Блок олова",
       "block.voltworks.tin_dust": "Оловянная пыль",
       "block.voltworks.tin_ingot": "Оловянный слиток",
       "block.voltworks.tin_ore": "Оловянная руда",
       "block.voltworks.tin_plate": "Оловянная пластина",
+      "block.voltworks.titanium_carbon_turbine_rotor": "Титан-углеродный ротор турбины",
+      "block.voltworks.titanium_dust": "Титановая пыль",
+      "block.voltworks.titanium_ingot": "Титановый слиток",
+      "block.voltworks.titanium_plate": "Титановая пластина",
       "block.voltworks.tree_tap": "Краник",
       "block.voltworks.voltworks_manual": "Руководство VoltWorks",
       "block.voltworks.wire_cutters": "Кусачки",
@@ -644,6 +786,12 @@
       "guide.voltworks.c6.t": "Инструменты и апгрейды",
       "guide.voltworks.title": "Руководство VoltWorks",
       "guide.voltworks.toc": "Содержание",
+      "item.voltworks.advanced_circuit": "Продвинутая схема",
+      "item.voltworks.aluminum_block": "Блок алюминия",
+      "item.voltworks.aluminum_dust": "Алюминиевая пыль",
+      "item.voltworks.aluminum_ingot": "Алюминиевый слиток",
+      "item.voltworks.aluminum_ore": "Алюминиевая руда",
+      "item.voltworks.aluminum_plate": "Алюминиевая пластина",
       "item.voltworks.basic_machine_casing": "Базовый корпус механизма",
       "item.voltworks.batbox": "LV BatBox",
       "item.voltworks.batpack": "BatPack",
@@ -651,6 +799,9 @@
       "item.voltworks.bronze_dust": "Бронзовая пыль",
       "item.voltworks.bronze_ingot": "Бронзовый слиток",
       "item.voltworks.bronze_plate": "Бронзовая пластина",
+      "item.voltworks.carbon_fiber": "Углеродное волокно",
+      "item.voltworks.carbon_mesh": "Углеродная сетка",
+      "item.voltworks.carbon_plate": "Углеродная пластина",
       "item.voltworks.chainsaw": "Электропила",
       "item.voltworks.coal_block": "Блок угля",
       "item.voltworks.coal_dust": "Угольная пыль",
@@ -658,6 +809,8 @@
       "item.voltworks.copper_cable": "Медный кабель (неизолированный)",
       "item.voltworks.copper_dust": "Медная пыль",
       "item.voltworks.copper_plate": "Медная пластина",
+      "item.voltworks.cupronickel_heating_coil": "Нагревательная спираль из купроникеля",
+      "item.voltworks.deepslate_nickel_ore": "Глубокосланцевая никелевая руда",
       "item.voltworks.deepslate_tin_ore": "Глубокосланцевая оловянная руда",
       "item.voltworks.diamond_drill": "Алмазный бур",
       "item.voltworks.electric_furnace": "Электропечь",
@@ -668,25 +821,45 @@
       "item.voltworks.gelwood_log": "Древесина гевеи",
       "item.voltworks.gelwood_sapling": "Саженец гевеи",
       "item.voltworks.gold_dust": "Золотая пыль",
+      "item.voltworks.gold_wire": "Золотая проволока",
       "item.voltworks.insulated_cable": "Изолированный медный кабель",
+      "item.voltworks.invar_dust": "Инварная пыль",
+      "item.voltworks.invar_ingot": "Инварный слиток",
+      "item.voltworks.invar_plate": "Инварная пластина",
       "item.voltworks.iron_dust": "Железная пыль",
       "item.voltworks.iron_plate": "Железная пластина",
       "item.voltworks.macerator": "Дробитель",
       "item.voltworks.mining_drill": "Шахтёрский бур",
       "item.voltworks.multi_tool": "Электро-мультитул",
+      "item.voltworks.mv_machine_casing": "MV корпус механизма",
+      "item.voltworks.nickel_dust": "Никелевая пыль",
+      "item.voltworks.nickel_ingot": "Никелевый слиток",
+      "item.voltworks.nickel_ore": "Никелевая руда",
+      "item.voltworks.nickel_plate": "Никелевая пластина",
       "item.voltworks.ore_scanner": "Сканер руд",
       "item.voltworks.overclocker_upgrade": "Ускоритель",
+      "item.voltworks.raw_aluminum": "Сырой алюминий",
+      "item.voltworks.raw_nickel": "Сырой никель",
       "item.voltworks.raw_tin": "Сырое олово",
       "item.voltworks.re_battery": "RE-Battery",
       "item.voltworks.rubber": "Резина",
       "item.voltworks.soft_mallet": "Киянка",
       "item.voltworks.solid_fuel_generator": "Генератор на твёрдом топливе",
+      "item.voltworks.steel_block": "Блок стали",
+      "item.voltworks.steel_dust": "Стальная пыль",
+      "item.voltworks.steel_ingot": "Стальной слиток",
+      "item.voltworks.steel_plate": "Стальная пластина",
+      "item.voltworks.steel_turbine_rotor": "Стальной ротор турбины",
       "item.voltworks.sticky_resin": "Липкая смола",
       "item.voltworks.tin_block": "Блок олова",
       "item.voltworks.tin_dust": "Оловянная пыль",
       "item.voltworks.tin_ingot": "Оловянный слиток",
       "item.voltworks.tin_ore": "Оловянная руда",
       "item.voltworks.tin_plate": "Оловянная пластина",
+      "item.voltworks.titanium_carbon_turbine_rotor": "Титан-углеродный ротор турбины",
+      "item.voltworks.titanium_dust": "Титановая пыль",
+      "item.voltworks.titanium_ingot": "Титановый слиток",
+      "item.voltworks.titanium_plate": "Титановая пластина",
       "item.voltworks.tree_tap": "Краник",
       "item.voltworks.voltworks_manual": "Руководство VoltWorks",
       "item.voltworks.wire_cutters": "Кусачки",
@@ -723,6 +896,18 @@
       "tooltip.voltworks.upgrade_energy": "+10 000 VU к буферу",
       "tooltip.voltworks.upgrade_overclocker": "+25% скорости, +40% расхода VU за модуль",
       "tooltip.voltworks.vu": "Заряд: %s / %s VU"
+    },
+    "assets/voltworks/models/block/aluminum_block.json": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "voltworks:block/aluminum_block"
+      }
+    },
+    "assets/voltworks/models/block/aluminum_ore.json": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "voltworks:block/aluminum_ore"
+      }
     },
     "assets/voltworks/models/block/basic_machine_casing.json": {
       "parent": "minecraft:block/cube_all",
@@ -1067,6 +1252,18 @@
       ],
       "textures": {
         "wire": "voltworks:block/copper_cable"
+      }
+    },
+    "assets/voltworks/models/block/cupronickel_heating_coil.json": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "voltworks:block/cupronickel_heating_coil"
+      }
+    },
+    "assets/voltworks/models/block/deepslate_nickel_ore.json": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "voltworks:block/deepslate_nickel_ore"
       }
     },
     "assets/voltworks/models/block/deepslate_tin_ore.json": {
@@ -1445,6 +1642,18 @@
         "west": "voltworks:block/machine_side"
       }
     },
+    "assets/voltworks/models/block/mv_machine_casing.json": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "voltworks:block/mv_machine_casing"
+      }
+    },
+    "assets/voltworks/models/block/nickel_ore.json": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "voltworks:block/nickel_ore"
+      }
+    },
     "assets/voltworks/models/block/solid_fuel_generator_front_off.json": {
       "parent": "minecraft:block/cube",
       "textures": {
@@ -1469,6 +1678,12 @@
         "west": "voltworks:block/machine_side"
       }
     },
+    "assets/voltworks/models/block/steel_block.json": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "voltworks:block/steel_block"
+      }
+    },
     "assets/voltworks/models/block/tin_block.json": {
       "parent": "minecraft:block/cube_all",
       "textures": {
@@ -1479,6 +1694,38 @@
       "parent": "minecraft:block/cube_all",
       "textures": {
         "all": "voltworks:block/tin_ore"
+      }
+    },
+    "assets/voltworks/models/item/advanced_circuit.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/advanced_circuit"
+      }
+    },
+    "assets/voltworks/models/item/aluminum_block.json": {
+      "parent": "voltworks:block/aluminum_block",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/aluminum_dust.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/aluminum_dust"
+      }
+    },
+    "assets/voltworks/models/item/aluminum_ingot.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/aluminum_ingot"
+      }
+    },
+    "assets/voltworks/models/item/aluminum_ore.json": {
+      "parent": "voltworks:block/aluminum_ore",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/aluminum_plate.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/aluminum_plate"
       }
     },
     "assets/voltworks/models/item/basic_machine_casing.json": {
@@ -1517,6 +1764,24 @@
         "layer0": "voltworks:item/bronze_plate"
       }
     },
+    "assets/voltworks/models/item/carbon_fiber.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/carbon_fiber"
+      }
+    },
+    "assets/voltworks/models/item/carbon_mesh.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/carbon_mesh"
+      }
+    },
+    "assets/voltworks/models/item/carbon_plate.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/carbon_plate"
+      }
+    },
     "assets/voltworks/models/item/chainsaw.json": {
       "parent": "minecraft:item/generated",
       "textures": {
@@ -1552,6 +1817,14 @@
       "textures": {
         "layer0": "voltworks:item/copper_plate"
       }
+    },
+    "assets/voltworks/models/item/cupronickel_heating_coil.json": {
+      "parent": "voltworks:block/cupronickel_heating_coil",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/deepslate_nickel_ore.json": {
+      "parent": "voltworks:block/deepslate_nickel_ore",
+      "textures": {}
     },
     "assets/voltworks/models/item/deepslate_tin_ore.json": {
       "parent": "voltworks:block/deepslate_tin_ore",
@@ -1603,9 +1876,33 @@
         "layer0": "voltworks:item/gold_dust"
       }
     },
+    "assets/voltworks/models/item/gold_wire.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/gold_wire"
+      }
+    },
     "assets/voltworks/models/item/insulated_cable.json": {
       "parent": "voltworks:block/insulated_cable",
       "textures": {}
+    },
+    "assets/voltworks/models/item/invar_dust.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/invar_dust"
+      }
+    },
+    "assets/voltworks/models/item/invar_ingot.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/invar_ingot"
+      }
+    },
+    "assets/voltworks/models/item/invar_plate.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/invar_plate"
+      }
     },
     "assets/voltworks/models/item/iron_dust.json": {
       "parent": "minecraft:item/generated",
@@ -1635,6 +1932,32 @@
         "layer0": "voltworks:item/multi_tool"
       }
     },
+    "assets/voltworks/models/item/mv_machine_casing.json": {
+      "parent": "voltworks:block/mv_machine_casing",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/nickel_dust.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/nickel_dust"
+      }
+    },
+    "assets/voltworks/models/item/nickel_ingot.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/nickel_ingot"
+      }
+    },
+    "assets/voltworks/models/item/nickel_ore.json": {
+      "parent": "voltworks:block/nickel_ore",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/nickel_plate.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/nickel_plate"
+      }
+    },
     "assets/voltworks/models/item/ore_scanner.json": {
       "parent": "minecraft:item/generated",
       "textures": {
@@ -1645,6 +1968,18 @@
       "parent": "minecraft:item/generated",
       "textures": {
         "layer0": "voltworks:item/overclocker_upgrade"
+      }
+    },
+    "assets/voltworks/models/item/raw_aluminum.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/raw_aluminum"
+      }
+    },
+    "assets/voltworks/models/item/raw_nickel.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/raw_nickel"
       }
     },
     "assets/voltworks/models/item/raw_tin.json": {
@@ -1674,6 +2009,34 @@
     "assets/voltworks/models/item/solid_fuel_generator.json": {
       "parent": "voltworks:block/solid_fuel_generator_front_off",
       "textures": {}
+    },
+    "assets/voltworks/models/item/steel_block.json": {
+      "parent": "voltworks:block/steel_block",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/steel_dust.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/steel_dust"
+      }
+    },
+    "assets/voltworks/models/item/steel_ingot.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/steel_ingot"
+      }
+    },
+    "assets/voltworks/models/item/steel_plate.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/steel_plate"
+      }
+    },
+    "assets/voltworks/models/item/steel_turbine_rotor.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/steel_turbine_rotor"
+      }
     },
     "assets/voltworks/models/item/sticky_resin.json": {
       "parent": "minecraft:item/generated",
@@ -1707,6 +2070,30 @@
         "layer0": "voltworks:item/tin_plate"
       }
     },
+    "assets/voltworks/models/item/titanium_carbon_turbine_rotor.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/titanium_carbon_turbine_rotor"
+      }
+    },
+    "assets/voltworks/models/item/titanium_dust.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/titanium_dust"
+      }
+    },
+    "assets/voltworks/models/item/titanium_ingot.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/titanium_ingot"
+      }
+    },
+    "assets/voltworks/models/item/titanium_plate.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/titanium_plate"
+      }
+    },
     "assets/voltworks/models/item/tree_tap.json": {
       "parent": "minecraft:item/generated",
       "textures": {
@@ -1731,6 +2118,19 @@
         "layer0": "voltworks:item/wrench"
       }
     },
+    "data/forge/tags/blocks/ores/aluminum.json": {
+      "replace": false,
+      "values": [
+        "voltworks:aluminum_ore"
+      ]
+    },
+    "data/forge/tags/blocks/ores/nickel.json": {
+      "replace": false,
+      "values": [
+        "voltworks:nickel_ore",
+        "voltworks:deepslate_nickel_ore"
+      ]
+    },
     "data/forge/tags/blocks/ores/tin.json": {
       "replace": false,
       "values": [
@@ -1743,6 +2143,12 @@
       "values": [
         "voltworks:copper_cable",
         "voltworks:insulated_cable"
+      ]
+    },
+    "data/forge/tags/items/dusts/aluminum.json": {
+      "replace": false,
+      "values": [
+        "voltworks:aluminum_dust"
       ]
     },
     "data/forge/tags/items/dusts/bronze.json": {
@@ -1769,10 +2175,28 @@
         "voltworks:gold_dust"
       ]
     },
+    "data/forge/tags/items/dusts/invar.json": {
+      "replace": false,
+      "values": [
+        "voltworks:invar_dust"
+      ]
+    },
     "data/forge/tags/items/dusts/iron.json": {
       "replace": false,
       "values": [
         "voltworks:iron_dust"
+      ]
+    },
+    "data/forge/tags/items/dusts/nickel.json": {
+      "replace": false,
+      "values": [
+        "voltworks:nickel_dust"
+      ]
+    },
+    "data/forge/tags/items/dusts/steel.json": {
+      "replace": false,
+      "values": [
+        "voltworks:steel_dust"
       ]
     },
     "data/forge/tags/items/dusts/tin.json": {
@@ -1781,10 +2205,40 @@
         "voltworks:tin_dust"
       ]
     },
+    "data/forge/tags/items/dusts/titanium.json": {
+      "replace": false,
+      "values": [
+        "voltworks:titanium_dust"
+      ]
+    },
+    "data/forge/tags/items/ingots/aluminum.json": {
+      "replace": false,
+      "values": [
+        "voltworks:aluminum_ingot"
+      ]
+    },
     "data/forge/tags/items/ingots/bronze.json": {
       "replace": false,
       "values": [
         "voltworks:bronze_ingot"
+      ]
+    },
+    "data/forge/tags/items/ingots/invar.json": {
+      "replace": false,
+      "values": [
+        "voltworks:invar_ingot"
+      ]
+    },
+    "data/forge/tags/items/ingots/nickel.json": {
+      "replace": false,
+      "values": [
+        "voltworks:nickel_ingot"
+      ]
+    },
+    "data/forge/tags/items/ingots/steel.json": {
+      "replace": false,
+      "values": [
+        "voltworks:steel_ingot"
       ]
     },
     "data/forge/tags/items/ingots/tin.json": {
@@ -1793,11 +2247,36 @@
         "voltworks:tin_ingot"
       ]
     },
+    "data/forge/tags/items/ingots/titanium.json": {
+      "replace": false,
+      "values": [
+        "voltworks:titanium_ingot"
+      ]
+    },
+    "data/forge/tags/items/ores/aluminum.json": {
+      "replace": false,
+      "values": [
+        "voltworks:aluminum_ore"
+      ]
+    },
+    "data/forge/tags/items/ores/nickel.json": {
+      "replace": false,
+      "values": [
+        "voltworks:nickel_ore",
+        "voltworks:deepslate_nickel_ore"
+      ]
+    },
     "data/forge/tags/items/ores/tin.json": {
       "replace": false,
       "values": [
         "voltworks:tin_ore",
         "voltworks:deepslate_tin_ore"
+      ]
+    },
+    "data/forge/tags/items/plates/aluminum.json": {
+      "replace": false,
+      "values": [
+        "voltworks:aluminum_plate"
       ]
     },
     "data/forge/tags/items/plates/bronze.json": {
@@ -1812,16 +2291,52 @@
         "voltworks:copper_plate"
       ]
     },
+    "data/forge/tags/items/plates/invar.json": {
+      "replace": false,
+      "values": [
+        "voltworks:invar_plate"
+      ]
+    },
     "data/forge/tags/items/plates/iron.json": {
       "replace": false,
       "values": [
         "voltworks:iron_plate"
       ]
     },
+    "data/forge/tags/items/plates/nickel.json": {
+      "replace": false,
+      "values": [
+        "voltworks:nickel_plate"
+      ]
+    },
+    "data/forge/tags/items/plates/steel.json": {
+      "replace": false,
+      "values": [
+        "voltworks:steel_plate"
+      ]
+    },
     "data/forge/tags/items/plates/tin.json": {
       "replace": false,
       "values": [
         "voltworks:tin_plate"
+      ]
+    },
+    "data/forge/tags/items/plates/titanium.json": {
+      "replace": false,
+      "values": [
+        "voltworks:titanium_plate"
+      ]
+    },
+    "data/forge/tags/items/raw_materials/aluminum.json": {
+      "replace": false,
+      "values": [
+        "voltworks:raw_aluminum"
+      ]
+    },
+    "data/forge/tags/items/raw_materials/nickel.json": {
+      "replace": false,
+      "values": [
+        "voltworks:raw_nickel"
       ]
     },
     "data/forge/tags/items/raw_materials/tin.json": {
@@ -1836,10 +2351,22 @@
         "voltworks:rubber"
       ]
     },
+    "data/forge/worldgen/biome_modifiers/add_aluminum_ore.json": {
+      "biomes": "#forge:is_overworld",
+      "features": "voltworks:aluminum_ore",
+      "step": "underground_ores",
+      "type": "forge:add_features"
+    },
     "data/forge/worldgen/biome_modifiers/add_gelwood_tree.json": {
       "biomes": "#forge:is_overworld",
       "features": "voltworks:gelwood_tree",
       "step": "vegetal_decoration",
+      "type": "forge:add_features"
+    },
+    "data/forge/worldgen/biome_modifiers/add_nickel_ore.json": {
+      "biomes": "#forge:is_overworld",
+      "features": "voltworks:nickel_ore",
+      "step": "underground_ores",
       "type": "forge:add_features"
     },
     "data/forge/worldgen/biome_modifiers/add_tin_ore.json": {
@@ -1847,6 +2374,44 @@
       "features": "voltworks:tin_ore",
       "step": "underground_ores",
       "type": "forge:add_features"
+    },
+    "data/voltworks/loot_tables/blocks/aluminum_block.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:aluminum_block",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/aluminum_ore.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:raw_aluminum",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
     },
     "data/voltworks/loot_tables/blocks/basic_machine_casing.json": {
       "pools": [
@@ -1954,6 +2519,44 @@
           "entries": [
             {
               "name": "voltworks:copper_cable",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/cupronickel_heating_coil.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:cupronickel_heating_coil",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/deepslate_nickel_ore.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:raw_nickel",
               "type": "minecraft:item"
             }
           ],
@@ -2114,6 +2717,44 @@
       ],
       "type": "minecraft:block"
     },
+    "data/voltworks/loot_tables/blocks/mv_machine_casing.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:mv_machine_casing",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/nickel_ore.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:raw_nickel",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
     "data/voltworks/loot_tables/blocks/solid_fuel_generator.json": {
       "pools": [
         {
@@ -2125,6 +2766,25 @@
           "entries": [
             {
               "name": "voltworks:basic_machine_casing",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/steel_block.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:steel_block",
               "type": "minecraft:item"
             }
           ],
@@ -2170,6 +2830,56 @@
         }
       ],
       "type": "minecraft:block"
+    },
+    "data/voltworks/recipes/advanced_circuit.json": {
+      "ingredients": [
+        {
+          "item": "voltworks:copper_cable"
+        },
+        {
+          "item": "minecraft:redstone"
+        },
+        {
+          "item": "minecraft:glowstone_dust"
+        },
+        {
+          "item": "minecraft:lapis_lazuli"
+        },
+        {
+          "item": "voltworks:steel_plate"
+        }
+      ],
+      "result": {
+        "item": "voltworks:advanced_circuit"
+      },
+      "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/aluminum_block.json": {
+      "key": {
+        "I": {
+          "item": "voltworks:aluminum_ingot"
+        }
+      },
+      "pattern": [
+        "III",
+        "III",
+        "III"
+      ],
+      "result": {
+        "item": "voltworks:aluminum_block"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/aluminum_plate.json": {
+      "ingredients": [
+        {
+          "item": "voltworks:aluminum_ingot"
+        }
+      ],
+      "result": {
+        "item": "voltworks:aluminum_plate"
+      },
+      "type": "minecraft:crafting_shapeless"
     },
     "data/voltworks/recipes/basic_machine_casing.json": {
       "key": {
@@ -2234,6 +2944,21 @@
       },
       "type": "minecraft:crafting_shaped"
     },
+    "data/voltworks/recipes/blast_furnace/iron_and_coal_dust_to_steel.json": {
+      "energy": 64,
+      "input": {
+        "item": "minecraft:iron_ingot"
+      },
+      "input2": {
+        "tag": "forge:dusts/coal"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:steel_ingot"
+      },
+      "time": 6000,
+      "type": "voltworks:blast_furnace"
+    },
     "data/voltworks/recipes/bronze_ingot.json": {
       "ingredients": [
         {
@@ -2259,6 +2984,21 @@
         "item": "voltworks:bronze_plate"
       },
       "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/carbon_mesh.json": {
+      "key": {
+        "F": {
+          "item": "voltworks:carbon_fiber"
+        }
+      },
+      "pattern": [
+        "FF",
+        "FF"
+      ],
+      "result": {
+        "item": "voltworks:carbon_mesh"
+      },
+      "type": "minecraft:crafting_shaped"
     },
     "data/voltworks/recipes/chainsaw.json": {
       "key": {
@@ -2309,6 +3049,42 @@
         "item": "voltworks:compressor"
       },
       "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/compressor/carbon_mesh_to_carbon_plate.json": {
+      "energy": 16,
+      "input": {
+        "item": "voltworks:carbon_mesh"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:carbon_plate"
+      },
+      "time": 240,
+      "type": "voltworks:compressor"
+    },
+    "data/voltworks/recipes/compressor/coal_dust_to_carbon_fiber.json": {
+      "energy": 12,
+      "input": {
+        "item": "voltworks:coal_dust"
+      },
+      "input_count": 2,
+      "result": {
+        "item": "voltworks:carbon_fiber"
+      },
+      "time": 200,
+      "type": "voltworks:compressor"
+    },
+    "data/voltworks/recipes/compressor/four_aluminum_dust_to_aluminum_block.json": {
+      "energy": 12,
+      "input": {
+        "item": "voltworks:aluminum_dust"
+      },
+      "input_count": 4,
+      "result": {
+        "item": "voltworks:aluminum_block"
+      },
+      "time": 160,
+      "type": "voltworks:compressor"
     },
     "data/voltworks/recipes/compressor/four_bronze_dust_to_bronze_block.json": {
       "energy": 12,
@@ -2370,6 +3146,18 @@
       "time": 160,
       "type": "voltworks:compressor"
     },
+    "data/voltworks/recipes/compressor/four_steel_dust_to_steel_block.json": {
+      "energy": 12,
+      "input": {
+        "item": "voltworks:steel_dust"
+      },
+      "input_count": 4,
+      "result": {
+        "item": "voltworks:steel_block"
+      },
+      "time": 160,
+      "type": "voltworks:compressor"
+    },
     "data/voltworks/recipes/compressor/four_tin_dust_to_tin_block.json": {
       "energy": 12,
       "input": {
@@ -2406,6 +3194,18 @@
       "time": 120,
       "type": "voltworks:compressor"
     },
+    "data/voltworks/recipes/compressor/voltworks_aluminum_ingot_to_aluminum_plate.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:aluminum_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:aluminum_plate"
+      },
+      "time": 120,
+      "type": "voltworks:compressor"
+    },
     "data/voltworks/recipes/compressor/voltworks_bronze_ingot_to_bronze_plate.json": {
       "energy": 8,
       "input": {
@@ -2418,6 +3218,42 @@
       "time": 120,
       "type": "voltworks:compressor"
     },
+    "data/voltworks/recipes/compressor/voltworks_invar_ingot_to_invar_plate.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:invar_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:invar_plate"
+      },
+      "time": 120,
+      "type": "voltworks:compressor"
+    },
+    "data/voltworks/recipes/compressor/voltworks_nickel_ingot_to_nickel_plate.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:nickel_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:nickel_plate"
+      },
+      "time": 120,
+      "type": "voltworks:compressor"
+    },
+    "data/voltworks/recipes/compressor/voltworks_steel_ingot_to_steel_plate.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:steel_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:steel_plate"
+      },
+      "time": 120,
+      "type": "voltworks:compressor"
+    },
     "data/voltworks/recipes/compressor/voltworks_tin_ingot_to_tin_plate.json": {
       "energy": 8,
       "input": {
@@ -2426,6 +3262,18 @@
       "input_count": 1,
       "result": {
         "item": "voltworks:tin_plate"
+      },
+      "time": 120,
+      "type": "voltworks:compressor"
+    },
+    "data/voltworks/recipes/compressor/voltworks_titanium_ingot_to_titanium_plate.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:titanium_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:titanium_plate"
       },
       "time": 120,
       "type": "voltworks:compressor"
@@ -2453,6 +3301,21 @@
       ],
       "result": {
         "item": "voltworks:copper_plate"
+      },
+      "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/cupronickel_heating_coil.json": {
+      "ingredients": [
+        {
+          "item": "minecraft:copper_ingot"
+        },
+        {
+          "item": "voltworks:nickel_ingot"
+        }
+      ],
+      "result": {
+        "count": 2,
+        "item": "voltworks:cupronickel_heating_coil"
       },
       "type": "minecraft:crafting_shapeless"
     },
@@ -2589,6 +3452,18 @@
       "time": 120,
       "type": "voltworks:extractor"
     },
+    "data/voltworks/recipes/gold_wire.json": {
+      "ingredients": [
+        {
+          "item": "minecraft:gold_ingot"
+        }
+      ],
+      "result": {
+        "count": 2,
+        "item": "voltworks:gold_wire"
+      },
+      "type": "minecraft:crafting_shapeless"
+    },
     "data/voltworks/recipes/insulated_cable.json": {
       "ingredients": [
         {
@@ -2601,6 +3476,34 @@
       "result": {
         "count": 2,
         "item": "voltworks:insulated_cable"
+      },
+      "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/invar_dust.json": {
+      "ingredients": [
+        {
+          "item": "voltworks:iron_dust"
+        },
+        {
+          "item": "voltworks:iron_dust"
+        },
+        {
+          "item": "voltworks:nickel_dust"
+        }
+      ],
+      "result": {
+        "item": "voltworks:invar_dust"
+      },
+      "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/invar_plate.json": {
+      "ingredients": [
+        {
+          "item": "voltworks:invar_ingot"
+        }
+      ],
+      "result": {
+        "item": "voltworks:invar_plate"
       },
       "type": "minecraft:crafting_shapeless"
     },
@@ -2805,6 +3708,31 @@
       "time": 160,
       "type": "voltworks:macerator"
     },
+    "data/voltworks/recipes/macerator/voltworks_aluminum_ingot_to_aluminum_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:aluminum_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:aluminum_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/voltworks_aluminum_ore_to_aluminum_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:aluminum_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 2,
+        "item": "voltworks:aluminum_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
     "data/voltworks/recipes/macerator/voltworks_bronze_ingot_to_bronze_dust.json": {
       "energy": 4,
       "input": {
@@ -2815,6 +3743,19 @@
         "item": "voltworks:bronze_dust"
       },
       "time": 100,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/voltworks_deepslate_nickel_ore_to_nickel_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:deepslate_nickel_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 2,
+        "item": "voltworks:nickel_dust"
+      },
+      "time": 160,
       "type": "voltworks:macerator"
     },
     "data/voltworks/recipes/macerator/voltworks_deepslate_tin_ore_to_tin_dust.json": {
@@ -2830,6 +3771,69 @@
       "time": 160,
       "type": "voltworks:macerator"
     },
+    "data/voltworks/recipes/macerator/voltworks_invar_ingot_to_invar_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:invar_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:invar_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/voltworks_nickel_ingot_to_nickel_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:nickel_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:nickel_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/voltworks_nickel_ore_to_nickel_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:nickel_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 2,
+        "item": "voltworks:nickel_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/voltworks_raw_aluminum_to_aluminum_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:raw_aluminum"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 2,
+        "item": "voltworks:aluminum_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/voltworks_raw_nickel_to_nickel_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:raw_nickel"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 2,
+        "item": "voltworks:nickel_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
     "data/voltworks/recipes/macerator/voltworks_raw_tin_to_tin_dust.json": {
       "energy": 8,
       "input": {
@@ -2839,6 +3843,18 @@
       "result": {
         "count": 2,
         "item": "voltworks:tin_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/voltworks_steel_ingot_to_steel_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:steel_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:steel_dust"
       },
       "time": 160,
       "type": "voltworks:macerator"
@@ -2864,6 +3880,18 @@
       "result": {
         "count": 2,
         "item": "voltworks:tin_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/voltworks_titanium_ingot_to_titanium_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:titanium_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:titanium_dust"
       },
       "time": 160,
       "type": "voltworks:macerator"
@@ -2932,6 +3960,33 @@
       ],
       "result": {
         "item": "voltworks:multi_tool"
+      },
+      "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/mv_machine_casing.json": {
+      "key": {
+        "P": {
+          "item": "voltworks:steel_plate"
+        }
+      },
+      "pattern": [
+        "PPP",
+        "P P",
+        "PPP"
+      ],
+      "result": {
+        "item": "voltworks:mv_machine_casing"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/nickel_plate.json": {
+      "ingredients": [
+        {
+          "item": "voltworks:nickel_ingot"
+        }
+      ],
+      "result": {
+        "item": "voltworks:nickel_plate"
       },
       "type": "minecraft:crafting_shapeless"
     },
@@ -3042,6 +4097,52 @@
       },
       "type": "minecraft:crafting_shaped"
     },
+    "data/voltworks/recipes/steel_block.json": {
+      "key": {
+        "I": {
+          "item": "voltworks:steel_ingot"
+        }
+      },
+      "pattern": [
+        "III",
+        "III",
+        "III"
+      ],
+      "result": {
+        "item": "voltworks:steel_block"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/steel_plate.json": {
+      "ingredients": [
+        {
+          "item": "voltworks:steel_ingot"
+        }
+      ],
+      "result": {
+        "item": "voltworks:steel_plate"
+      },
+      "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/steel_turbine_rotor.json": {
+      "key": {
+        "P": {
+          "item": "voltworks:steel_plate"
+        },
+        "S": {
+          "item": "voltworks:steel_ingot"
+        }
+      },
+      "pattern": [
+        "P P",
+        "S S",
+        "P P"
+      ],
+      "result": {
+        "item": "voltworks:steel_turbine_rotor"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
     "data/voltworks/recipes/tin_plate.json": {
       "ingredients": [
         {
@@ -3050,6 +4151,39 @@
       ],
       "result": {
         "item": "voltworks:tin_plate"
+      },
+      "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/titanium_carbon_turbine_rotor.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:carbon_plate"
+        },
+        "M": {
+          "item": "voltworks:carbon_mesh"
+        },
+        "T": {
+          "item": "voltworks:titanium_plate"
+        }
+      },
+      "pattern": [
+        "TCT",
+        "M M",
+        "TCT"
+      ],
+      "result": {
+        "item": "voltworks:titanium_carbon_turbine_rotor"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/titanium_plate.json": {
+      "ingredients": [
+        {
+          "item": "voltworks:titanium_ingot"
+        }
+      ],
+      "result": {
+        "item": "voltworks:titanium_plate"
       },
       "type": "minecraft:crafting_shapeless"
     },
@@ -3075,6 +4209,28 @@
       },
       "type": "minecraft:crafting_shaped"
     },
+    "data/voltworks/recipes/voltworks_aluminum_ingot_from_aluminum_dust.json": {
+      "cookingtime": 200,
+      "experience": 0.2,
+      "ingredient": {
+        "item": "voltworks:aluminum_dust"
+      },
+      "result": {
+        "item": "voltworks:aluminum_ingot"
+      },
+      "type": "minecraft:smelting"
+    },
+    "data/voltworks/recipes/voltworks_aluminum_ingot_from_raw_aluminum.json": {
+      "cookingtime": 200,
+      "experience": 0.2,
+      "ingredient": {
+        "item": "voltworks:raw_aluminum"
+      },
+      "result": {
+        "item": "voltworks:aluminum_ingot"
+      },
+      "type": "minecraft:smelting"
+    },
     "data/voltworks/recipes/voltworks_bronze_ingot_from_bronze_dust.json": {
       "cookingtime": 200,
       "experience": 0.2,
@@ -3083,6 +4239,17 @@
       },
       "result": {
         "item": "voltworks:bronze_ingot"
+      },
+      "type": "minecraft:smelting"
+    },
+    "data/voltworks/recipes/voltworks_invar_ingot_from_invar_dust.json": {
+      "cookingtime": 200,
+      "experience": 0.2,
+      "ingredient": {
+        "item": "voltworks:invar_dust"
+      },
+      "result": {
+        "item": "voltworks:invar_ingot"
       },
       "type": "minecraft:smelting"
     },
@@ -3099,6 +4266,39 @@
         "item": "voltworks:voltworks_manual"
       },
       "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/voltworks_nickel_ingot_from_nickel_dust.json": {
+      "cookingtime": 200,
+      "experience": 0.2,
+      "ingredient": {
+        "item": "voltworks:nickel_dust"
+      },
+      "result": {
+        "item": "voltworks:nickel_ingot"
+      },
+      "type": "minecraft:smelting"
+    },
+    "data/voltworks/recipes/voltworks_nickel_ingot_from_raw_nickel.json": {
+      "cookingtime": 200,
+      "experience": 0.2,
+      "ingredient": {
+        "item": "voltworks:raw_nickel"
+      },
+      "result": {
+        "item": "voltworks:nickel_ingot"
+      },
+      "type": "minecraft:smelting"
+    },
+    "data/voltworks/recipes/voltworks_steel_ingot_from_steel_dust.json": {
+      "cookingtime": 200,
+      "experience": 0.2,
+      "ingredient": {
+        "item": "voltworks:steel_dust"
+      },
+      "result": {
+        "item": "voltworks:steel_ingot"
+      },
+      "type": "minecraft:smelting"
     },
     "data/voltworks/recipes/voltworks_tin_ingot_from_deepslate_tin_ore.json": {
       "cookingtime": 200,
@@ -3130,6 +4330,17 @@
       },
       "result": {
         "item": "voltworks:tin_ingot"
+      },
+      "type": "minecraft:smelting"
+    },
+    "data/voltworks/recipes/voltworks_titanium_ingot_from_titanium_dust.json": {
+      "cookingtime": 200,
+      "experience": 0.2,
+      "ingredient": {
+        "item": "voltworks:titanium_dust"
+      },
+      "result": {
+        "item": "voltworks:titanium_ingot"
       },
       "type": "minecraft:smelting"
     },
@@ -3174,9 +4385,54 @@
       },
       "type": "minecraft:crafting_shaped"
     },
+    "data/voltworks/worldgen/configured_feature/aluminum_ore.json": {
+      "config": {
+        "discard_chance_on_air_exposure": 0.0,
+        "size": 8,
+        "targets": [
+          {
+            "state": {
+              "Name": "voltworks:aluminum_ore"
+            },
+            "target": {
+              "block": "minecraft:stone",
+              "predicate_type": "minecraft:block_match"
+            }
+          }
+        ]
+      },
+      "type": "minecraft:ore"
+    },
     "data/voltworks/worldgen/configured_feature/gelwood_tree.json": {
       "config": {},
       "type": "voltworks:gelwood_tree"
+    },
+    "data/voltworks/worldgen/configured_feature/nickel_ore.json": {
+      "config": {
+        "discard_chance_on_air_exposure": 0.0,
+        "size": 6,
+        "targets": [
+          {
+            "state": {
+              "Name": "voltworks:nickel_ore"
+            },
+            "target": {
+              "block": "minecraft:stone",
+              "predicate_type": "minecraft:block_match"
+            }
+          },
+          {
+            "state": {
+              "Name": "voltworks:deepslate_nickel_ore"
+            },
+            "target": {
+              "block": "minecraft:deepslate",
+              "predicate_type": "minecraft:block_match"
+            }
+          }
+        ]
+      },
+      "type": "minecraft:ore"
     },
     "data/voltworks/worldgen/configured_feature/tin_ore.json": {
       "config": {
@@ -3205,6 +4461,33 @@
       },
       "type": "minecraft:ore"
     },
+    "data/voltworks/worldgen/placed_feature/aluminum_ore.json": {
+      "feature": "voltworks:aluminum_ore",
+      "placement": [
+        {
+          "count": 8,
+          "type": "minecraft:count"
+        },
+        {
+          "type": "minecraft:in_square"
+        },
+        {
+          "height": {
+            "max_inclusive": {
+              "above_bottom": 160
+            },
+            "min_inclusive": {
+              "above_bottom": 104
+            },
+            "type": "minecraft:trapezoid"
+          },
+          "type": "minecraft:height_range"
+        },
+        {
+          "type": "minecraft:biome"
+        }
+      ]
+    },
     "data/voltworks/worldgen/placed_feature/gelwood_tree.json": {
       "feature": "voltworks:gelwood_tree",
       "placement": [
@@ -3218,6 +4501,33 @@
         {
           "heightmap": "MOTION_BLOCKING",
           "type": "minecraft:heightmap"
+        },
+        {
+          "type": "minecraft:biome"
+        }
+      ]
+    },
+    "data/voltworks/worldgen/placed_feature/nickel_ore.json": {
+      "feature": "voltworks:nickel_ore",
+      "placement": [
+        {
+          "count": 4,
+          "type": "minecraft:count"
+        },
+        {
+          "type": "minecraft:in_square"
+        },
+        {
+          "height": {
+            "max_inclusive": {
+              "above_bottom": 40
+            },
+            "min_inclusive": {
+              "above_bottom": 8
+            },
+            "type": "minecraft:trapezoid"
+          },
+          "type": "minecraft:height_range"
         },
         {
           "type": "minecraft:biome"

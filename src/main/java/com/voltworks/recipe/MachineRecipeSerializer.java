@@ -22,27 +22,33 @@ public final class MachineRecipeSerializer implements RecipeSerializer<MachineRe
     @Override
     public MachineRecipe fromJson(ResourceLocation id, JsonObject json) {
         Ingredient input = Ingredient.fromJson(json.get("input"));
+        Ingredient input2 = json.has("input2") ? Ingredient.fromJson(json.get("input2")) : null;
         ItemStack output = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json, "result"));
         int inputCount = GsonHelper.getAsInt(json, "input_count", 1);
         int energy = GsonHelper.getAsInt(json, "energy", 8);
         int time = GsonHelper.getAsInt(json, "time", 200);
-        return new MachineRecipe(id, typeSupplier.get(), this, input, inputCount, output, energy, time);
+        return new MachineRecipe(id, typeSupplier.get(), this, input, inputCount, input2, output, energy, time);
     }
 
     @Override
     public MachineRecipe fromNetwork(ResourceLocation id, FriendlyByteBuf buffer) {
         Ingredient input = Ingredient.fromNetwork(buffer);
         int inputCount = buffer.readVarInt();
+        Ingredient input2 = buffer.readBoolean() ? Ingredient.fromNetwork(buffer) : null;
         ItemStack output = buffer.readItem();
         int energy = buffer.readVarInt();
         int time = buffer.readVarInt();
-        return new MachineRecipe(id, typeSupplier.get(), this, input, inputCount, output, energy, time);
+        return new MachineRecipe(id, typeSupplier.get(), this, input, inputCount, input2, output, energy, time);
     }
 
     @Override
     public void toNetwork(FriendlyByteBuf buffer, MachineRecipe recipe) {
         recipe.getInput().toNetwork(buffer);
         buffer.writeVarInt(recipe.getInputCount());
+        buffer.writeBoolean(recipe.getInput2() != null);
+        if (recipe.getInput2() != null) {
+            recipe.getInput2().toNetwork(buffer);
+        }
         buffer.writeItem(recipe.getOutput());
         buffer.writeVarInt(recipe.getEnergyPerTick());
         buffer.writeVarInt(recipe.getProcessTime());

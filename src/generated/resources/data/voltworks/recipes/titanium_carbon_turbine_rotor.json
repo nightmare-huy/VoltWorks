@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TCT",
+    "M M",
+    "TCT"
+  ],
+  "key": {
+    "T": {
+      "item": "voltworks:titanium_plate"
+    },
+    "C": {
+      "item": "voltworks:carbon_plate"
+    },
+    "M": {
+      "item": "voltworks:carbon_mesh"
+    }
+  },
+  "result": {
+    "item": "voltworks:titanium_carbon_turbine_rotor"
+  }
+}

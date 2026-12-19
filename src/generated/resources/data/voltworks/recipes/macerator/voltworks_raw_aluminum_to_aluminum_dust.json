@@ -1,0 +1,13 @@
+{
+  "type": "voltworks:macerator",
+  "input": {
+    "item": "voltworks:raw_aluminum"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:aluminum_dust",
+    "count": 2
+  },
+  "energy": 8,
+  "time": 160
+}

@@ -153,6 +153,14 @@ def make_block_textures() -> None:
     batbox_face = frame16(load_src("ic2/block/machine/batbox_front.png"))
     save(batbox_face, "block", "batbox_front_off")
     save(batbox_face, "block", "batbox_front_on")
+    # MV world/material blocks: original procedural art (warm steel direction).
+    save(draw_ore("#D7DBE0", "#8F959B"), "block", "nickel_ore")
+    save(draw_ore("#D7DBE0", "#8F959B", deep=True), "block", "deepslate_nickel_ore")
+    save(draw_ore("#EDF2F6", "#A6B0B8"), "block", "aluminum_ore")
+    save(draw_metal_block("#343A3F", "#7E868C", "#C2C9CE", "#22262A"), "block", "steel_block")
+    save(draw_metal_block("#59636B", "#B4BEC6", "#E9EFF3", "#454E55"), "block", "aluminum_block")
+    save(draw_mv_casing(), "block", "mv_machine_casing")
+    save(draw_coil(), "block", "cupronickel_heating_coil")
 
 
 def add_volume(image: Image.Image) -> Image.Image:
@@ -396,6 +404,220 @@ def draw_upgrade_card(kind: str) -> Image.Image:
     return image
 
 
+def _noise(x: int, y: int, seed: int = 0) -> int:
+    """Deterministic per-pixel hash so textures are byte-stable across runs."""
+    value = (x * 374761393 + y * 668265263 + seed * 1442695041) & 0xFFFFFFFF
+    return (value ^ (value >> 13)) & 0xFFFFFFFF
+
+
+def draw_ore(light: str, dark: str, deep: bool = False) -> Image.Image:
+    """Original ore texture: procedural stone base with clustered mineral speckles."""
+    if deep:
+        bases = ("#26282C", "#33363B", "#43474D")
+    else:
+        bases = ("#6E6E6E", "#8A8A8A", "#A3A3A3")
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    for y in range(16):
+        for x in range(16):
+            draw.point((x, y), fill=rgba(bases[_noise(x, y, 3) % len(bases)]))
+    clusters = ((3, 4), (10, 3), (6, 10), (12, 11), (4, 13), (13, 6))
+    for index, (cx, cy) in enumerate(clusters):
+        for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+            if _noise(cx + dx, cy + dy, index) % 5 != 0:
+                draw.point((cx + dx, cy + dy), fill=rgba(light))
+        draw.point((cx + 1, cy + 1), fill=rgba(dark))
+        if index % 2 == 0:
+            draw.point((cx - 1, cy), fill=rgba(dark))
+    return image
+
+
+def draw_metal_block(dark: str, base: str, light: str, edge: str) -> Image.Image:
+    """Original storage block: beveled metal slab with corner rivets."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, 0, 15, 15), fill=rgba(edge))
+    draw.rectangle((1, 1, 14, 14), fill=rgba(base))
+    draw.line([(2, 2), (13, 2)], fill=rgba(light))
+    draw.line([(2, 3), (5, 3)], fill=rgba(light))
+    draw.line([(2, 13), (13, 13)], fill=rgba(dark))
+    draw.line([(13, 3), (13, 12)], fill=rgba(dark))
+    for rx, ry in ((3, 3), (12, 3), (3, 12), (12, 12)):
+        draw.point((rx, ry), fill=rgba(light))
+        draw.point((rx, ry + 1), fill=rgba(dark))
+    return image
+
+
+def draw_mv_casing() -> Image.Image:
+    """MV casing: warm steel grey with orange-brass accents (vs the LV teal)."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, 0, 15, 15), fill=rgba("#2E3134"))
+    draw.rectangle((1, 1, 14, 14), fill=rgba("#6B7075"))
+    draw.line([(2, 2), (13, 2)], fill=rgba("#9AA0A6"))
+    draw.rectangle((2, 4, 13, 8), fill=rgba("#7C8288"))
+    draw.line([(2, 4), (13, 4)], fill=rgba("#8E959B"))
+    draw.rectangle((2, 10, 13, 12), fill=rgba("#D2832F"))
+    draw.line([(2, 10), (13, 10)], fill=rgba("#E8A94B"))
+    draw.line([(2, 12), (13, 12)], fill=rgba("#9A5B1E"))
+    for bx, by in ((3, 6), (12, 6)):
+        draw.point((bx, by), fill=rgba("#E8A94B"))
+    for bx, by in ((3, 14), (12, 14)):
+        draw.point((bx, by), fill=rgba("#4A4E52"))
+    return image
+
+
+def draw_coil() -> Image.Image:
+    """Cupronickel heating coil: copper loops around a nickel core."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((0, 0, 15, 15), fill=rgba("#33261B"))
+    for row in (2, 6, 10):
+        draw.line([(2, row), (13, row)], fill=rgba("#C8752F"))
+        draw.line([(2, row + 1), (13, row + 1)], fill=rgba("#E89B55"))
+        draw.line([(2, row + 2), (13, row + 2)], fill=rgba("#8A4E1E"))
+    for col in (4, 11):
+        draw.line([(col, 1), (col, 14)], fill=rgba("#C9CDD1"))
+        draw.line([(col + 1, 1), (col + 1, 14)], fill=rgba("#8F959B"))
+    draw.rectangle((7, 4, 8, 5), fill=rgba("#E8A94B"))
+    draw.rectangle((7, 12, 8, 13), fill=rgba("#E8A94B"))
+    return image
+
+
+def draw_dust(dark: str, base: str, light: str) -> Image.Image:
+    """Powder pile with deterministic speckle shading."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    for y in range(6, 15):
+        for x in range(1, 15):
+            edge = y > 13 or x in (1, 14)
+            roll = _noise(x, y, 11) % 10
+            if edge and roll < 5:
+                continue
+            if y < 9 and roll < (9 - y) * 3:
+                continue
+            color = dark if (roll < 3 or y > 12) else light if roll > 8 else base
+            draw.point((x, y), fill=rgba(color))
+    for x in range(4, 12):
+        draw.point((x, 5 + (_noise(x, 5, 12) % 2)), fill=rgba(base))
+    return image
+
+
+def draw_plate(dark: str, base: str, light: str) -> Image.Image:
+    """Flat metal sheet with bevelled edges and a diagonal shine."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((1, 2, 14, 13), fill=rgba(dark))
+    draw.rectangle((1, 2, 14, 12), fill=rgba(base))
+    draw.line([(2, 3), (13, 3)], fill=rgba(light))
+    draw.line([(2, 4), (8, 4)], fill=rgba(light))
+    draw.line([(2, 12), (13, 12)], fill=rgba(dark))
+    for step in range(5):
+        draw.point((4 + step, 9 - step), fill=rgba(light))
+        draw.point((5 + step, 9 - step), fill=rgba(light))
+    return image
+
+
+def draw_raw(dark: str, base: str, light: str) -> Image.Image:
+    """Raw ore lump straight out of the ground."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    blob = ((4, 5), (5, 4), (6, 4), (7, 4), (8, 4), (9, 5), (10, 6), (10, 7),
+            (10, 8), (9, 9), (9, 10), (8, 11), (7, 11), (6, 11), (5, 10),
+            (4, 9), (3, 8), (3, 7), (3, 6), (4, 6))
+    for x, y in blob:
+        draw.point((x, y), fill=rgba(dark))
+        draw.point((x + 1, y + 1), fill=rgba(base))
+    for x, y in ((5, 5), (6, 5), (5, 6), (7, 6), (8, 5), (6, 8), (8, 8)):
+        draw.point((x, y), fill=rgba(light))
+    return image
+
+
+def draw_carbon(kind: str) -> Image.Image:
+    """Carbon fibre/mesh/plate family in the original weave styling."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    if kind == "fiber":
+        draw.rectangle((0, 0, 15, 15), fill=rgba("#17181B"))
+        for y in range(1, 15, 3):
+            for x in range(1, 15, 3):
+                draw.line([(x, y), (x + 1, y + 1)], fill=rgba("#3D4046"))
+                draw.point((x + 1, y), fill=rgba("#2E3136"))
+    elif kind == "mesh":
+        draw.rectangle((0, 0, 15, 15), fill=rgba("#141518"))
+        for line in range(1, 16, 3):
+            draw.line([(line, 1), (line, 14)], fill=rgba("#33363B"))
+            draw.line([(1, line), (14, line)], fill=rgba("#33363B"))
+            for cross in range(1, 16, 3):
+                draw.point((line, cross), fill=rgba("#55595F"))
+    else:
+        draw.rectangle((0, 0, 15, 15), fill=rgba("#0E0F11"))
+        draw.rectangle((1, 1, 14, 14), fill=rgba("#1B1D21"))
+        for step in range(10):
+            draw.point((3 + step, 12 - step), fill=rgba("#40444A"))
+            draw.point((4 + step, 12 - step), fill=rgba("#2B2E33"))
+        draw.line([(2, 2), (13, 2)], fill=rgba("#4A4E54"))
+    return image
+
+
+def draw_gold_wire() -> Image.Image:
+    """Coiled gold wire for the MV cable chain."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((3, 2, 12, 13), fill=rgba("#8A6A10"))
+    for y in range(3, 13, 2):
+        draw.line([(4, y), (11, y)], fill=rgba("#F2C94C"))
+        draw.point((4, y), fill=rgba("#FFF3B0"))
+        draw.point((11, y + 1), fill=rgba("#B8860B"))
+    draw.line([(7, 3), (7, 12)], fill=rgba("#FFF3B0"))
+    draw.line([(8, 3), (8, 12)], fill=rgba("#D9A62A"))
+    draw.rectangle((2, 4, 3, 11), fill=rgba("#B8860B"))
+    draw.rectangle((12, 4, 13, 11), fill=rgba("#B8860B"))
+    return image
+
+
+def draw_adv_circuit() -> Image.Image:
+    """Advanced circuit: green board, gold pads, black chip."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((1, 1, 14, 14), fill=rgba("#123B22"))
+    draw.rectangle((2, 2, 13, 13), fill=rgba("#2E7D46"))
+    draw.line([(2, 2), (13, 2)], fill=rgba("#47A263"))
+    for px, py in ((3, 3), (12, 3), (3, 12), (12, 12)):
+        draw.rectangle((px, py, px + 1, py + 1), fill=rgba("#F2C94C"))
+    draw.rectangle((5, 5, 10, 10), fill=rgba("#17181B"))
+    draw.rectangle((5, 5, 10, 6), fill=rgba("#2E3136"))
+    for pin in range(6, 10):
+        draw.point((4, pin), fill=rgba("#F2C94C"))
+        draw.point((11, pin), fill=rgba("#F2C94C"))
+    draw.line([(6, 3), (9, 3)], fill=rgba("#F2C94C"))
+    draw.line([(6, 12), (9, 12)], fill=rgba("#F2C94C"))
+    return image
+
+
+def draw_rotor(advanced: bool) -> Image.Image:
+    """Turbine rotor: steel grey, or carbon dark with a brass hub when advanced."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    if advanced:
+        rim, blade, hub = "#0E0F11", "#9AA4AB", "#D2832F"
+    else:
+        rim, blade, hub = "#3A4045", "#C2C9CE", "#7E868C"
+    draw.ellipse((2, 2, 13, 13), fill=rgba(rim))
+    draw.ellipse((3, 3, 12, 12), fill=rgba(blade if not advanced else "#2B2E33"))
+    for angle in (0, 45, 90, 135):
+        import math
+        rad = math.radians(angle)
+        x1 = 8 + math.cos(rad) * 4
+        y1 = 8 + math.sin(rad) * 4
+        x2 = 8 - math.cos(rad) * 4
+        y2 = 8 - math.sin(rad) * 4
+        draw.line([(x1, y1), (x2, y2)], fill=rgba(blade), width=1)
+    draw.ellipse((6, 6, 9, 9), fill=rgba(hub))
+    draw.point((7, 7), fill=rgba("#FFF3B0" if advanced else "#DCEAE7"))
+    return image
+
+
 def make_item_textures() -> None:
     direct = {
         "raw_tin": "mekanism/item/raw_tin.png",
@@ -444,6 +666,31 @@ def make_item_textures() -> None:
     save(draw_manual(), "item", "voltworks_manual")
     save(draw_upgrade_card("overclocker"), "item", "overclocker_upgrade")
     save(draw_upgrade_card("energy"), "item", "energy_upgrade")
+    # MV material family (original art, warm industrial palettes).
+    save(draw_dust("#4A5157", "#7E868C", "#C2C9CE"), "item", "steel_dust")
+    save(draw_ingot("#4A5157", "#7E868C", "#C2C9CE", "#343A3F"), "item", "steel_ingot")
+    save(draw_plate("#4A5157", "#7E868C", "#C2C9CE"), "item", "steel_plate")
+    save(draw_dust("#6E6A5A", "#A8A48F", "#DEDAC4"), "item", "nickel_dust")
+    save(draw_ingot("#6E6A5A", "#A8A48F", "#DEDAC4", "#4E4B3E"), "item", "nickel_ingot")
+    save(draw_plate("#6E6A5A", "#A8A48F", "#DEDAC4"), "item", "nickel_plate")
+    save(draw_dust("#5E5A4E", "#948F7A", "#CFC9B0"), "item", "invar_dust")
+    save(draw_ingot("#5E5A4E", "#948F7A", "#CFC9B0", "#44413A"), "item", "invar_ingot")
+    save(draw_plate("#5E5A4E", "#948F7A", "#CFC9B0"), "item", "invar_plate")
+    save(draw_dust("#78828A", "#B4BEC6", "#E9EFF3"), "item", "aluminum_dust")
+    save(draw_ingot("#78828A", "#B4BEC6", "#E9EFF3", "#59636B"), "item", "aluminum_ingot")
+    save(draw_plate("#78828A", "#B4BEC6", "#E9EFF3"), "item", "aluminum_plate")
+    save(draw_dust("#4B4E55", "#868B94", "#C4C9D1"), "item", "titanium_dust")
+    save(draw_ingot("#4B4E55", "#868B94", "#C4C9D1", "#35383D"), "item", "titanium_ingot")
+    save(draw_plate("#4B4E55", "#868B94", "#C4C9D1"), "item", "titanium_plate")
+    save(draw_raw("#6E6A5A", "#A8A48F", "#DEDAC4"), "item", "raw_nickel")
+    save(draw_raw("#78828A", "#B4BEC6", "#E9EFF3"), "item", "raw_aluminum")
+    save(draw_carbon("fiber"), "item", "carbon_fiber")
+    save(draw_carbon("mesh"), "item", "carbon_mesh")
+    save(draw_carbon("plate"), "item", "carbon_plate")
+    save(draw_gold_wire(), "item", "gold_wire")
+    save(draw_adv_circuit(), "item", "advanced_circuit")
+    save(draw_rotor(advanced=False), "item", "steel_turbine_rotor")
+    save(draw_rotor(advanced=True), "item", "titanium_carbon_turbine_rotor")
 
 
 def make_gui(name: str, slots: list[tuple[int, int]], arrow: bool) -> None:
@@ -559,7 +806,8 @@ CABLE_ARMS = {
 
 
 def make_models_and_states() -> None:
-    simple = ["tin_ore", "deepslate_tin_ore", "tin_block", "bronze_block", "coal_block", "basic_machine_casing", "gelwood_leaves"]
+    simple = ["tin_ore", "deepslate_tin_ore", "tin_block", "bronze_block", "coal_block", "basic_machine_casing", "gelwood_leaves",
+              "nickel_ore", "deepslate_nickel_ore", "aluminum_ore", "steel_block", "aluminum_block", "mv_machine_casing", "cupronickel_heating_coil"]
     machines = ["solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor"]
     for name in simple:
         dump(f"assets/voltworks/blockstates/{name}.json", {"variants": {"": {"model": f"voltworks:block/{name}"}}})
@@ -607,7 +855,12 @@ def make_models_and_states() -> None:
                    "copper_plate", "tin_plate", "bronze_plate", "electronic_circuit", "re_battery",
                    "wrench", "tree_tap", "voltworks_manual", "mining_drill", "diamond_drill",
                    "chainsaw", "wire_cutters", "soft_mallet", "multi_tool", "batpack",
-                   "ore_scanner", "overclocker_upgrade", "energy_upgrade"]
+                   "ore_scanner", "overclocker_upgrade", "energy_upgrade",
+                   "raw_nickel", "raw_aluminum", "nickel_dust", "nickel_ingot", "nickel_plate",
+                   "steel_dust", "steel_ingot", "steel_plate", "invar_dust", "invar_ingot", "invar_plate",
+                   "aluminum_dust", "aluminum_ingot", "aluminum_plate", "titanium_dust", "titanium_ingot",
+                   "titanium_plate", "carbon_fiber", "carbon_mesh", "carbon_plate", "gold_wire",
+                   "advanced_circuit", "steel_turbine_rotor", "titanium_carbon_turbine_rotor"]
     for name in item_models:
         dump(f"assets/voltworks/models/item/{name}.json", model("minecraft:item/generated", {"layer0": f"voltworks:item/{name}"}))
 
@@ -623,6 +876,18 @@ EN = {
     "voltworks_manual": "VoltWorks Manual", "mining_drill": "Mining Drill", "diamond_drill": "Diamond Drill", "chainsaw": "Electric Chainsaw",
     "wire_cutters": "Wire Cutters", "soft_mallet": "Soft Mallet", "multi_tool": "Electric Multi-Tool", "batpack": "BatPack",
     "ore_scanner": "Ore Scanner", "overclocker_upgrade": "Overclocker Upgrade", "energy_upgrade": "Energy Storage Upgrade",
+    "nickel_ore": "Nickel Ore", "deepslate_nickel_ore": "Deepslate Nickel Ore", "aluminum_ore": "Aluminum Ore",
+    "steel_block": "Block of Steel", "aluminum_block": "Block of Aluminum", "mv_machine_casing": "MV Machine Casing",
+    "cupronickel_heating_coil": "Cupronickel Heating Coil",
+    "raw_nickel": "Raw Nickel", "raw_aluminum": "Raw Aluminum",
+    "nickel_dust": "Nickel Dust", "nickel_ingot": "Nickel Ingot", "nickel_plate": "Nickel Plate",
+    "steel_dust": "Steel Dust", "steel_ingot": "Steel Ingot", "steel_plate": "Steel Plate",
+    "invar_dust": "Invar Dust", "invar_ingot": "Invar Ingot", "invar_plate": "Invar Plate",
+    "aluminum_dust": "Aluminum Dust", "aluminum_ingot": "Aluminum Ingot", "aluminum_plate": "Aluminum Plate",
+    "titanium_dust": "Titanium Dust", "titanium_ingot": "Titanium Ingot", "titanium_plate": "Titanium Plate",
+    "carbon_fiber": "Carbon Fiber", "carbon_mesh": "Carbon Mesh", "carbon_plate": "Carbon Plate",
+    "gold_wire": "Gold Wire", "advanced_circuit": "Advanced Circuit",
+    "steel_turbine_rotor": "Steel Turbine Rotor", "titanium_carbon_turbine_rotor": "Titanium-Carbon Turbine Rotor",
 }
 RU = {
     "tin_ore": "Оловянная руда", "deepslate_tin_ore": "Глубокосланцевая оловянная руда", "tin_block": "Блок олова", "bronze_block": "Блок бронзы", "coal_block": "Блок угля",
@@ -635,6 +900,18 @@ RU = {
     "voltworks_manual": "Руководство VoltWorks", "mining_drill": "Шахтёрский бур", "diamond_drill": "Алмазный бур", "chainsaw": "Электропила",
     "wire_cutters": "Кусачки", "soft_mallet": "Киянка", "multi_tool": "Электро-мультитул", "batpack": "BatPack",
     "ore_scanner": "Сканер руд", "overclocker_upgrade": "Ускоритель", "energy_upgrade": "Энергоапгрейд",
+    "nickel_ore": "Никелевая руда", "deepslate_nickel_ore": "Глубокосланцевая никелевая руда", "aluminum_ore": "Алюминиевая руда",
+    "steel_block": "Блок стали", "aluminum_block": "Блок алюминия", "mv_machine_casing": "MV корпус механизма",
+    "cupronickel_heating_coil": "Нагревательная спираль из купроникеля",
+    "raw_nickel": "Сырой никель", "raw_aluminum": "Сырой алюминий",
+    "nickel_dust": "Никелевая пыль", "nickel_ingot": "Никелевый слиток", "nickel_plate": "Никелевая пластина",
+    "steel_dust": "Стальная пыль", "steel_ingot": "Стальной слиток", "steel_plate": "Стальная пластина",
+    "invar_dust": "Инварная пыль", "invar_ingot": "Инварный слиток", "invar_plate": "Инварная пластина",
+    "aluminum_dust": "Алюминиевая пыль", "aluminum_ingot": "Алюминиевый слиток", "aluminum_plate": "Алюминиевая пластина",
+    "titanium_dust": "Титановая пыль", "titanium_ingot": "Титановый слиток", "titanium_plate": "Титановая пластина",
+    "carbon_fiber": "Углеродное волокно", "carbon_mesh": "Углеродная сетка", "carbon_plate": "Углеродная пластина",
+    "gold_wire": "Золотая проволока", "advanced_circuit": "Продвинутая схема",
+    "steel_turbine_rotor": "Стальной ротор турбины", "titanium_carbon_turbine_rotor": "Титан-углеродный ротор турбины",
 }
 
 # UI strings: messages, tooltips, GUI labels (locale -> key -> text).
@@ -805,11 +1082,14 @@ def smelting(result: str, inputs: list[str]) -> None:
             "type": "minecraft:smelting", "ingredient": item(source), "result": item(result), "experience": 0.2, "cookingtime": 200})
 
 
-def machine_recipe(kind: str, name: str, source: str, result: str, count: int = 1, input_count: int = 1, energy: int = 8, time: int = 200) -> None:
+def machine_recipe(kind: str, name: str, source: str, result: str, count: int = 1, input_count: int = 1, energy: int = 8, time: int = 200, input2: dict | None = None) -> None:
     name = name.replace(":", "_").replace("/", "_")
-    dump(f"data/voltworks/recipes/{kind}/{name}.json", {
+    payload = {
         "type": f"voltworks:{kind}", "input": item(source), "input_count": input_count,
-        "result": item(result) | ({"count": count} if count != 1 else {}), "energy": energy, "time": time})
+        "result": item(result) | ({"count": count} if count != 1 else {}), "energy": energy, "time": time}
+    if input2 is not None:
+        payload["input2"] = input2
+    dump(f"data/voltworks/recipes/{kind}/{name}.json", payload)
 
 
 def make_recipes() -> None:
@@ -877,6 +1157,61 @@ def make_recipes() -> None:
     for dust, block in (("copper_dust", "minecraft:copper_block"), ("iron_dust", "minecraft:iron_block"), ("gold_dust", "minecraft:gold_block"), ("tin_dust", "tin_block"), ("bronze_dust", "bronze_block"), ("coal_dust", "coal_block")):
         machine_recipe("compressor", f"four_{dust}_to_{block}", f"voltworks:{dust}", block, 1, 4, 12, 160)
 
+    # --- MV materials: steel only via blast furnace, alloys, carbon chain. ---
+    # Iron + coal dust -> steel; slow and power hungry (single MV blast furnace).
+    machine_recipe("blast_furnace", "iron_and_coal_dust_to_steel", "minecraft:iron_ingot", "steel_ingot",
+                   1, 1, energy=64, time=6000, input2={"tag": "forge:dusts/coal"})
+    for source, result, count in (
+        ("voltworks:tin_ore", "tin_dust", 2), ("voltworks:deepslate_tin_ore", "tin_dust", 2),
+        ("voltworks:nickel_ore", "nickel_dust", 2), ("voltworks:deepslate_nickel_ore", "nickel_dust", 2),
+        ("voltworks:raw_nickel", "nickel_dust", 2), ("voltworks:nickel_ingot", "nickel_dust", 1),
+        ("voltworks:aluminum_ore", "aluminum_dust", 2), ("voltworks:raw_aluminum", "aluminum_dust", 2),
+        ("voltworks:aluminum_ingot", "aluminum_dust", 1),
+        ("voltworks:steel_ingot", "steel_dust", 1), ("voltworks:invar_ingot", "invar_dust", 1),
+        ("voltworks:titanium_ingot", "titanium_dust", 1)):
+        if source.startswith("voltworks:tin"):
+            continue  # tin already registered above
+        machine_recipe("macerator", f"{source.replace(':', '_')}_to_{result}", source, result, count, 1, 8, 160)
+    smelting("voltworks:nickel_ingot", ["voltworks:nickel_dust", "voltworks:raw_nickel"])
+    smelting("voltworks:aluminum_ingot", ["voltworks:aluminum_dust", "voltworks:raw_aluminum"])
+    smelting("voltworks:steel_ingot", ["voltworks:steel_dust"])
+    smelting("voltworks:invar_ingot", ["voltworks:invar_dust"])
+    smelting("voltworks:titanium_ingot", ["voltworks:titanium_dust"])
+    for plate, ingot in (("nickel_plate", "voltworks:nickel_ingot"), ("steel_plate", "voltworks:steel_ingot"),
+                         ("invar_plate", "voltworks:invar_ingot"), ("aluminum_plate", "voltworks:aluminum_ingot"),
+                         ("titanium_plate", "voltworks:titanium_ingot")):
+        dump(f"data/voltworks/recipes/{plate}.json", shapeless(plate, [ingot]))
+        machine_recipe("compressor", f"{ingot.replace(':', '_')}_to_{plate}", ingot, plate, 1, 1, 8, 120)
+    # Invar: 2 iron dust + 1 nickel dust.
+    dump("data/voltworks/recipes/invar_dust.json",
+         shapeless("invar_dust", ["voltworks:iron_dust", "voltworks:iron_dust", "voltworks:nickel_dust"]))
+    # Carbon chain: press coal dust into fibre, weave fibre into mesh, press mesh into plate.
+    machine_recipe("compressor", "coal_dust_to_carbon_fiber", "voltworks:coal_dust", "carbon_fiber", 1, 2, 12, 200)
+    dump("data/voltworks/recipes/carbon_mesh.json", shaped("carbon_mesh", ["FF", "FF"], {"F": "voltworks:carbon_fiber"}))
+    machine_recipe("compressor", "carbon_mesh_to_carbon_plate", "voltworks:carbon_mesh", "carbon_plate", 1, 1, 16, 240)
+    # Gold wire and the double-insulated MV cable chain (cable block lands with the MV grid).
+    dump("data/voltworks/recipes/gold_wire.json", shapeless("gold_wire", ["minecraft:gold_ingot"], 2))
+    # Advanced circuit: cable + redstone + glowstone + lapis + steel plate.
+    dump("data/voltworks/recipes/advanced_circuit.json", shapeless("advanced_circuit",
+         ["voltworks:copper_cable", "minecraft:redstone", "minecraft:glowstone_dust",
+          "minecraft:lapis_lazuli", "voltworks:steel_plate"]))
+    # Heating coil column blocks for the industrial blast furnace.
+    dump("data/voltworks/recipes/cupronickel_heating_coil.json",
+         shapeless("cupronickel_heating_coil", ["minecraft:copper_ingot", "voltworks:nickel_ingot"], 2))
+    # MV machine casing (steel plate pattern of the LV casing).
+    dump("data/voltworks/recipes/mv_machine_casing.json",
+         shaped("mv_machine_casing", ["PPP", "P P", "PPP"], {"P": "voltworks:steel_plate"}))
+    for block, ingot in (("steel_block", "voltworks:steel_ingot"), ("aluminum_block", "voltworks:aluminum_ingot")):
+        dump(f"data/voltworks/recipes/{block}.json", shaped(block, ["III", "III", "III"], {"I": ingot}))
+        machine_recipe("compressor", f"four_{block.replace('_block', '_dust')}_to_{block}",
+                       f"voltworks:{block.replace('_block', '_dust')}", block, 1, 4, 12, 160)
+    # Turbine rotors.
+    dump("data/voltworks/recipes/steel_turbine_rotor.json",
+         shaped("steel_turbine_rotor", ["P P", "S S", "P P"], {"P": "voltworks:steel_plate", "S": "voltworks:steel_ingot"}))
+    dump("data/voltworks/recipes/titanium_carbon_turbine_rotor.json",
+         shaped("titanium_carbon_turbine_rotor", ["TCT", "M M", "TCT"],
+                {"T": "voltworks:titanium_plate", "C": "voltworks:carbon_plate", "M": "voltworks:carbon_mesh"}))
+
 
 def loot(name: str, drop: str | None = None) -> None:
     dump(f"data/voltworks/loot_tables/blocks/{name}.json", {"type": "minecraft:block", "pools": [{
@@ -885,17 +1220,33 @@ def loot(name: str, drop: str | None = None) -> None:
 
 
 def make_loot_and_tags() -> None:
-    blocks = ["tin_ore", "deepslate_tin_ore", "tin_block", "bronze_block", "coal_block", "basic_machine_casing", "gelwood_sapling", "gelwood_log", "gelwood_leaves", "copper_cable", "insulated_cable", "solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor"]
+    blocks = ["tin_ore", "deepslate_tin_ore", "tin_block", "bronze_block", "coal_block", "basic_machine_casing", "gelwood_sapling", "gelwood_log", "gelwood_leaves", "copper_cable", "insulated_cable", "solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor",
+              "nickel_ore", "deepslate_nickel_ore", "aluminum_ore", "steel_block", "aluminum_block", "mv_machine_casing", "cupronickel_heating_coil"]
     for name in blocks:
-        drop = "voltworks:raw_tin" if name in ("tin_ore", "deepslate_tin_ore") else "voltworks:basic_machine_casing" if name in ("solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor") else None
+        drop = "voltworks:raw_tin" if name in ("tin_ore", "deepslate_tin_ore") else "voltworks:raw_nickel" if name in ("nickel_ore", "deepslate_nickel_ore") else "voltworks:raw_aluminum" if name == "aluminum_ore" else "voltworks:basic_machine_casing" if name in ("solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor") else None
         loot(name, drop)
     dump("data/forge/tags/blocks/ores/tin.json", {"replace": False, "values": ["voltworks:tin_ore", "voltworks:deepslate_tin_ore"]})
+    dump("data/forge/tags/blocks/ores/nickel.json", {"replace": False, "values": ["voltworks:nickel_ore", "voltworks:deepslate_nickel_ore"]})
+    dump("data/forge/tags/blocks/ores/aluminum.json", {"replace": False, "values": ["voltworks:aluminum_ore"]})
     for kind, values in {
         "ingots/tin": ["voltworks:tin_ingot"], "ingots/bronze": ["voltworks:bronze_ingot"],
+        "ingots/steel": ["voltworks:steel_ingot"], "ingots/nickel": ["voltworks:nickel_ingot"],
+        "ingots/invar": ["voltworks:invar_ingot"], "ingots/aluminum": ["voltworks:aluminum_ingot"],
+        "ingots/titanium": ["voltworks:titanium_ingot"],
         "ores/tin": ["voltworks:tin_ore", "voltworks:deepslate_tin_ore"],
+        "ores/nickel": ["voltworks:nickel_ore", "voltworks:deepslate_nickel_ore"],
+        "ores/aluminum": ["voltworks:aluminum_ore"],
         "plates/iron": ["voltworks:iron_plate"], "plates/copper": ["voltworks:copper_plate"], "plates/tin": ["voltworks:tin_plate"], "plates/bronze": ["voltworks:bronze_plate"],
+        "plates/steel": ["voltworks:steel_plate"], "plates/nickel": ["voltworks:nickel_plate"],
+        "plates/invar": ["voltworks:invar_plate"], "plates/aluminum": ["voltworks:aluminum_plate"],
+        "plates/titanium": ["voltworks:titanium_plate"],
         "dusts/copper": ["voltworks:copper_dust"], "dusts/tin": ["voltworks:tin_dust"], "dusts/iron": ["voltworks:iron_dust"], "dusts/gold": ["voltworks:gold_dust"], "dusts/bronze": ["voltworks:bronze_dust"], "dusts/coal": ["voltworks:coal_dust"],
-        "raw_materials/tin": ["voltworks:raw_tin"], "rubber": ["voltworks:rubber"], "cables": ["voltworks:copper_cable", "voltworks:insulated_cable"],
+        "dusts/steel": ["voltworks:steel_dust"], "dusts/nickel": ["voltworks:nickel_dust"],
+        "dusts/invar": ["voltworks:invar_dust"], "dusts/aluminum": ["voltworks:aluminum_dust"],
+        "dusts/titanium": ["voltworks:titanium_dust"],
+        "raw_materials/tin": ["voltworks:raw_tin"], "raw_materials/nickel": ["voltworks:raw_nickel"],
+        "raw_materials/aluminum": ["voltworks:raw_aluminum"],
+        "rubber": ["voltworks:rubber"], "cables": ["voltworks:copper_cable", "voltworks:insulated_cable"],
     }.items():
         dump(f"data/forge/tags/items/{kind}.json", {"replace": False, "values": values})
 
@@ -911,13 +1262,32 @@ def make_worldgen() -> None:
         {"type": "minecraft:height_range", "height": {"type": "minecraft:trapezoid",
          "max_inclusive": {"above_bottom": 120}, "min_inclusive": {"above_bottom": 40}}},
         {"type": "minecraft:biome"}]})
+    for ore_name, size in (("nickel_ore", 6), ("aluminum_ore", 8)):
+        targets = [
+            {"target": {"predicate_type": "minecraft:block_match", "block": "minecraft:stone"}, "state": {"Name": f"voltworks:{ore_name}"}}]
+        if ore_name == "nickel_ore":
+            targets.append({"target": {"predicate_type": "minecraft:block_match", "block": "minecraft:deepslate"},
+                            "state": {"Name": "voltworks:deepslate_nickel_ore"}})
+        dump(f"data/voltworks/worldgen/configured_feature/{ore_name}.json", {"type": "minecraft:ore", "config": {
+            "discard_chance_on_air_exposure": 0.0, "size": size, "targets": targets}})
+    # Nickel: rare and deep. Aluminum: common-ish mid heights (stone band).
+    dump("data/voltworks/worldgen/placed_feature/nickel_ore.json", {"feature": "voltworks:nickel_ore", "placement": [
+        {"type": "minecraft:count", "count": 4}, {"type": "minecraft:in_square"},
+        {"type": "minecraft:height_range", "height": {"type": "minecraft:trapezoid",
+         "max_inclusive": {"above_bottom": 40}, "min_inclusive": {"above_bottom": 8}}},
+        {"type": "minecraft:biome"}]})
+    dump("data/voltworks/worldgen/placed_feature/aluminum_ore.json", {"feature": "voltworks:aluminum_ore", "placement": [
+        {"type": "minecraft:count", "count": 8}, {"type": "minecraft:in_square"},
+        {"type": "minecraft:height_range", "height": {"type": "minecraft:trapezoid",
+         "max_inclusive": {"above_bottom": 160}, "min_inclusive": {"above_bottom": 104}}},
+        {"type": "minecraft:biome"}]})
     dump("data/voltworks/worldgen/configured_feature/gelwood_tree.json", {"type": "voltworks:gelwood_tree", "config": {}})
     dump("data/voltworks/worldgen/placed_feature/gelwood_tree.json", {"feature": "voltworks:gelwood_tree", "placement": [
         {"type": "minecraft:count", "count": 2}, {"type": "minecraft:in_square"},
         {"type": "minecraft:heightmap", "heightmap": "MOTION_BLOCKING"},
         {"type": "minecraft:biome"}]})
-    for feature in ("tin_ore", "gelwood_tree"):
-        dump(f"data/forge/worldgen/biome_modifiers/add_{feature}.json", {"type": "forge:add_features", "biomes": "#forge:is_overworld", "features": f"voltworks:{feature}", "step": "underground_ores" if feature == "tin_ore" else "vegetal_decoration"})
+    for feature in ("tin_ore", "nickel_ore", "aluminum_ore", "gelwood_tree"):
+        dump(f"data/forge/worldgen/biome_modifiers/add_{feature}.json", {"type": "forge:add_features", "biomes": "#forge:is_overworld", "features": f"voltworks:{feature}", "step": "underground_ores" if feature.endswith("_ore") else "vegetal_decoration"})
 
 
 def write_manifest() -> None:

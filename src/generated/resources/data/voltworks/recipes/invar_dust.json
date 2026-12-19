@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "voltworks:iron_dust"
+    },
+    {
+      "item": "voltworks:iron_dust"
+    },
+    {
+      "item": "voltworks:nickel_dust"
+    }
+  ],
+  "result": {
+    "item": "voltworks:invar_dust"
+  }
+}

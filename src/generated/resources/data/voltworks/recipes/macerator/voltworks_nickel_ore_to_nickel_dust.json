@@ -1,0 +1,13 @@
+{
+  "type": "voltworks:macerator",
+  "input": {
+    "item": "voltworks:nickel_ore"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:nickel_dust",
+    "count": 2
+  },
+  "energy": 8,
+  "time": 160
+}

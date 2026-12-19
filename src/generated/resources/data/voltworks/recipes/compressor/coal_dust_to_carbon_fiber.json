@@ -1,0 +1,12 @@
+{
+  "type": "voltworks:compressor",
+  "input": {
+    "item": "voltworks:coal_dust"
+  },
+  "input_count": 2,
+  "result": {
+    "item": "voltworks:carbon_fiber"
+  },
+  "energy": 12,
+  "time": 200
+}

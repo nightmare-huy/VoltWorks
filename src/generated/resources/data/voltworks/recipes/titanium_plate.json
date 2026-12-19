@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "voltworks:titanium_ingot"
+    }
+  ],
+  "result": {
+    "item": "voltworks:titanium_plate"
+  }
+}

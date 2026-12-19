@@ -1,0 +1,15 @@
+{
+  "type": "voltworks:blast_furnace",
+  "input": {
+    "item": "minecraft:iron_ingot"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:steel_ingot"
+  },
+  "energy": 64,
+  "time": 6000,
+  "input2": {
+    "tag": "forge:dusts/coal"
+  }
+}

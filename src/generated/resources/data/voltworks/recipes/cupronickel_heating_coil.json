@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "voltworks:nickel_ingot"
+    }
+  ],
+  "result": {
+    "item": "voltworks:cupronickel_heating_coil",
+    "count": 2
+  }
+}

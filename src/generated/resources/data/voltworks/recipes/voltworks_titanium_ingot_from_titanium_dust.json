@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "voltworks:titanium_dust"
+  },
+  "result": {
+    "item": "voltworks:titanium_ingot"
+  },
+  "experience": 0.2,
+  "cookingtime": 200
+}
