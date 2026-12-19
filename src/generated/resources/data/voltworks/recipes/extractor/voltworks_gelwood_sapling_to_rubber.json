@@ -1,0 +1,12 @@
+{
+  "type": "voltworks:extractor",
+  "input": {
+    "item": "voltworks:gelwood_sapling"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:rubber"
+  },
+  "energy": 6,
+  "time": 80
+}

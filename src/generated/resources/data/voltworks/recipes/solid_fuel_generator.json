@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "ECE",
+    " F "
+  ],
+  "key": {
+    "C": {
+      "item": "voltworks:copper_cable"
+    },
+    "E": {
+      "item": "voltworks:electronic_circuit"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "result": {
+    "item": "voltworks:solid_fuel_generator"
+  }
+}

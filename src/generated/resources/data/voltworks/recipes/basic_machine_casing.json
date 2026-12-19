@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "P P",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "voltworks:iron_plate"
+    }
+  },
+  "result": {
+    "item": "voltworks:basic_machine_casing"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "voltworks:macerator",
+  "input": {
+    "item": "minecraft:gold_ingot"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:gold_dust"
+  },
+  "energy": 4,
+  "time": 100
+}

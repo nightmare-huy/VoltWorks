@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "voltworks:block/gelwood_log",
+      "x": 90
+    },
+    "axis=y": {
+      "model": "voltworks:block/gelwood_log"
+    },
+    "axis=z": {
+      "model": "voltworks:block/gelwood_log",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

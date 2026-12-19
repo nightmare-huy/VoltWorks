@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "voltworks:block/gelwood_log_top",
+    "side": "voltworks:block/gelwood_log"
+  }
+}

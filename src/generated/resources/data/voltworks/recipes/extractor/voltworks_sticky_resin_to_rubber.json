@@ -1,0 +1,13 @@
+{
+  "type": "voltworks:extractor",
+  "input": {
+    "item": "voltworks:sticky_resin"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:rubber",
+    "count": 3
+  },
+  "energy": 6,
+  "time": 120
+}

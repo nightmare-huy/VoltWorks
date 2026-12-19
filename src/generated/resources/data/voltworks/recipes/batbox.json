@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "CBC",
+    "ECE"
+  ],
+  "key": {
+    "P": {
+      "item": "voltworks:iron_plate"
+    },
+    "C": {
+      "item": "voltworks:copper_cable"
+    },
+    "B": {
+      "item": "voltworks:re_battery"
+    },
+    "E": {
+      "item": "voltworks:electronic_circuit"
+    }
+  },
+  "result": {
+    "item": "voltworks:batbox"
+  }
+}

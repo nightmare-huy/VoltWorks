@@ -1,0 +1,12 @@
+{
+  "type": "voltworks:compressor",
+  "input": {
+    "item": "minecraft:iron_ingot"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:iron_plate"
+  },
+  "energy": 8,
+  "time": 120
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "voltworks:gold_dust"
+  },
+  "result": {
+    "item": "minecraft:gold_ingot"
+  },
+  "experience": 0.2,
+  "cookingtime": 200
+}

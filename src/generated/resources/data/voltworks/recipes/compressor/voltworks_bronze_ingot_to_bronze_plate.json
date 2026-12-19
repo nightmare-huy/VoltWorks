@@ -1,0 +1,12 @@
+{
+  "type": "voltworks:compressor",
+  "input": {
+    "item": "voltworks:bronze_ingot"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:bronze_plate"
+  },
+  "energy": 8,
+  "time": 120
+}

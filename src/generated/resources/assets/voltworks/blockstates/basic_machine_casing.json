@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "voltworks:block/basic_machine_casing"
+    }
+  }
+}

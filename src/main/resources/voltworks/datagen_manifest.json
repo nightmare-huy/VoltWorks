@@ -1,0 +1,2158 @@
+{
+  "files": {
+    "assets/voltworks/blockstates/basic_machine_casing.json": {
+      "variants": {
+        "": {
+          "model": "voltworks:block/basic_machine_casing"
+        }
+      }
+    },
+    "assets/voltworks/blockstates/batbox.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/batbox_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/batbox_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/batbox_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/batbox_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/batbox_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/batbox_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/batbox_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/batbox_front_on",
+          "y": 270
+        }
+      }
+    },
+    "assets/voltworks/blockstates/bronze_block.json": {
+      "variants": {
+        "": {
+          "model": "voltworks:block/bronze_block"
+        }
+      }
+    },
+    "assets/voltworks/blockstates/coal_block.json": {
+      "variants": {
+        "": {
+          "model": "voltworks:block/coal_block"
+        }
+      }
+    },
+    "assets/voltworks/blockstates/compressor.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/compressor_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/compressor_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/compressor_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/compressor_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/compressor_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/compressor_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/compressor_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/compressor_front_on",
+          "y": 270
+        }
+      }
+    },
+    "assets/voltworks/blockstates/copper_cable.json": {
+      "variants": {
+        "": {
+          "model": "voltworks:block/copper_cable"
+        }
+      }
+    },
+    "assets/voltworks/blockstates/deepslate_tin_ore.json": {
+      "variants": {
+        "": {
+          "model": "voltworks:block/deepslate_tin_ore"
+        }
+      }
+    },
+    "assets/voltworks/blockstates/electric_furnace.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/electric_furnace_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/electric_furnace_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/electric_furnace_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/electric_furnace_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/electric_furnace_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/electric_furnace_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/electric_furnace_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/electric_furnace_front_on",
+          "y": 270
+        }
+      }
+    },
+    "assets/voltworks/blockstates/extractor.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/extractor_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/extractor_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/extractor_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/extractor_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/extractor_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/extractor_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/extractor_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/extractor_front_on",
+          "y": 270
+        }
+      }
+    },
+    "assets/voltworks/blockstates/gelwood_leaves.json": {
+      "variants": {
+        "": {
+          "model": "voltworks:block/gelwood_leaves"
+        }
+      }
+    },
+    "assets/voltworks/blockstates/gelwood_log.json": {
+      "variants": {
+        "axis=x": {
+          "model": "voltworks:block/gelwood_log",
+          "x": 90
+        },
+        "axis=y": {
+          "model": "voltworks:block/gelwood_log"
+        },
+        "axis=z": {
+          "model": "voltworks:block/gelwood_log",
+          "x": 90,
+          "y": 90
+        }
+      }
+    },
+    "assets/voltworks/blockstates/gelwood_sapling.json": {
+      "variants": {
+        "": {
+          "model": "voltworks:block/gelwood_sapling"
+        }
+      }
+    },
+    "assets/voltworks/blockstates/insulated_cable.json": {
+      "variants": {
+        "": {
+          "model": "voltworks:block/insulated_cable"
+        }
+      }
+    },
+    "assets/voltworks/blockstates/macerator.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/macerator_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/macerator_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/macerator_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/macerator_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/macerator_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/macerator_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/macerator_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/macerator_front_on",
+          "y": 270
+        }
+      }
+    },
+    "assets/voltworks/blockstates/solid_fuel_generator.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/solid_fuel_generator_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/solid_fuel_generator_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/solid_fuel_generator_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/solid_fuel_generator_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/solid_fuel_generator_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/solid_fuel_generator_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/solid_fuel_generator_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/solid_fuel_generator_front_on",
+          "y": 270
+        }
+      }
+    },
+    "assets/voltworks/blockstates/tin_block.json": {
+      "variants": {
+        "": {
+          "model": "voltworks:block/tin_block"
+        }
+      }
+    },
+    "assets/voltworks/blockstates/tin_ore.json": {
+      "variants": {
+        "": {
+          "model": "voltworks:block/tin_ore"
+        }
+      }
+    },
+    "assets/voltworks/lang/en_us.json": {
+      "block.voltworks.basic_machine_casing": "Basic Machine Casing",
+      "block.voltworks.batbox": "LV BatBox",
+      "block.voltworks.bronze_block": "Block of Bronze",
+      "block.voltworks.bronze_dust": "Bronze Dust",
+      "block.voltworks.bronze_ingot": "Bronze Ingot",
+      "block.voltworks.bronze_plate": "Bronze Plate",
+      "block.voltworks.coal_block": "Block of Coal",
+      "block.voltworks.coal_dust": "Coal Dust",
+      "block.voltworks.compressor": "Compressor",
+      "block.voltworks.copper_cable": "Copper Cable (Uninsulated)",
+      "block.voltworks.copper_dust": "Copper Dust",
+      "block.voltworks.copper_plate": "Copper Plate",
+      "block.voltworks.deepslate_tin_ore": "Deepslate Tin Ore",
+      "block.voltworks.electric_furnace": "Electric Furnace",
+      "block.voltworks.electronic_circuit": "Electronic Circuit",
+      "block.voltworks.extractor": "Extractor",
+      "block.voltworks.gelwood_leaves": "Gelwood Leaves",
+      "block.voltworks.gelwood_log": "Gelwood Log",
+      "block.voltworks.gelwood_sapling": "Gelwood Sapling",
+      "block.voltworks.gold_dust": "Gold Dust",
+      "block.voltworks.insulated_cable": "Insulated Copper Cable",
+      "block.voltworks.iron_dust": "Iron Dust",
+      "block.voltworks.iron_plate": "Iron Plate",
+      "block.voltworks.macerator": "Macerator",
+      "block.voltworks.raw_tin": "Raw Tin",
+      "block.voltworks.re_battery": "RE-Battery",
+      "block.voltworks.rubber": "Rubber",
+      "block.voltworks.solid_fuel_generator": "Solid Fuel Generator",
+      "block.voltworks.sticky_resin": "Sticky Resin",
+      "block.voltworks.tin_block": "Block of Tin",
+      "block.voltworks.tin_dust": "Tin Dust",
+      "block.voltworks.tin_ingot": "Tin Ingot",
+      "block.voltworks.tin_ore": "Tin Ore",
+      "block.voltworks.tin_plate": "Tin Plate",
+      "block.voltworks.tree_tap": "Tree Tap",
+      "block.voltworks.wrench": "Wrench",
+      "item.voltworks.basic_machine_casing": "Basic Machine Casing",
+      "item.voltworks.batbox": "LV BatBox",
+      "item.voltworks.bronze_block": "Block of Bronze",
+      "item.voltworks.bronze_dust": "Bronze Dust",
+      "item.voltworks.bronze_ingot": "Bronze Ingot",
+      "item.voltworks.bronze_plate": "Bronze Plate",
+      "item.voltworks.coal_block": "Block of Coal",
+      "item.voltworks.coal_dust": "Coal Dust",
+      "item.voltworks.compressor": "Compressor",
+      "item.voltworks.copper_cable": "Copper Cable (Uninsulated)",
+      "item.voltworks.copper_dust": "Copper Dust",
+      "item.voltworks.copper_plate": "Copper Plate",
+      "item.voltworks.deepslate_tin_ore": "Deepslate Tin Ore",
+      "item.voltworks.electric_furnace": "Electric Furnace",
+      "item.voltworks.electronic_circuit": "Electronic Circuit",
+      "item.voltworks.extractor": "Extractor",
+      "item.voltworks.gelwood_leaves": "Gelwood Leaves",
+      "item.voltworks.gelwood_log": "Gelwood Log",
+      "item.voltworks.gelwood_sapling": "Gelwood Sapling",
+      "item.voltworks.gold_dust": "Gold Dust",
+      "item.voltworks.insulated_cable": "Insulated Copper Cable",
+      "item.voltworks.iron_dust": "Iron Dust",
+      "item.voltworks.iron_plate": "Iron Plate",
+      "item.voltworks.macerator": "Macerator",
+      "item.voltworks.raw_tin": "Raw Tin",
+      "item.voltworks.re_battery": "RE-Battery",
+      "item.voltworks.rubber": "Rubber",
+      "item.voltworks.solid_fuel_generator": "Solid Fuel Generator",
+      "item.voltworks.sticky_resin": "Sticky Resin",
+      "item.voltworks.tin_block": "Block of Tin",
+      "item.voltworks.tin_dust": "Tin Dust",
+      "item.voltworks.tin_ingot": "Tin Ingot",
+      "item.voltworks.tin_ore": "Tin Ore",
+      "item.voltworks.tin_plate": "Tin Plate",
+      "item.voltworks.tree_tap": "Tree Tap",
+      "item.voltworks.wrench": "Wrench",
+      "itemGroup.voltworks": "Voltworks",
+      "tooltip.voltworks.capacity": "Capacity: %s VU",
+      "tooltip.voltworks.tier": "%s (%s VU/t)",
+      "tooltip.voltworks.vu": "Stored: %s / %s VU"
+    },
+    "assets/voltworks/lang/ru_ru.json": {
+      "block.voltworks.basic_machine_casing": "Базовый корпус механизма",
+      "block.voltworks.batbox": "LV BatBox",
+      "block.voltworks.bronze_block": "Блок бронзы",
+      "block.voltworks.bronze_dust": "Бронзовая пыль",
+      "block.voltworks.bronze_ingot": "Бронзовый слиток",
+      "block.voltworks.bronze_plate": "Бронзовая пластина",
+      "block.voltworks.coal_block": "Блок угля",
+      "block.voltworks.coal_dust": "Угольная пыль",
+      "block.voltworks.compressor": "Компрессор",
+      "block.voltworks.copper_cable": "Медный кабель (неизолированный)",
+      "block.voltworks.copper_dust": "Медная пыль",
+      "block.voltworks.copper_plate": "Медная пластина",
+      "block.voltworks.deepslate_tin_ore": "Глубокосланцевая оловянная руда",
+      "block.voltworks.electric_furnace": "Электропечь",
+      "block.voltworks.electronic_circuit": "Электросхема",
+      "block.voltworks.extractor": "Экстрактор",
+      "block.voltworks.gelwood_leaves": "Листва гевеи",
+      "block.voltworks.gelwood_log": "Древесина гевеи",
+      "block.voltworks.gelwood_sapling": "Саженец гевеи",
+      "block.voltworks.gold_dust": "Золотая пыль",
+      "block.voltworks.insulated_cable": "Изолированный медный кабель",
+      "block.voltworks.iron_dust": "Железная пыль",
+      "block.voltworks.iron_plate": "Железная пластина",
+      "block.voltworks.macerator": "Дробитель",
+      "block.voltworks.raw_tin": "Сырое олово",
+      "block.voltworks.re_battery": "RE-Battery",
+      "block.voltworks.rubber": "Резина",
+      "block.voltworks.solid_fuel_generator": "Генератор на твёрдом топливе",
+      "block.voltworks.sticky_resin": "Липкая смола",
+      "block.voltworks.tin_block": "Блок олова",
+      "block.voltworks.tin_dust": "Оловянная пыль",
+      "block.voltworks.tin_ingot": "Оловянный слиток",
+      "block.voltworks.tin_ore": "Оловянная руда",
+      "block.voltworks.tin_plate": "Оловянная пластина",
+      "block.voltworks.tree_tap": "Краник",
+      "block.voltworks.wrench": "Гаечный ключ",
+      "item.voltworks.basic_machine_casing": "Базовый корпус механизма",
+      "item.voltworks.batbox": "LV BatBox",
+      "item.voltworks.bronze_block": "Блок бронзы",
+      "item.voltworks.bronze_dust": "Бронзовая пыль",
+      "item.voltworks.bronze_ingot": "Бронзовый слиток",
+      "item.voltworks.bronze_plate": "Бронзовая пластина",
+      "item.voltworks.coal_block": "Блок угля",
+      "item.voltworks.coal_dust": "Угольная пыль",
+      "item.voltworks.compressor": "Компрессор",
+      "item.voltworks.copper_cable": "Медный кабель (неизолированный)",
+      "item.voltworks.copper_dust": "Медная пыль",
+      "item.voltworks.copper_plate": "Медная пластина",
+      "item.voltworks.deepslate_tin_ore": "Глубокосланцевая оловянная руда",
+      "item.voltworks.electric_furnace": "Электропечь",
+      "item.voltworks.electronic_circuit": "Электросхема",
+      "item.voltworks.extractor": "Экстрактор",
+      "item.voltworks.gelwood_leaves": "Листва гевеи",
+      "item.voltworks.gelwood_log": "Древесина гевеи",
+      "item.voltworks.gelwood_sapling": "Саженец гевеи",
+      "item.voltworks.gold_dust": "Золотая пыль",
+      "item.voltworks.insulated_cable": "Изолированный медный кабель",
+      "item.voltworks.iron_dust": "Железная пыль",
+      "item.voltworks.iron_plate": "Железная пластина",
+      "item.voltworks.macerator": "Дробитель",
+      "item.voltworks.raw_tin": "Сырое олово",
+      "item.voltworks.re_battery": "RE-Battery",
+      "item.voltworks.rubber": "Резина",
+      "item.voltworks.solid_fuel_generator": "Генератор на твёрдом топливе",
+      "item.voltworks.sticky_resin": "Липкая смола",
+      "item.voltworks.tin_block": "Блок олова",
+      "item.voltworks.tin_dust": "Оловянная пыль",
+      "item.voltworks.tin_ingot": "Оловянный слиток",
+      "item.voltworks.tin_ore": "Оловянная руда",
+      "item.voltworks.tin_plate": "Оловянная пластина",
+      "item.voltworks.tree_tap": "Краник",
+      "item.voltworks.wrench": "Гаечный ключ",
+      "itemGroup.voltworks": "Voltworks",
+      "tooltip.voltworks.capacity": "Ёмкость: %s VU",
+      "tooltip.voltworks.tier": "%s (%s VU/t)",
+      "tooltip.voltworks.vu": "Заряд: %s / %s VU"
+    },
+    "assets/voltworks/models/block/basic_machine_casing.json": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "voltworks:block/basic_machine_casing"
+      }
+    },
+    "assets/voltworks/models/block/batbox_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/batbox_front_off",
+        "particle": "voltworks:block/batbox_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/batbox_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/batbox_front_on",
+        "particle": "voltworks:block/batbox_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/bronze_block.json": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "voltworks:block/bronze_block"
+      }
+    },
+    "assets/voltworks/models/block/coal_block.json": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "voltworks:block/coal_block"
+      }
+    },
+    "assets/voltworks/models/block/compressor_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/compressor_front_off",
+        "particle": "voltworks:block/compressor_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/compressor_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/compressor_front_on",
+        "particle": "voltworks:block/compressor_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/copper_cable.json": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "voltworks:block/copper_cable"
+      }
+    },
+    "assets/voltworks/models/block/deepslate_tin_ore.json": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "voltworks:block/deepslate_tin_ore"
+      }
+    },
+    "assets/voltworks/models/block/electric_furnace_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/electric_furnace_front_off",
+        "particle": "voltworks:block/electric_furnace_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/electric_furnace_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/electric_furnace_front_on",
+        "particle": "voltworks:block/electric_furnace_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/extractor_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/extractor_front_off",
+        "particle": "voltworks:block/extractor_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/extractor_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/extractor_front_on",
+        "particle": "voltworks:block/extractor_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/gelwood_leaves.json": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "voltworks:block/gelwood_leaves"
+      }
+    },
+    "assets/voltworks/models/block/gelwood_log.json": {
+      "parent": "minecraft:block/cube_column",
+      "textures": {
+        "end": "voltworks:block/gelwood_log_top",
+        "side": "voltworks:block/gelwood_log"
+      }
+    },
+    "assets/voltworks/models/block/gelwood_sapling.json": {
+      "parent": "minecraft:block/cross",
+      "textures": {
+        "cross": "voltworks:block/gelwood_sapling"
+      }
+    },
+    "assets/voltworks/models/block/insulated_cable.json": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "voltworks:block/insulated_cable"
+      }
+    },
+    "assets/voltworks/models/block/macerator_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/macerator_front_off",
+        "particle": "voltworks:block/macerator_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/macerator_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/macerator_front_on",
+        "particle": "voltworks:block/macerator_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/solid_fuel_generator_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/solid_fuel_generator_front_off",
+        "particle": "voltworks:block/solid_fuel_generator_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/solid_fuel_generator_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/solid_fuel_generator_front_on",
+        "particle": "voltworks:block/solid_fuel_generator_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/tin_block.json": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "voltworks:block/tin_block"
+      }
+    },
+    "assets/voltworks/models/block/tin_ore.json": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "voltworks:block/tin_ore"
+      }
+    },
+    "assets/voltworks/models/item/basic_machine_casing.json": {
+      "parent": "voltworks:block/basic_machine_casing",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/batbox.json": {
+      "parent": "voltworks:block/batbox_front_off",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/bronze_block.json": {
+      "parent": "voltworks:block/bronze_block",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/bronze_dust.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/bronze_dust"
+      }
+    },
+    "assets/voltworks/models/item/bronze_ingot.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/bronze_ingot"
+      }
+    },
+    "assets/voltworks/models/item/bronze_plate.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/bronze_plate"
+      }
+    },
+    "assets/voltworks/models/item/coal_block.json": {
+      "parent": "voltworks:block/coal_block",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/coal_dust.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/coal_dust"
+      }
+    },
+    "assets/voltworks/models/item/compressor.json": {
+      "parent": "voltworks:block/compressor_front_off",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/copper_cable.json": {
+      "parent": "voltworks:block/copper_cable",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/copper_dust.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/copper_dust"
+      }
+    },
+    "assets/voltworks/models/item/copper_plate.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/copper_plate"
+      }
+    },
+    "assets/voltworks/models/item/deepslate_tin_ore.json": {
+      "parent": "voltworks:block/deepslate_tin_ore",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/electric_furnace.json": {
+      "parent": "voltworks:block/electric_furnace_front_off",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/electronic_circuit.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/electronic_circuit"
+      }
+    },
+    "assets/voltworks/models/item/extractor.json": {
+      "parent": "voltworks:block/extractor_front_off",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/gelwood_leaves.json": {
+      "parent": "voltworks:block/gelwood_leaves",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/gelwood_log.json": {
+      "parent": "voltworks:block/gelwood_log",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/gelwood_sapling.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:block/gelwood_sapling"
+      }
+    },
+    "assets/voltworks/models/item/gold_dust.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/gold_dust"
+      }
+    },
+    "assets/voltworks/models/item/insulated_cable.json": {
+      "parent": "voltworks:block/insulated_cable",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/iron_dust.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/iron_dust"
+      }
+    },
+    "assets/voltworks/models/item/iron_plate.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/iron_plate"
+      }
+    },
+    "assets/voltworks/models/item/macerator.json": {
+      "parent": "voltworks:block/macerator_front_off",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/raw_tin.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/raw_tin"
+      }
+    },
+    "assets/voltworks/models/item/re_battery.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/re_battery"
+      }
+    },
+    "assets/voltworks/models/item/rubber.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/rubber"
+      }
+    },
+    "assets/voltworks/models/item/solid_fuel_generator.json": {
+      "parent": "voltworks:block/solid_fuel_generator_front_off",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/sticky_resin.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/sticky_resin"
+      }
+    },
+    "assets/voltworks/models/item/tin_block.json": {
+      "parent": "voltworks:block/tin_block",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/tin_dust.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/tin_dust"
+      }
+    },
+    "assets/voltworks/models/item/tin_ingot.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/tin_ingot"
+      }
+    },
+    "assets/voltworks/models/item/tin_ore.json": {
+      "parent": "voltworks:block/tin_ore",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/tin_plate.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/tin_plate"
+      }
+    },
+    "assets/voltworks/models/item/tree_tap.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/tree_tap"
+      }
+    },
+    "assets/voltworks/models/item/wrench.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/wrench"
+      }
+    },
+    "data/forge/tags/blocks/ores/tin.json": {
+      "replace": false,
+      "values": [
+        "voltworks:tin_ore",
+        "voltworks:deepslate_tin_ore"
+      ]
+    },
+    "data/forge/tags/items/cables.json": {
+      "replace": false,
+      "values": [
+        "voltworks:copper_cable",
+        "voltworks:insulated_cable"
+      ]
+    },
+    "data/forge/tags/items/dusts/bronze.json": {
+      "replace": false,
+      "values": [
+        "voltworks:bronze_dust"
+      ]
+    },
+    "data/forge/tags/items/dusts/coal.json": {
+      "replace": false,
+      "values": [
+        "voltworks:coal_dust"
+      ]
+    },
+    "data/forge/tags/items/dusts/copper.json": {
+      "replace": false,
+      "values": [
+        "voltworks:copper_dust"
+      ]
+    },
+    "data/forge/tags/items/dusts/gold.json": {
+      "replace": false,
+      "values": [
+        "voltworks:gold_dust"
+      ]
+    },
+    "data/forge/tags/items/dusts/iron.json": {
+      "replace": false,
+      "values": [
+        "voltworks:iron_dust"
+      ]
+    },
+    "data/forge/tags/items/dusts/tin.json": {
+      "replace": false,
+      "values": [
+        "voltworks:tin_dust"
+      ]
+    },
+    "data/forge/tags/items/ingots/bronze.json": {
+      "replace": false,
+      "values": [
+        "voltworks:bronze_ingot"
+      ]
+    },
+    "data/forge/tags/items/ingots/tin.json": {
+      "replace": false,
+      "values": [
+        "voltworks:tin_ingot"
+      ]
+    },
+    "data/forge/tags/items/ores/tin.json": {
+      "replace": false,
+      "values": [
+        "voltworks:tin_ore",
+        "voltworks:deepslate_tin_ore"
+      ]
+    },
+    "data/forge/tags/items/plates/bronze.json": {
+      "replace": false,
+      "values": [
+        "voltworks:bronze_plate"
+      ]
+    },
+    "data/forge/tags/items/plates/copper.json": {
+      "replace": false,
+      "values": [
+        "voltworks:copper_plate"
+      ]
+    },
+    "data/forge/tags/items/plates/iron.json": {
+      "replace": false,
+      "values": [
+        "voltworks:iron_plate"
+      ]
+    },
+    "data/forge/tags/items/plates/tin.json": {
+      "replace": false,
+      "values": [
+        "voltworks:tin_plate"
+      ]
+    },
+    "data/forge/tags/items/raw_materials/tin.json": {
+      "replace": false,
+      "values": [
+        "voltworks:raw_tin"
+      ]
+    },
+    "data/forge/tags/items/rubber.json": {
+      "replace": false,
+      "values": [
+        "voltworks:rubber"
+      ]
+    },
+    "data/forge/worldgen/biome_modifiers/add_gelwood_tree.json": {
+      "biomes": "#forge:is_overworld",
+      "features": "voltworks:gelwood_tree",
+      "step": "vegetal_decoration",
+      "type": "forge:add_features"
+    },
+    "data/forge/worldgen/biome_modifiers/add_tin_ore.json": {
+      "biomes": "#forge:is_overworld",
+      "features": "voltworks:tin_ore",
+      "step": "underground_ores",
+      "type": "forge:add_features"
+    },
+    "data/voltworks/loot_tables/blocks/basic_machine_casing.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:basic_machine_casing",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/batbox.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:basic_machine_casing",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/bronze_block.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:bronze_block",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/coal_block.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:coal_block",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/compressor.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:basic_machine_casing",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/copper_cable.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:copper_cable",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/deepslate_tin_ore.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:raw_tin",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/electric_furnace.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:basic_machine_casing",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/extractor.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:basic_machine_casing",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/gelwood_leaves.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:gelwood_leaves",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/gelwood_log.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:gelwood_log",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/gelwood_sapling.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:gelwood_sapling",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/insulated_cable.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:insulated_cable",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/macerator.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:basic_machine_casing",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/solid_fuel_generator.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:basic_machine_casing",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/tin_block.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:tin_block",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/tin_ore.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:raw_tin",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/recipes/basic_machine_casing.json": {
+      "key": {
+        "P": {
+          "item": "voltworks:iron_plate"
+        }
+      },
+      "pattern": [
+        "PPP",
+        "P P",
+        "PPP"
+      ],
+      "result": {
+        "item": "voltworks:basic_machine_casing"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/batbox.json": {
+      "key": {
+        "B": {
+          "item": "voltworks:re_battery"
+        },
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "E": {
+          "item": "voltworks:electronic_circuit"
+        },
+        "P": {
+          "item": "voltworks:iron_plate"
+        }
+      },
+      "pattern": [
+        "PPP",
+        "CBC",
+        "ECE"
+      ],
+      "result": {
+        "item": "voltworks:batbox"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/bronze_ingot.json": {
+      "ingredients": [
+        {
+          "item": "minecraft:copper_ingot"
+        },
+        {
+          "item": "voltworks:tin_ingot"
+        }
+      ],
+      "result": {
+        "count": 2,
+        "item": "voltworks:bronze_ingot"
+      },
+      "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/bronze_plate.json": {
+      "ingredients": [
+        {
+          "item": "voltworks:bronze_ingot"
+        }
+      ],
+      "result": {
+        "item": "voltworks:bronze_plate"
+      },
+      "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/compressor.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "E": {
+          "item": "voltworks:electronic_circuit"
+        },
+        "M": {
+          "item": "minecraft:anvil"
+        },
+        "P": {
+          "item": "voltworks:iron_plate"
+        }
+      },
+      "pattern": [
+        "PPP",
+        "CMC",
+        " E "
+      ],
+      "result": {
+        "item": "voltworks:compressor"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/compressor/four_bronze_dust_to_bronze_block.json": {
+      "energy": 12,
+      "input": {
+        "item": "voltworks:bronze_dust"
+      },
+      "input_count": 4,
+      "result": {
+        "item": "voltworks:bronze_block"
+      },
+      "time": 160,
+      "type": "voltworks:compressor"
+    },
+    "data/voltworks/recipes/compressor/four_coal_dust_to_coal_block.json": {
+      "energy": 12,
+      "input": {
+        "item": "voltworks:coal_dust"
+      },
+      "input_count": 4,
+      "result": {
+        "item": "voltworks:coal_block"
+      },
+      "time": 160,
+      "type": "voltworks:compressor"
+    },
+    "data/voltworks/recipes/compressor/four_copper_dust_to_minecraft_copper_block.json": {
+      "energy": 12,
+      "input": {
+        "item": "voltworks:copper_dust"
+      },
+      "input_count": 4,
+      "result": {
+        "item": "minecraft:copper_block"
+      },
+      "time": 160,
+      "type": "voltworks:compressor"
+    },
+    "data/voltworks/recipes/compressor/four_gold_dust_to_minecraft_gold_block.json": {
+      "energy": 12,
+      "input": {
+        "item": "voltworks:gold_dust"
+      },
+      "input_count": 4,
+      "result": {
+        "item": "minecraft:gold_block"
+      },
+      "time": 160,
+      "type": "voltworks:compressor"
+    },
+    "data/voltworks/recipes/compressor/four_iron_dust_to_minecraft_iron_block.json": {
+      "energy": 12,
+      "input": {
+        "item": "voltworks:iron_dust"
+      },
+      "input_count": 4,
+      "result": {
+        "item": "minecraft:iron_block"
+      },
+      "time": 160,
+      "type": "voltworks:compressor"
+    },
+    "data/voltworks/recipes/compressor/four_tin_dust_to_tin_block.json": {
+      "energy": 12,
+      "input": {
+        "item": "voltworks:tin_dust"
+      },
+      "input_count": 4,
+      "result": {
+        "item": "voltworks:tin_block"
+      },
+      "time": 160,
+      "type": "voltworks:compressor"
+    },
+    "data/voltworks/recipes/compressor/minecraft_copper_ingot_to_copper_plate.json": {
+      "energy": 8,
+      "input": {
+        "item": "minecraft:copper_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:copper_plate"
+      },
+      "time": 120,
+      "type": "voltworks:compressor"
+    },
+    "data/voltworks/recipes/compressor/minecraft_iron_ingot_to_iron_plate.json": {
+      "energy": 8,
+      "input": {
+        "item": "minecraft:iron_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:iron_plate"
+      },
+      "time": 120,
+      "type": "voltworks:compressor"
+    },
+    "data/voltworks/recipes/compressor/voltworks_bronze_ingot_to_bronze_plate.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:bronze_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:bronze_plate"
+      },
+      "time": 120,
+      "type": "voltworks:compressor"
+    },
+    "data/voltworks/recipes/compressor/voltworks_tin_ingot_to_tin_plate.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:tin_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:tin_plate"
+      },
+      "time": 120,
+      "type": "voltworks:compressor"
+    },
+    "data/voltworks/recipes/copper_cable.json": {
+      "key": {
+        "C": {
+          "item": "minecraft:copper_ingot"
+        }
+      },
+      "pattern": [
+        "CCC"
+      ],
+      "result": {
+        "count": 6,
+        "item": "voltworks:copper_cable"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/copper_plate.json": {
+      "ingredients": [
+        {
+          "item": "minecraft:copper_ingot"
+        }
+      ],
+      "result": {
+        "item": "voltworks:copper_plate"
+      },
+      "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/electric_furnace.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "E": {
+          "item": "voltworks:electronic_circuit"
+        },
+        "M": {
+          "item": "minecraft:furnace"
+        },
+        "P": {
+          "item": "voltworks:iron_plate"
+        }
+      },
+      "pattern": [
+        "PPP",
+        "CMC",
+        " E "
+      ],
+      "result": {
+        "item": "voltworks:electric_furnace"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/electronic_circuit.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "P": {
+          "item": "voltworks:iron_plate"
+        },
+        "R": {
+          "item": "minecraft:redstone"
+        }
+      },
+      "pattern": [
+        " C ",
+        "RPR",
+        " C "
+      ],
+      "result": {
+        "item": "voltworks:electronic_circuit"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/extractor.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "E": {
+          "item": "voltworks:electronic_circuit"
+        },
+        "M": {
+          "item": "voltworks:rubber"
+        },
+        "P": {
+          "item": "voltworks:iron_plate"
+        }
+      },
+      "pattern": [
+        "PPP",
+        "CMC",
+        " E "
+      ],
+      "result": {
+        "item": "voltworks:extractor"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/extractor/voltworks_gelwood_sapling_to_rubber.json": {
+      "energy": 6,
+      "input": {
+        "item": "voltworks:gelwood_sapling"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:rubber"
+      },
+      "time": 80,
+      "type": "voltworks:extractor"
+    },
+    "data/voltworks/recipes/extractor/voltworks_sticky_resin_to_rubber.json": {
+      "energy": 6,
+      "input": {
+        "item": "voltworks:sticky_resin"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 3,
+        "item": "voltworks:rubber"
+      },
+      "time": 120,
+      "type": "voltworks:extractor"
+    },
+    "data/voltworks/recipes/insulated_cable.json": {
+      "ingredients": [
+        {
+          "item": "voltworks:copper_cable"
+        },
+        {
+          "item": "voltworks:rubber"
+        }
+      ],
+      "result": {
+        "count": 2,
+        "item": "voltworks:insulated_cable"
+      },
+      "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/iron_plate.json": {
+      "ingredients": [
+        {
+          "item": "minecraft:iron_ingot"
+        }
+      ],
+      "result": {
+        "item": "voltworks:iron_plate"
+      },
+      "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/macerator.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "E": {
+          "item": "voltworks:electronic_circuit"
+        },
+        "M": {
+          "item": "voltworks:iron_plate"
+        },
+        "P": {
+          "item": "voltworks:iron_plate"
+        }
+      },
+      "pattern": [
+        "PPP",
+        "CMC",
+        " E "
+      ],
+      "result": {
+        "item": "voltworks:macerator"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/macerator/minecraft_coal_to_coal_dust.json": {
+      "energy": 4,
+      "input": {
+        "item": "minecraft:coal"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:coal_dust"
+      },
+      "time": 100,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/minecraft_copper_ingot_to_copper_dust.json": {
+      "energy": 4,
+      "input": {
+        "item": "minecraft:copper_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:copper_dust"
+      },
+      "time": 100,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/minecraft_copper_ore_to_copper_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "minecraft:copper_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 2,
+        "item": "voltworks:copper_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/minecraft_deepslate_copper_ore_to_copper_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "minecraft:deepslate_copper_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 2,
+        "item": "voltworks:copper_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/minecraft_deepslate_gold_ore_to_gold_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "minecraft:deepslate_gold_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 2,
+        "item": "voltworks:gold_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/minecraft_deepslate_iron_ore_to_iron_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "minecraft:deepslate_iron_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 2,
+        "item": "voltworks:iron_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/minecraft_gold_ingot_to_gold_dust.json": {
+      "energy": 4,
+      "input": {
+        "item": "minecraft:gold_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:gold_dust"
+      },
+      "time": 100,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/minecraft_gold_ore_to_gold_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "minecraft:gold_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 2,
+        "item": "voltworks:gold_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/minecraft_iron_ingot_to_iron_dust.json": {
+      "energy": 4,
+      "input": {
+        "item": "minecraft:iron_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:iron_dust"
+      },
+      "time": 100,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/minecraft_iron_ore_to_iron_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "minecraft:iron_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 2,
+        "item": "voltworks:iron_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/minecraft_raw_copper_to_copper_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "minecraft:raw_copper"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 2,
+        "item": "voltworks:copper_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/minecraft_raw_gold_to_gold_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "minecraft:raw_gold"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 2,
+        "item": "voltworks:gold_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/minecraft_raw_iron_to_iron_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "minecraft:raw_iron"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 2,
+        "item": "voltworks:iron_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/voltworks_bronze_ingot_to_bronze_dust.json": {
+      "energy": 4,
+      "input": {
+        "item": "voltworks:bronze_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:bronze_dust"
+      },
+      "time": 100,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/voltworks_deepslate_tin_ore_to_tin_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:deepslate_tin_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 2,
+        "item": "voltworks:tin_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/voltworks_raw_tin_to_tin_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:raw_tin"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 2,
+        "item": "voltworks:tin_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/voltworks_tin_ingot_to_tin_dust.json": {
+      "energy": 4,
+      "input": {
+        "item": "voltworks:tin_ingot"
+      },
+      "input_count": 1,
+      "result": {
+        "item": "voltworks:tin_dust"
+      },
+      "time": 100,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/macerator/voltworks_tin_ore_to_tin_dust.json": {
+      "energy": 8,
+      "input": {
+        "item": "voltworks:tin_ore"
+      },
+      "input_count": 1,
+      "result": {
+        "count": 2,
+        "item": "voltworks:tin_dust"
+      },
+      "time": 160,
+      "type": "voltworks:macerator"
+    },
+    "data/voltworks/recipes/minecraft_gold_ingot_from_gold_dust.json": {
+      "cookingtime": 200,
+      "experience": 0.2,
+      "ingredient": {
+        "item": "voltworks:gold_dust"
+      },
+      "result": {
+        "item": "minecraft:gold_ingot"
+      },
+      "type": "minecraft:smelting"
+    },
+    "data/voltworks/recipes/minecraft_iron_ingot_from_iron_dust.json": {
+      "cookingtime": 200,
+      "experience": 0.2,
+      "ingredient": {
+        "item": "voltworks:iron_dust"
+      },
+      "result": {
+        "item": "minecraft:iron_ingot"
+      },
+      "type": "minecraft:smelting"
+    },
+    "data/voltworks/recipes/re_battery.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "P": {
+          "item": "voltworks:iron_plate"
+        },
+        "R": {
+          "item": "voltworks:rubber"
+        }
+      },
+      "pattern": [
+        "PCP",
+        "R R",
+        "PPP"
+      ],
+      "result": {
+        "item": "voltworks:re_battery"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/solid_fuel_generator.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "E": {
+          "item": "voltworks:electronic_circuit"
+        },
+        "F": {
+          "item": "minecraft:furnace"
+        }
+      },
+      "pattern": [
+        "CCC",
+        "ECE",
+        " F "
+      ],
+      "result": {
+        "item": "voltworks:solid_fuel_generator"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/tin_plate.json": {
+      "ingredients": [
+        {
+          "item": "voltworks:tin_ingot"
+        }
+      ],
+      "result": {
+        "item": "voltworks:tin_plate"
+      },
+      "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/tree_tap.json": {
+      "key": {
+        "I": {
+          "item": "minecraft:iron_ingot"
+        },
+        "R": {
+          "item": "voltworks:rubber"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "pattern": [
+        "I ",
+        "SR",
+        " S"
+      ],
+      "result": {
+        "item": "voltworks:tree_tap"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/voltworks_bronze_ingot_from_bronze_dust.json": {
+      "cookingtime": 200,
+      "experience": 0.2,
+      "ingredient": {
+        "item": "voltworks:bronze_dust"
+      },
+      "result": {
+        "item": "voltworks:bronze_ingot"
+      },
+      "type": "minecraft:smelting"
+    },
+    "data/voltworks/recipes/voltworks_tin_ingot_from_deepslate_tin_ore.json": {
+      "cookingtime": 200,
+      "experience": 0.2,
+      "ingredient": {
+        "item": "voltworks:deepslate_tin_ore"
+      },
+      "result": {
+        "item": "voltworks:tin_ingot"
+      },
+      "type": "minecraft:smelting"
+    },
+    "data/voltworks/recipes/voltworks_tin_ingot_from_raw_tin.json": {
+      "cookingtime": 200,
+      "experience": 0.2,
+      "ingredient": {
+        "item": "voltworks:raw_tin"
+      },
+      "result": {
+        "item": "voltworks:tin_ingot"
+      },
+      "type": "minecraft:smelting"
+    },
+    "data/voltworks/recipes/voltworks_tin_ingot_from_tin_ore.json": {
+      "cookingtime": 200,
+      "experience": 0.2,
+      "ingredient": {
+        "item": "voltworks:tin_ore"
+      },
+      "result": {
+        "item": "voltworks:tin_ingot"
+      },
+      "type": "minecraft:smelting"
+    },
+    "data/voltworks/recipes/wrench.json": {
+      "key": {
+        "I": {
+          "item": "minecraft:iron_ingot"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "pattern": [
+        "II ",
+        " S ",
+        " S "
+      ],
+      "result": {
+        "item": "voltworks:wrench"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/worldgen/configured_feature/gelwood_tree.json": {
+      "config": {},
+      "type": "voltworks:gelwood_tree"
+    },
+    "data/voltworks/worldgen/configured_feature/tin_ore.json": {
+      "config": {
+        "discard_chance_on_air_exposure": 0.0,
+        "size": 8,
+        "targets": [
+          {
+            "state": {
+              "Name": "voltworks:tin_ore"
+            },
+            "target": {
+              "block": "minecraft:stone",
+              "predicate_type": "minecraft:block_match"
+            }
+          },
+          {
+            "state": {
+              "Name": "voltworks:deepslate_tin_ore"
+            },
+            "target": {
+              "block": "minecraft:deepslate",
+              "predicate_type": "minecraft:block_match"
+            }
+          }
+        ]
+      },
+      "type": "minecraft:ore"
+    },
+    "data/voltworks/worldgen/placed_feature/gelwood_tree.json": {
+      "feature": "voltworks:gelwood_tree",
+      "placement": [
+        {
+          "count": 2,
+          "type": "minecraft:count"
+        },
+        {
+          "type": "minecraft:in_square"
+        },
+        {
+          "height": {
+            "max_inclusive": {
+              "above_bottom": 80
+            },
+            "min_inclusive": {
+              "above_bottom": 40
+            },
+            "type": "minecraft:trapezoid"
+          },
+          "type": "minecraft:height_range"
+        },
+        {
+          "type": "minecraft:biome"
+        }
+      ]
+    },
+    "data/voltworks/worldgen/placed_feature/tin_ore.json": {
+      "feature": "voltworks:tin_ore",
+      "placement": [
+        {
+          "count": 10,
+          "type": "minecraft:count"
+        },
+        {
+          "type": "minecraft:in_square"
+        },
+        {
+          "height": {
+            "max_inclusive": {
+              "above_bottom": 72
+            },
+            "min_inclusive": {
+              "above_bottom": 0
+            },
+            "type": "minecraft:trapezoid"
+          },
+          "type": "minecraft:height_range"
+        },
+        {
+          "type": "minecraft:biome"
+        }
+      ]
+    }
+  }
+}

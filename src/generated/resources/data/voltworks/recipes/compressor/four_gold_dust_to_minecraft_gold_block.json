@@ -1,0 +1,12 @@
+{
+  "type": "voltworks:compressor",
+  "input": {
+    "item": "voltworks:gold_dust"
+  },
+  "input_count": 4,
+  "result": {
+    "item": "minecraft:gold_block"
+  },
+  "energy": 12,
+  "time": 160
+}

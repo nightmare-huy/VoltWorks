@@ -1,0 +1,136 @@
+package com.voltworks.network;
+
+import com.voltworks.energy.IVUStorage;
+import com.voltworks.energy.SideStorageView;
+import com.voltworks.energy.VUCapability;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.common.util.LazyOptional;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
+import java.util.WeakHashMap;
+
+/** Server-side, dirty-driven cable network registry. */
+public final class VoltNetworkManager {
+    private static final Map<Level, NetworkState> STATES = new WeakHashMap<>();
+
+    private VoltNetworkManager() {
+    }
+
+    public static void onLevelTick(TickEvent.LevelTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || event.level.isClientSide) {
+            return;
+        }
+        state(event.level).tick();
+    }
+
+    public static void register(CableBlockEntity cable) {
+        Level level = cable.getLevel();
+        if (level != null && !level.isClientSide) {
+            NetworkState state = state(level);
+            state.cables.put(cable.getBlockPos(), cable);
+            state.dirty = true;
+        }
+    }
+
+    public static void unregister(CableBlockEntity cable) {
+        Level level = cable.getLevel();
+        if (level != null && !level.isClientSide) {
+            NetworkState state = state(level);
+            state.cables.remove(cable.getBlockPos());
+            state.dirty = true;
+        }
+    }
+
+    public static void markDirty(Level level, BlockPos pos) {
+        if (!level.isClientSide) {
+            state(level).dirty = true;
+        }
+    }
+
+    private static NetworkState state(Level level) {
+        return STATES.computeIfAbsent(level, NetworkState::new);
+    }
+
+    private static final class NetworkState {
+        private final Level level;
+        private final Map<BlockPos, CableBlockEntity> cables = new HashMap<>();
+        private java.util.List<Set<BlockPos>> networks = new ArrayList<>();
+        private boolean dirty = true;
+
+        private NetworkState(Level level) {
+            this.level = level;
+        }
+
+        private void tick() {
+            cables.entrySet().removeIf(entry -> entry.getValue().isRemoved()
+                    || level.getBlockEntity(entry.getKey()) != entry.getValue());
+            for (CableBlockEntity cable : cables.values()) {
+                cable.tick();
+            }
+            if (dirty) {
+                rebuild();
+            }
+            for (Set<BlockPos> network : networks) {
+                transfer(network);
+            }
+        }
+
+        private void rebuild() {
+            networks = VoltNetwork.connectedComponents(cables.keySet(), pos -> {
+                java.util.List<BlockPos> adjacent = new ArrayList<>(6);
+                for (Direction direction : Direction.values()) {
+                    BlockPos next = pos.relative(direction);
+                    if (cables.containsKey(next)) {
+                        adjacent.add(next);
+                    }
+                }
+                return adjacent;
+            });
+            dirty = false;
+        }
+
+        private void transfer(Set<BlockPos> network) {
+            Map<EndpointKey, VoltNetwork.Endpoint> endpoints = new LinkedHashMap<>();
+            for (BlockPos cablePos : network) {
+                for (Direction direction : Direction.values()) {
+                    BlockPos endpointPos = cablePos.relative(direction);
+                    if (cables.containsKey(endpointPos)) {
+                        continue;
+                    }
+                    BlockEntity blockEntity = level.getBlockEntity(endpointPos);
+                    if (blockEntity == null) {
+                        continue;
+                    }
+                    Direction side = direction.getOpposite();
+                    LazyOptional<IVUStorage> capability = blockEntity.getCapability(VUCapability.VU_STORAGE, side);
+                    if (capability.isPresent()) {
+                        IVUStorage storage = capability.orElseThrow(() -> new IllegalStateException("Empty VU capability"));
+                        IVUStorage view = storage instanceof SideStorageView ? storage : new SideStorageView(storage, side);
+                        endpoints.putIfAbsent(new EndpointKey(endpointPos, side),
+                                new VoltNetwork.Endpoint(view, endpointPos));
+                    }
+                }
+            }
+            int moved = VoltNetwork.transfer(new ArrayList<>(endpoints.values()), 32);
+            if (moved > 0) {
+                for (BlockPos cablePos : network) {
+                    CableBlockEntity cable = cables.get(cablePos);
+                    if (cable != null) {
+                        cable.markEnergized();
+                    }
+                }
+            }
+        }
+
+        private record EndpointKey(BlockPos pos, Direction side) {
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "voltworks:macerator",
+  "input": {
+    "item": "minecraft:raw_gold"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:gold_dust",
+    "count": 2
+  },
+  "energy": 8,
+  "time": 160
+}

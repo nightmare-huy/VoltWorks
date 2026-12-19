@@ -1,0 +1,12 @@
+{
+  "type": "voltworks:macerator",
+  "input": {
+    "item": "minecraft:coal"
+  },
+  "input_count": 1,
+  "result": {
+    "item": "voltworks:coal_dust"
+  },
+  "energy": 4,
+  "time": 100
+}

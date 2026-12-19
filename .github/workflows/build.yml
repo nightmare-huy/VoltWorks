@@ -1,0 +1,151 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Set up Gradle 8.8
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Make wrapper executable
+        run: chmod +x gradlew
+      - name: Install preview dependencies
+        run: python3 -m pip install Pillow==13.0.0
+      - name: Regenerate and validate committed assets
+        id: regen
+        run: |
+          set -o pipefail
+          {
+            python3 scripts/generate_assets.py
+            python3 scripts/visual_report.py
+            python3 scripts/validate_assets.py
+            git diff --exit-code
+          } 2>&1 | tee regen.log
+      - name: Publish regeneration diagnostics
+        if: always() && steps.regen.outcome == 'failure'
+        run: |
+          tail -200 regen.log | while IFS= read -r line; do echo "::error::REGEN $line"; done
+          git diff --name-only | while IFS= read -r line; do echo "::error::REGENERATED FILE CHANGED $line"; done
+          exit 1
+      - name: Run unit tests
+        id: unit
+        run: |
+          set -o pipefail
+          gradle test --no-daemon 2>&1 | tee unit.log
+      - name: Publish unit test diagnostics
+        if: always() && steps.unit.outcome == 'failure'
+        run: |
+          tail -220 unit.log | while IFS= read -r line; do echo "::error::UNIT $line"; done
+          exit 1
+      - name: Run DataGen
+        id: datagen
+        if: success()
+        run: |
+          set -o pipefail
+          gradle runData --no-daemon 2>&1 | tee datagen.log
+      - name: Publish DataGen diagnostics
+        if: always() && steps.datagen.outcome == 'failure'
+        run: |
+          tail -220 datagen.log | while IFS= read -r line; do echo "::error::DATAGEN $line"; done
+          exit 1
+      - name: Build mod
+        id: assemble
+        if: success()
+        run: |
+          set -o pipefail
+          gradle build --no-daemon 2>&1 | tee build.log
+      - name: Publish build diagnostics
+        if: always() && steps.assemble.outcome == 'failure'
+        run: |
+          tail -220 build.log | while IFS= read -r line; do echo "::error::BUILD $line"; done
+          exit 1
+      - name: Run Forge GameTests in a Minecraft world
+        id: gametest
+        if: success()
+        run: |
+          set +e
+          timeout 240s gradle runGameTestServer --no-daemon > gametest.log 2>&1
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ]; then
+            tail -160 gametest.log
+            exit "$status"
+          fi
+          grep -E 'GameTest|Game test|game test|Game tests|Voltworks' gametest.log | head -80 || true
+      - name: Publish GameTest diagnostics
+        if: always() && steps.gametest.outcome == 'failure'
+        run: |
+          tail -260 gametest.log | while IFS= read -r line; do echo "::error::GAMETEST $line"; done
+          exit 1
+      - name: Smoke test dedicated server
+        id: server
+        if: success()
+        run: |
+          mkdir -p run
+          echo 'eula=true' > run/eula.txt
+          touch run/server.properties
+          set +e
+          timeout 120s gradle runServer --no-daemon > server.log 2>&1
+          status=$?
+          set -e
+          if grep -q 'Done (' server.log; then
+            echo 'Dedicated server reached Done'
+            exit 0
+          fi
+          tail -120 server.log
+          exit "${status:-1}"
+      - name: Check game logs for asset and recipe errors
+        if: always()
+        run: |
+          logs=()
+          for log in unit.log datagen.log build.log gametest.log server.log logs/latest.log run/logs/latest.log run-data/logs/latest.log; do
+            if [ -f "$log" ]; then logs+=("$log"); fi
+          done
+          python3 scripts/check_game_logs.py "${logs[@]}"
+      - name: Upload mod jar
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voltworks-${{ github.sha }}
+          path: build/libs/*.jar
+          if-no-files-found: error
+      - name: Upload visual previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voltworks-visual-previews-${{ github.sha }}
+          path: docs/screenshots/*.png
+          if-no-files-found: warn
+      - name: Upload diagnostics logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: voltworks-logs-${{ github.sha }}
+          path: |
+            *.log
+            logs/latest.log
+            run/logs/latest.log
+            run-data/logs/latest.log
+          if-no-files-found: warn

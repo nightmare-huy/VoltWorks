@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "RPR",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "voltworks:copper_cable"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "P": {
+      "item": "voltworks:iron_plate"
+    }
+  },
+  "result": {
+    "item": "voltworks:electronic_circuit"
+  }
+}
