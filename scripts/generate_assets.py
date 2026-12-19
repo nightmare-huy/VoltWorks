@@ -857,6 +857,50 @@ def draw_rod(dark: str, main: str, light: str) -> Image.Image:
     return image
 
 
+def draw_fluid_still(dark: str, base: str, light: str) -> Image.Image:
+    """Seamless16x16 still-fluid sheet: deterministic mottled cells."""
+    image = Image.new("RGBA", (16, 16), rgba(base))
+    px = image.load()
+    for y in range(16):
+        for x in range(16):
+            v = (x * 7 + y * 13 + (x * y) % 5) % 11
+            if v < 3:
+                px[x, y] = rgba(dark)
+            elif v > 8:
+                px[x, y] = rgba(light)
+    return image
+
+
+def draw_fluid_flow(dark: str, base: str, light: str) -> Image.Image:
+    """Seamless16x16 flowing-fluid sheet: horizontal streaks with a wave."""
+    image = Image.new("RGBA", (16, 16), rgba(base))
+    px = image.load()
+    for y in range(16):
+        wave = (y * 3) % 16
+        for x in range(16):
+            v = (x + wave) % 8
+            if v < 2:
+                px[x, y] = rgba(dark)
+            elif v == 5:
+                px[x, y] = rgba(light)
+    return image
+
+
+def draw_bucket(fluid_dark: str, fluid_main: str) -> Image.Image:
+    """Iron bucket filled with the given fluid colour."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    # handle
+    draw.arc((4, 1, 11, 8), 200, 340, fill=rgba("#8A9096"), width=1)
+    # body
+    draw.polygon([(3, 6), (12, 6), (11, 14), (4, 14)], fill=rgba("#9AA0A6"))
+    draw.polygon([(4, 7), (11, 7), (10, 13), (5, 13)], fill=rgba(fluid_main))
+    draw.line([(4, 7), (11, 7)], fill=rgba(fluid_dark))
+    draw.line([(5, 8), (5, 12)], fill=rgba("#B8BEC4"))
+    draw.line([(10, 8), (10, 12)], fill=rgba("#6E747A"))
+    return image
+
+
 def draw_adv_circuit() -> Image.Image:
     """Advanced circuit: green board, gold pads, black chip."""
     image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
@@ -978,6 +1022,15 @@ def make_item_textures() -> None:
     save(draw_rod("#4A5055", "#7E868C", "#B9C0C5"), "item", "steel_rod")
     save(draw_rod("#7F858A", "#C8CDD2", "#EDF1F4"), "item", "aluminum_rod")
     save(draw_rod("#35383D", "#868B94", "#C4C9D1"), "item", "titanium_rod")
+    save(draw_fluid_still("#C9CDD1", "#EDEFF1", "#FFFFFF"), "block", "steam_still")
+    save(draw_fluid_flow("#C9CDD1", "#EDEFF1", "#FFFFFF"), "block", "steam_flow")
+    save(draw_fluid_still("#7FB6D9", "#BFE3F5", "#E6F5FD"), "block", "oxygen_still")
+    save(draw_fluid_flow("#7FB6D9", "#BFE3F5", "#E6F5FD"), "block", "oxygen_flow")
+    save(draw_fluid_still("#9CC9BE", "#D8F2EC", "#EEFAF7"), "block", "hydrogen_still")
+    save(draw_fluid_flow("#9CC9BE", "#D8F2EC", "#EEFAF7"), "block", "hydrogen_flow")
+    save(draw_fluid_still("#3D2A1A", "#6B4A2F", "#8A6444"), "block", "liquid_rubber_still")
+    save(draw_fluid_flow("#3D2A1A", "#6B4A2F", "#8A6444"), "block", "liquid_rubber_flow")
+    save(draw_bucket("#3D2A1A", "#6B4A2F"), "item", "liquid_rubber_bucket")
     save(draw_adv_circuit(), "item", "advanced_circuit")
     save(draw_rotor(advanced=False), "item", "steel_turbine_rotor")
     save(draw_rotor(advanced=True), "item", "titanium_carbon_turbine_rotor")
@@ -1213,6 +1266,7 @@ def make_models_and_states() -> None:
                    "titanium_plate", "carbon_fiber", "carbon_mesh", "carbon_plate", "gold_wire",
                    "copper_wire", "iron_wire", "aluminum_wire", "steel_wire",
                    "iron_rod", "copper_rod", "steel_rod", "aluminum_rod", "titanium_rod",
+                   "liquid_rubber_bucket",
                    "advanced_circuit", "steel_turbine_rotor", "titanium_carbon_turbine_rotor"]
     for name in item_models:
         dump(f"assets/voltworks/models/item/{name}.json", model("minecraft:item/generated", {"layer0": f"voltworks:item/{name}"}))
@@ -1255,6 +1309,7 @@ EN = {
     "aluminum_wire": "Aluminum Wire", "steel_wire": "Steel Wire",
     "iron_rod": "Iron Rod", "copper_rod": "Copper Rod", "steel_rod": "Steel Rod",
     "aluminum_rod": "Aluminum Rod", "titanium_rod": "Titanium Rod",
+    "liquid_rubber_bucket": "Rubber Bucket",
     "steel_turbine_rotor": "Steel Turbine Rotor", "titanium_carbon_turbine_rotor": "Titanium-Carbon Turbine Rotor",
 }
 RU = {
@@ -1287,6 +1342,7 @@ RU = {
     "aluminum_wire": "Алюминиевая проволока", "steel_wire": "Стальная проволока",
     "iron_rod": "Железный стержень", "copper_rod": "Медный стержень", "steel_rod": "Стальной стержень",
     "aluminum_rod": "Алюминиевый стержень", "titanium_rod": "Титановый стержень",
+    "liquid_rubber_bucket": "Ковш с жидкой резиной",
     "mv_macerator": "MV дробилка", "mv_compressor": "MV пресс", "mv_extractor": "MV экстрактор",
     "mv_electric_furnace": "MV электропечь", "electric_blast_furnace": "Электродоменная печь",
     "metal_former": "Металлоформовщик",
@@ -1340,6 +1396,11 @@ UI = {
         "gui.voltworks.form.rod": "Rod",
         "gui.voltworks.form.tooltip": "Forming mode: plate, wire or rod",
         "gui.voltworks.form.tooltip2": "Only recipes of the active mode run",
+        "fluid.voltworks.steam": "Steam", "fluid_type.voltworks.steam": "Steam",
+        "fluid.voltworks.oxygen": "Oxygen", "fluid_type.voltworks.oxygen": "Oxygen",
+        "fluid.voltworks.hydrogen": "Hydrogen", "fluid_type.voltworks.hydrogen": "Hydrogen",
+        "fluid.voltworks.liquid_rubber": "Liquid Rubber",
+        "fluid_type.voltworks.liquid_rubber": "Liquid Rubber",
         "guide.voltworks.title": "VoltWorks Manual",
         "guide.voltworks.toc": "Contents",
         "guide.voltworks.c1.t": "Energy and Volt Units",
@@ -1415,6 +1476,11 @@ UI = {
         "gui.voltworks.form.rod": "Стержень",
         "gui.voltworks.form.tooltip": "Режим формовки: пластина, проволока или стержень",
         "gui.voltworks.form.tooltip2": "Работают только рецепты активного режима",
+        "fluid.voltworks.steam": "Пар", "fluid_type.voltworks.steam": "Пар",
+        "fluid.voltworks.oxygen": "Кислород", "fluid_type.voltworks.oxygen": "Кислород",
+        "fluid.voltworks.hydrogen": "Водород", "fluid_type.voltworks.hydrogen": "Водород",
+        "fluid.voltworks.liquid_rubber": "Жидкая резина",
+        "fluid_type.voltworks.liquid_rubber": "Жидкая резина",
         "guide.voltworks.title": "Руководство VoltWorks",
         "guide.voltworks.toc": "Содержание",
         "guide.voltworks.c1.t": "Энергия и вольт-единицы",

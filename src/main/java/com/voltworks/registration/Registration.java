@@ -35,11 +35,14 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -122,6 +125,11 @@ public final class Registration {
     public static final RegistryObject<Block> MV_ELECTRIC_FURNACE = machine("mv_electric_furnace", MachineType.MV_ELECTRIC_FURNACE);
     public static final RegistryObject<Block> ELECTRIC_BLAST_FURNACE = machine("electric_blast_furnace", MachineType.ELECTRIC_BLAST_FURNACE);
     public static final RegistryObject<Block> METAL_FORMER = machine("metal_former", MachineType.METAL_FORMER);
+
+    // Liquid rubber fluid block: the only VoltWorks fluid that exists in the world.
+    public static final RegistryObject<LiquidBlock> LIQUID_RUBBER_BLOCK = BLOCKS.register("liquid_rubber",
+            () -> new LiquidBlock(com.voltworks.fluid.VoltFluids.LIQUID_RUBBER_FLOWING,
+                    BlockBehaviour.Properties.copy(Blocks.WATER)));
 
     // MV materials: ores, alloy blocks, steel casing and the blast-furnace coil column.
     public static final RegistryObject<Block> NICKEL_ORE = block("nickel_ore",
@@ -217,6 +225,9 @@ public final class Registration {
     public static final RegistryObject<Item> STEEL_ROD = item("steel_rod", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> ALUMINUM_ROD = item("aluminum_rod", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> TITANIUM_ROD = item("titanium_rod", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> LIQUID_RUBBER_BUCKET = item("liquid_rubber_bucket",
+            () -> new BucketItem(com.voltworks.fluid.VoltFluids.LIQUID_RUBBER,
+                    new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
     public static final RegistryObject<Item> ADVANCED_CIRCUIT = item("advanced_circuit", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> STEEL_TURBINE_ROTOR = item("steel_turbine_rotor",
             () -> new Item(new Item.Properties().durability(16_000)));
@@ -329,7 +340,7 @@ public final class Registration {
                 TIN_ORE_ITEM, DEEPSLATE_TIN_ORE_ITEM, RAW_TIN, TIN_INGOT, BRONZE_INGOT,
                 TIN_BLOCK_ITEM, BRONZE_BLOCK_ITEM, COAL_BLOCK_ITEM,
                 GELWOOD_LOG_ITEM, GELWOOD_LEAVES_ITEM, GELWOOD_SAPLING_ITEM,
-                RUBBER, STICKY_RESIN,
+                RUBBER, STICKY_RESIN, LIQUID_RUBBER_BUCKET,
                 BASIC_MACHINE_CASING_ITEM,
                 COPPER_DUST, TIN_DUST, IRON_DUST, GOLD_DUST, BRONZE_DUST, COAL_DUST,
                 IRON_PLATE, COPPER_PLATE, TIN_PLATE, BRONZE_PLATE,
@@ -360,6 +371,8 @@ public final class Registration {
     public static void register(IEventBus bus) {
         BLOCKS.register(bus);
         ITEMS.register(bus);
+        com.voltworks.fluid.VoltFluids.FLUID_TYPES.register(bus);
+        com.voltworks.fluid.VoltFluids.FLUIDS.register(bus);
         CREATIVE_TABS.register(bus);
         BLOCK_ENTITIES.register(bus);
         MENUS.register(bus);

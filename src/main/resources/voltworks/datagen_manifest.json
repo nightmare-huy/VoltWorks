@@ -947,6 +947,7 @@
       "block.voltworks.iron_plate": "Iron Plate",
       "block.voltworks.iron_rod": "Iron Rod",
       "block.voltworks.iron_wire": "Iron Wire",
+      "block.voltworks.liquid_rubber_bucket": "Rubber Bucket",
       "block.voltworks.macerator": "Macerator",
       "block.voltworks.metal_former": "Metal Former",
       "block.voltworks.mfe": "MV MFE",
@@ -994,6 +995,14 @@
       "block.voltworks.voltworks_manual": "VoltWorks Manual",
       "block.voltworks.wire_cutters": "Wire Cutters",
       "block.voltworks.wrench": "Wrench",
+      "fluid.voltworks.hydrogen": "Hydrogen",
+      "fluid.voltworks.liquid_rubber": "Liquid Rubber",
+      "fluid.voltworks.oxygen": "Oxygen",
+      "fluid.voltworks.steam": "Steam",
+      "fluid_type.voltworks.hydrogen": "Hydrogen",
+      "fluid_type.voltworks.liquid_rubber": "Liquid Rubber",
+      "fluid_type.voltworks.oxygen": "Oxygen",
+      "fluid_type.voltworks.steam": "Steam",
       "gui.voltworks.batch.n": "Batch x%s",
       "gui.voltworks.batch.single": "Single",
       "gui.voltworks.batch.tooltip": "Batch smelts8 /16 /64 items in one work cycle",
@@ -1084,6 +1093,7 @@
       "item.voltworks.iron_plate": "Iron Plate",
       "item.voltworks.iron_rod": "Iron Rod",
       "item.voltworks.iron_wire": "Iron Wire",
+      "item.voltworks.liquid_rubber_bucket": "Rubber Bucket",
       "item.voltworks.macerator": "Macerator",
       "item.voltworks.metal_former": "Metal Former",
       "item.voltworks.mfe": "MV MFE",
@@ -1220,6 +1230,7 @@
       "block.voltworks.iron_plate": "Железная пластина",
       "block.voltworks.iron_rod": "Железный стержень",
       "block.voltworks.iron_wire": "Железная проволока",
+      "block.voltworks.liquid_rubber_bucket": "Ковш с жидкой резиной",
       "block.voltworks.macerator": "Дробитель",
       "block.voltworks.metal_former": "Металлоформовщик",
       "block.voltworks.mfe": "MV MFE",
@@ -1267,6 +1278,14 @@
       "block.voltworks.voltworks_manual": "Руководство VoltWorks",
       "block.voltworks.wire_cutters": "Кусачки",
       "block.voltworks.wrench": "Гаечный ключ",
+      "fluid.voltworks.hydrogen": "Водород",
+      "fluid.voltworks.liquid_rubber": "Жидкая резина",
+      "fluid.voltworks.oxygen": "Кислород",
+      "fluid.voltworks.steam": "Пар",
+      "fluid_type.voltworks.hydrogen": "Водород",
+      "fluid_type.voltworks.liquid_rubber": "Жидкая резина",
+      "fluid_type.voltworks.oxygen": "Кислород",
+      "fluid_type.voltworks.steam": "Пар",
       "gui.voltworks.batch.n": "Пакет x%s",
       "gui.voltworks.batch.single": "Одиночная",
       "gui.voltworks.batch.tooltip": "Пакет плавит8 /16 /64 предмета за один цикл",
@@ -1357,6 +1376,7 @@
       "item.voltworks.iron_plate": "Железная пластина",
       "item.voltworks.iron_rod": "Железный стержень",
       "item.voltworks.iron_wire": "Железная проволока",
+      "item.voltworks.liquid_rubber_bucket": "Ковш с жидкой резиной",
       "item.voltworks.macerator": "Дробитель",
       "item.voltworks.metal_former": "Металлоформовщик",
       "item.voltworks.mfe": "MV MFE",
@@ -3467,6 +3487,12 @@
       "parent": "minecraft:item/generated",
       "textures": {
         "layer0": "voltworks:item/iron_wire"
+      }
+    },
+    "assets/voltworks/models/item/liquid_rubber_bucket.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/liquid_rubber_bucket"
       }
     },
     "assets/voltworks/models/item/macerator.json": {
