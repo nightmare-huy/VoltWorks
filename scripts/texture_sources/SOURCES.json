@@ -1,437 +1,576 @@
 {
-  "_comment": "Output -> vendored source mapping for scripts/generate_assets.py. Entries under original_art are drawn procedurally in the generator and use no third-party pixels; dusts/plates additionally receive the deterministic add_volume depth pass.",
-  "original_art": [
-    "item/tin_ingot.png",
-    "item/bronze_ingot.png",
-    "item/tree_tap.png",
-    "item/mining_drill.png",
-    "item/diamond_drill.png",
-    "item/chainsaw.png",
-    "item/wire_cutters.png",
-    "item/soft_mallet.png",
-    "item/multi_tool.png",
-    "item/batpack.png",
-    "item/ore_scanner.png",
-    "item/voltworks_manual.png",
-    "item/overclocker_upgrade.png",
-    "item/energy_upgrade.png",
-    "assets/voltworks/icon.png"
-  ],
-  "outputs": {
-    "block/basic_machine_casing.png": {
-      "src": [
-        "ic2/block/general/machine_side.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/batbox_front_off.png": {
-      "src": [
-        "ic2/block/machine/batbox_front.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/batbox_front_on.png": {
-      "src": [
-        "ic2/block/machine/batbox_front.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/bronze_block.png": {
-      "src": [
-        "mekanism/block/block_bronze.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/coal_block.png": {
-      "src": [
-        "vanilla/blocks/coal_block.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/compressor_front_off.png": {
-      "src": [
-        "ic2/block/machine/compressor_front.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/compressor_front_on.png": {
-      "src": [
-        "ic2/block/machine/compressor_front_active.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/copper_cable.png": {
-      "src": [
-        "ic2/block/wiring/copper_cable_0.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/deepslate_tin_ore.png": {
-      "src": [
-        "mekanism/block/deepslate_tin_ore.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/electric_furnace_front_off.png": {
-      "src": [
-        "ic2/block/machine/electric_furnace_front.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/electric_furnace_front_on.png": {
-      "src": [
-        "ic2/block/machine/electric_furnace_front_active.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/extractor_front_off.png": {
-      "src": [
-        "ic2/block/machine/extractor_front.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/extractor_front_on.png": {
-      "src": [
-        "ic2/block/machine/extractor_front_active.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/gelwood_leaves.png": {
-      "src": [
-        "vanilla/blocks/oak_leaves.png"
-      ],
-      "transform": [
-        "duotone(#1E432E,#6B9455)"
-      ]
-    },
-    "block/gelwood_log.png": {
-      "src": [
-        "vanilla/blocks/dark_oak_log.png"
-      ],
-      "transform": [
-        "duotone(#3E2C1E,#9A7148)"
-      ]
-    },
-    "block/gelwood_log_top.png": {
-      "src": [
-        "vanilla/blocks/dark_oak_log_top.png"
-      ],
-      "transform": [
-        "duotone(#513A2A,#C29A6C)"
-      ]
-    },
-    "block/gelwood_sapling.png": {
-      "src": [
-        "vanilla/blocks/oak_sapling.png"
-      ],
-      "transform": [
-        "duotone(#2E553A,#70B060)"
-      ]
-    },
-    "block/insulated_cable.png": {
-      "src": [
-        "ic2/block/wiring/copper_cable_1_white.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/macerator_front_off.png": {
-      "src": [
-        "ic2/block/machine/macerator_front.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/macerator_front_on.png": {
-      "src": [
-        "ic2/block/machine/macerator_front_active.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/machine_bottom.png": {
-      "src": [
-        "ic2/block/general/machine_bottom.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/machine_side.png": {
-      "src": [
-        "ic2/block/general/machine_side.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/machine_top.png": {
-      "src": [
-        "ic2/block/general/machine_top.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/solid_fuel_generator_front_off.png": {
-      "src": [
-        "ic2/block/machine/generator_front.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/solid_fuel_generator_front_on.png": {
-      "src": [
-        "ic2/block/machine/generator_front_active.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/tin_block.png": {
-      "src": [
-        "mekanism/block/block_tin.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "block/tin_ore.png": {
-      "src": [
-        "mekanism/block/tin_ore.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "gui/batbox_gui.png": {
-      "src": [
-        "vanilla/gui/furnace.png",
-        "mekanism/gui/bar_base.png"
-      ],
-      "transform": [
-        "gui_assemble",
-        "first_frame_or_16",
-        "duotone(#12161A,#2A323A)"
-      ]
-    },
-    "gui/generator_gui.png": {
-      "src": [
-        "vanilla/gui/furnace.png",
-        "mekanism/gui/bar_base.png"
-      ],
-      "transform": [
-        "gui_assemble",
-        "first_frame_or_16",
-        "duotone(#12161A,#2A323A)"
-      ]
-    },
-    "gui/icon_batbox.png": {
-      "src": [
-        "ic2/block/machine/batbox_front.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "gui/icon_generator.png": {
-      "src": [
-        "ic2/block/machine/generator_front.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "gui/icon_machine.png": {
-      "src": [
-        "ic2/block/general/machine_side.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "gui/machine_gui.png": {
-      "src": [
-        "vanilla/gui/furnace.png",
-        "mekanism/gui/bar_base.png"
-      ],
-      "transform": [
-        "gui_assemble",
-        "first_frame_or_16",
-        "duotone(#12161A,#2A323A)"
-      ]
-    },
-    "item/bronze_dust.png": {
-      "src": [
-        "mekanism/item/dust_bronze.png"
-      ],
-      "transform": [
-        "first_frame_or_16",
-        "add_volume"
-      ]
-    },
-    "item/bronze_plate.png": {
-      "src": [
-        "create/item/brass_sheet.png"
-      ],
-      "transform": [
-        "first_frame_or_16",
-        "add_volume"
-      ]
-    },
-    "item/coal_dust.png": {
-      "src": [
-        "mekanism/item/dust_coal.png"
-      ],
-      "transform": [
-        "first_frame_or_16",
-        "add_volume"
-      ]
-    },
-    "item/copper_dust.png": {
-      "src": [
-        "mekanism/item/dust_copper.png"
-      ],
-      "transform": [
-        "first_frame_or_16",
-        "add_volume"
-      ]
-    },
-    "item/copper_plate.png": {
-      "src": [
-        "create/item/copper_sheet.png"
-      ],
-      "transform": [
-        "first_frame_or_16",
-        "add_volume"
-      ]
-    },
-    "item/electronic_circuit.png": {
-      "src": [
-        "mekanism/item/basic_control_circuit.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "item/gold_dust.png": {
-      "src": [
-        "mekanism/item/dust_gold.png"
-      ],
-      "transform": [
-        "first_frame_or_16",
-        "add_volume"
-      ]
-    },
-    "item/iron_dust.png": {
-      "src": [
-        "mekanism/item/dust_iron.png"
-      ],
-      "transform": [
-        "first_frame_or_16",
-        "add_volume"
-      ]
-    },
-    "item/iron_plate.png": {
-      "src": [
-        "create/item/iron_sheet.png"
-      ],
-      "transform": [
-        "first_frame_or_16",
-        "add_volume"
-      ]
-    },
-    "item/raw_tin.png": {
-      "src": [
-        "mekanism/item/raw_tin.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "item/re_battery.png": {
-      "src": [
-        "mekanism/item/energy_tablet.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    },
-    "item/rubber.png": {
-      "src": [
-        "vanilla/items/slime_ball.png"
-      ],
-      "transform": [
-        "first_frame_or_16",
-        "duotone(#0E1114,#40474E)"
-      ]
-    },
-    "item/sticky_resin.png": {
-      "src": [
-        "vanilla/items/slime_ball.png"
-      ],
-      "transform": [
-        "first_frame_or_16",
-        "duotone(#8A5518,#FFDF9A)"
-      ]
-    },
-    "item/tin_dust.png": {
-      "src": [
-        "mekanism/item/dust_tin.png"
-      ],
-      "transform": [
-        "first_frame_or_16",
-        "add_volume"
-      ]
-    },
-    "item/tin_plate.png": {
-      "src": [
-        "create/item/iron_sheet.png"
-      ],
-      "transform": [
-        "first_frame_or_16",
-        "duotone(#7E8C8C,#DCEAE7)",
-        "add_volume"
-      ]
-    },
-    "item/wrench.png": {
-      "src": [
-        "gregtech/item/wrench.png"
-      ],
-      "transform": [
-        "first_frame_or_16"
-      ]
-    }
+ "_comment": "Output -> vendored source mapping for scripts/generate_assets.py. Entries under original_art are drawn procedurally in the generator and use no third-party pixels; dusts/plates additionally receive the deterministic add_volume depth pass.",
+ "original_art": [
+  "assets/voltworks/icon.png",
+  "block/aluminum_block.png",
+  "block/aluminum_ore.png",
+  "block/bronze_boiler_front_off.png",
+  "block/bronze_boiler_front_on.png",
+  "block/centrifuge_front_off.png",
+  "block/centrifuge_front_on.png",
+  "block/cupronickel_heating_coil.png",
+  "block/deepslate_nickel_ore.png",
+  "block/electric_blast_furnace_front_off.png",
+  "block/electric_blast_furnace_front_on.png",
+  "block/electrolyzer_front_off.png",
+  "block/electrolyzer_front_on.png",
+  "block/geothermal_front.png",
+  "block/gold_cable.png",
+  "block/hydrogen_flow.png",
+  "block/hydrogen_still.png",
+  "block/industrial_blast_furnace_front_off.png",
+  "block/industrial_blast_furnace_front_on.png",
+  "block/insulated_gold_cable.png",
+  "block/large_steam_turbine_front_off.png",
+  "block/large_steam_turbine_front_on.png",
+  "block/liquid_rubber_flow.png",
+  "block/liquid_rubber_still.png",
+  "block/metal_former_front_off.png",
+  "block/metal_former_front_on.png",
+  "block/mfe_front_off.png",
+  "block/mfe_front_on.png",
+  "block/multiblock_hatch_front_off.png",
+  "block/multiblock_hatch_front_on.png",
+  "block/mv_compressor_front_off.png",
+  "block/mv_compressor_front_on.png",
+  "block/mv_electric_furnace_front_off.png",
+  "block/mv_electric_furnace_front_on.png",
+  "block/mv_extractor_front_off.png",
+  "block/mv_extractor_front_on.png",
+  "block/mv_macerator_front_off.png",
+  "block/mv_macerator_front_on.png",
+  "block/mv_machine_casing.png",
+  "block/nickel_ore.png",
+  "block/ore_grinder_front_off.png",
+  "block/ore_grinder_front_on.png",
+  "block/oxygen_flow.png",
+  "block/oxygen_still.png",
+  "block/solar_top.png",
+  "block/steam_flow.png",
+  "block/steam_still.png",
+  "block/steel_block.png",
+  "block/steel_boiler_front_off.png",
+  "block/steel_boiler_front_on.png",
+  "block/steel_tank_front_off.png",
+  "block/steel_tank_front_on.png",
+  "block/transformer_front.png",
+  "block/transformer_side.png",
+  "block/transformer_top.png",
+  "item/advanced_circuit.png",
+  "item/aluminum_dust.png",
+  "item/aluminum_ingot.png",
+  "item/aluminum_plate.png",
+  "item/aluminum_rod.png",
+  "item/aluminum_wire.png",
+  "item/batpack.png",
+  "item/bronze_ingot.png",
+  "item/carbon_fiber.png",
+  "item/carbon_mesh.png",
+  "item/carbon_plate.png",
+  "item/chainsaw.png",
+  "item/copper_rod.png",
+  "item/copper_wire.png",
+  "item/diamond_drill.png",
+  "item/energy_upgrade.png",
+  "item/gold_wire.png",
+  "item/invar_dust.png",
+  "item/invar_ingot.png",
+  "item/invar_plate.png",
+  "item/iron_rod.png",
+  "item/iron_wire.png",
+  "item/jetpack.png",
+  "item/lappack.png",
+  "item/liquid_rubber_bucket.png",
+  "item/mining_drill.png",
+  "item/mining_laser.png",
+  "item/multi_tool.png",
+  "item/nano_boots.png",
+  "item/nano_chestplate.png",
+  "item/nano_helmet.png",
+  "item/nano_leggings.png",
+  "item/nickel_dust.png",
+  "item/nickel_ingot.png",
+  "item/nickel_plate.png",
+  "item/ore_scanner.png",
+  "item/overclocker_upgrade.png",
+  "item/raw_aluminum.png",
+  "item/raw_nickel.png",
+  "item/soft_mallet.png",
+  "item/steel_dust.png",
+  "item/steel_ingot.png",
+  "item/steel_plate.png",
+  "item/steel_rod.png",
+  "item/steel_turbine_rotor.png",
+  "item/steel_wire.png",
+  "item/tin_ingot.png",
+  "item/titanium_carbon_turbine_rotor.png",
+  "item/titanium_dust.png",
+  "item/titanium_ingot.png",
+  "item/titanium_plate.png",
+  "item/titanium_rod.png",
+  "item/tree_tap.png",
+  "item/voltworks_manual.png",
+  "item/wire_cutters.png"
+ ],
+ "outputs": {
+  "block/basic_machine_casing.png": {
+   "src": [
+    "ic2/block/general/machine_side.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
   },
-  "sources_root": "scripts/texture_sources"
+  "block/batbox_front_off.png": {
+   "src": [
+    "ic2/block/machine/batbox_front.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/batbox_front_on.png": {
+   "src": [
+    "ic2/block/machine/batbox_front.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/bronze_block.png": {
+   "src": [
+    "mekanism/block/block_bronze.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/coal_block.png": {
+   "src": [
+    "vanilla/blocks/coal_block.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/compressor_front_off.png": {
+   "src": [
+    "ic2/block/machine/compressor_front.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/compressor_front_on.png": {
+   "src": [
+    "ic2/block/machine/compressor_front_active.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/copper_cable.png": {
+   "src": [
+    "ic2/block/wiring/copper_cable_0.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/deepslate_tin_ore.png": {
+   "src": [
+    "mekanism/block/deepslate_tin_ore.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/electric_furnace_front_off.png": {
+   "src": [
+    "ic2/block/machine/electric_furnace_front.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/electric_furnace_front_on.png": {
+   "src": [
+    "ic2/block/machine/electric_furnace_front_active.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/extractor_front_off.png": {
+   "src": [
+    "ic2/block/machine/extractor_front.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/extractor_front_on.png": {
+   "src": [
+    "ic2/block/machine/extractor_front_active.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/gelwood_leaves.png": {
+   "src": [
+    "vanilla/blocks/oak_leaves.png"
+   ],
+   "transform": [
+    "duotone(#1E432E,#6B9455)"
+   ]
+  },
+  "block/gelwood_log.png": {
+   "src": [
+    "vanilla/blocks/dark_oak_log.png"
+   ],
+   "transform": [
+    "duotone(#3E2C1E,#9A7148)"
+   ]
+  },
+  "block/gelwood_log_top.png": {
+   "src": [
+    "vanilla/blocks/dark_oak_log_top.png"
+   ],
+   "transform": [
+    "duotone(#513A2A,#C29A6C)"
+   ]
+  },
+  "block/gelwood_sapling.png": {
+   "src": [
+    "vanilla/blocks/oak_sapling.png"
+   ],
+   "transform": [
+    "duotone(#2E553A,#70B060)"
+   ]
+  },
+  "block/insulated_cable.png": {
+   "src": [
+    "ic2/block/wiring/copper_cable_1_white.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/macerator_front_off.png": {
+   "src": [
+    "ic2/block/machine/macerator_front.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/macerator_front_on.png": {
+   "src": [
+    "ic2/block/machine/macerator_front_active.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/machine_bottom.png": {
+   "src": [
+    "ic2/block/general/machine_bottom.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/machine_side.png": {
+   "src": [
+    "ic2/block/general/machine_side.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/machine_top.png": {
+   "src": [
+    "ic2/block/general/machine_top.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/solid_fuel_generator_front_off.png": {
+   "src": [
+    "ic2/block/machine/generator_front.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/solid_fuel_generator_front_on.png": {
+   "src": [
+    "ic2/block/machine/generator_front_active.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/tin_block.png": {
+   "src": [
+    "mekanism/block/block_tin.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "block/tin_ore.png": {
+   "src": [
+    "mekanism/block/tin_ore.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "gui/batbox_gui.png": {
+   "src": [
+    "vanilla/gui/furnace.png",
+    "mekanism/gui/bar_base.png"
+   ],
+   "transform": [
+    "gui_assemble",
+    "first_frame_or_16",
+    "duotone(#12161A,#2A323A)"
+   ]
+  },
+  "gui/generator_gui.png": {
+   "src": [
+    "vanilla/gui/furnace.png",
+    "mekanism/gui/bar_base.png"
+   ],
+   "transform": [
+    "gui_assemble",
+    "first_frame_or_16",
+    "duotone(#12161A,#2A323A)"
+   ]
+  },
+  "gui/icon_batbox.png": {
+   "src": [
+    "ic2/block/machine/batbox_front.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "gui/icon_generator.png": {
+   "src": [
+    "ic2/block/machine/generator_front.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "gui/icon_machine.png": {
+   "src": [
+    "ic2/block/general/machine_side.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "gui/machine_gui.png": {
+   "src": [
+    "vanilla/gui/furnace.png",
+    "mekanism/gui/bar_base.png"
+   ],
+   "transform": [
+    "gui_assemble",
+    "first_frame_or_16",
+    "duotone(#12161A,#2A323A)"
+   ]
+  },
+  "item/bronze_dust.png": {
+   "src": [
+    "mekanism/item/dust_bronze.png"
+   ],
+   "transform": [
+    "first_frame_or_16",
+    "add_volume"
+   ]
+  },
+  "item/bronze_plate.png": {
+   "src": [
+    "create/item/brass_sheet.png"
+   ],
+   "transform": [
+    "first_frame_or_16",
+    "add_volume"
+   ]
+  },
+  "item/coal_dust.png": {
+   "src": [
+    "mekanism/item/dust_coal.png"
+   ],
+   "transform": [
+    "first_frame_or_16",
+    "add_volume"
+   ]
+  },
+  "item/copper_dust.png": {
+   "src": [
+    "mekanism/item/dust_copper.png"
+   ],
+   "transform": [
+    "first_frame_or_16",
+    "add_volume"
+   ]
+  },
+  "item/copper_plate.png": {
+   "src": [
+    "create/item/copper_sheet.png"
+   ],
+   "transform": [
+    "first_frame_or_16",
+    "add_volume"
+   ]
+  },
+  "item/electronic_circuit.png": {
+   "src": [
+    "mekanism/item/basic_control_circuit.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "item/gold_dust.png": {
+   "src": [
+    "mekanism/item/dust_gold.png"
+   ],
+   "transform": [
+    "first_frame_or_16",
+    "add_volume"
+   ]
+  },
+  "item/iron_dust.png": {
+   "src": [
+    "mekanism/item/dust_iron.png"
+   ],
+   "transform": [
+    "first_frame_or_16",
+    "add_volume"
+   ]
+  },
+  "item/iron_plate.png": {
+   "src": [
+    "create/item/iron_sheet.png"
+   ],
+   "transform": [
+    "first_frame_or_16",
+    "add_volume"
+   ]
+  },
+  "item/raw_tin.png": {
+   "src": [
+    "mekanism/item/raw_tin.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "item/re_battery.png": {
+   "src": [
+    "mekanism/item/energy_tablet.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "item/rubber.png": {
+   "src": [
+    "vanilla/items/slime_ball.png"
+   ],
+   "transform": [
+    "first_frame_or_16",
+    "duotone(#0E1114,#40474E)"
+   ]
+  },
+  "item/sticky_resin.png": {
+   "src": [
+    "vanilla/items/slime_ball.png"
+   ],
+   "transform": [
+    "first_frame_or_16",
+    "duotone(#8A5518,#FFDF9A)"
+   ]
+  },
+  "item/tin_dust.png": {
+   "src": [
+    "mekanism/item/dust_tin.png"
+   ],
+   "transform": [
+    "first_frame_or_16",
+    "add_volume"
+   ]
+  },
+  "item/tin_plate.png": {
+   "src": [
+    "create/item/iron_sheet.png"
+   ],
+   "transform": [
+    "first_frame_or_16",
+    "duotone(#7E8C8C,#DCEAE7)",
+    "add_volume"
+   ]
+  },
+  "item/wrench.png": {
+   "src": [
+    "gregtech/item/wrench.png"
+   ],
+   "transform": [
+    "first_frame_or_16"
+   ]
+  },
+  "gui/boiler_gui.png": {
+   "src": [
+    "vanilla/gui/furnace.png",
+    "mekanism/gui/bar_base.png"
+   ],
+   "transform": [
+    "gui_assemble",
+    "first_frame_or_16",
+    "duotone(#12161A,#2A323A)"
+   ]
+  },
+  "gui/mfe_gui.png": {
+   "src": [
+    "vanilla/gui/furnace.png",
+    "mekanism/gui/bar_base.png"
+   ],
+   "transform": [
+    "gui_assemble",
+    "first_frame_or_16",
+    "duotone(#12161A,#2A323A)"
+   ]
+  },
+  "gui/mv_machine_gui.png": {
+   "src": [
+    "vanilla/gui/furnace.png",
+    "mekanism/gui/bar_base.png"
+   ],
+   "transform": [
+    "gui_assemble",
+    "first_frame_or_16",
+    "duotone(#12161A,#2A323A)"
+   ]
+  },
+  "gui/tank_gui.png": {
+   "src": [
+    "vanilla/gui/furnace.png",
+    "mekanism/gui/bar_base.png"
+   ],
+   "transform": [
+    "gui_assemble",
+    "first_frame_or_16",
+    "duotone(#12161A,#2A323A)"
+   ]
+  }
+ },
+ "sources_root": "scripts/texture_sources"
 }

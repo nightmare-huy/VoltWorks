@@ -41,6 +41,11 @@ Mekanism/GregTech/IC2/Classic-industrial aesthetics, no copied pixels):
 - `tin_ingot`, `bronze_ingot` — JAPPA-style three-face ingots with bevels and top highlight;
 - `tree_tap` — wooden saddle spout;
 - `mining_drill`, `diamond_drill`, `chainsaw`, `wire_cutters`, `soft_mallet`, `multi_tool`, `batpack`, `ore_scanner`, `voltworks_manual`, `overclocker_upgrade`, `energy_upgrade`;
+- ores and metal blocks — `aluminum_ore`, `deepslate_nickel_ore`, `nickel_ore`, `aluminum_block`, `steel_block`, `cupronickel_heating_coil`, `mv_machine_casing`;
+- machine faces — `transformer_front/_side/_top`, `mfe_front_off/_on`, `geothermal_front`, `solar_top`, `bronze_boiler_front_off/_on`, the `*_front_off/_on` pairs for the MV lineup, boilers, multiblock parts and `multiblock_hatch`, plus `gold_cable` and `insulated_gold_cable`;
+- fluids — `steam`, `oxygen`, `hydrogen`, `liquid_rubber` still/flow pairs;
+- materials — steel/nickel/invar/aluminum/titanium dusts, ingots and plates, `raw_nickel`, `raw_aluminum`, metal rods and wires, `carbon_fiber`, `carbon_mesh`, `carbon_plate`, `advanced_circuit`, `steel_turbine_rotor`, `titanium_carbon_turbine_rotor`, `liquid_rubber_bucket`;
+- phase-five gear — `mining_laser`, `jetpack`, `lappack` and the four `nano_*` armour pieces;
 - the mod icon (`icon.png`, `voltworks.png`).
 
 Notes on individual outputs:

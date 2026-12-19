@@ -66,6 +66,18 @@ def main() -> None:
 
     manifest = json.loads((MAIN / "voltworks/datagen_manifest.json").read_text(encoding="utf-8"))
     assert len(manifest["files"]) == len(json_files), "DataGen manifest is stale"
+
+    # Every shipped texture must be attributed in texture_sources/SOURCES.json
+    # as either a vendored output or original procedural art - and every
+    # documented entry must still exist (no stale attribution).
+    sources = json.loads((ROOT / "scripts/texture_sources/SOURCES.json").read_text(encoding="utf-8"))
+    documented = set(sources["outputs"]) | set(sources["original_art"])
+    textures = {path.relative_to(MAIN / "assets/voltworks/textures").as_posix()
+                for path in (MAIN / "assets/voltworks/textures").rglob("*.png")}
+    undocumented = sorted(textures - documented)
+    assert not undocumented, f"Textures missing from SOURCES.json: {undocumented}"
+    stale_docs = sorted(documented - textures - {"assets/voltworks/icon.png"})
+    assert not stale_docs, f"SOURCES.json entries without a texture: {stale_docs}"
     print(f"Validated {len(json_files)} JSON files and all Voltworks texture/model references")
 
 
