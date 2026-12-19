@@ -4,7 +4,7 @@ import java.util.Objects;
 
 /** A small, deterministic VU buffer with packet and tier limits. */
 public final class VUStorage implements IVUStorage {
-    private final int maxVU;
+    private int maxVU;
     private final VoltageTier maxInputTier;
     private final VoltageTier maxOutputTier;
     private final boolean canReceive;
@@ -109,5 +109,17 @@ public final class VUStorage implements IVUStorage {
             throw new IllegalArgumentException("Stored VU cannot be negative");
         }
         this.storedVU = Math.min(storedVU, maxVU);
+    }
+
+    /**
+     * Grows or shrinks the buffer (upgrade modules change machine capacity at
+     * runtime). Stored charge above a reduced capacity is clamped down.
+     */
+    public void setCapacity(int newCapacity) {
+        if (newCapacity <= 0) {
+            throw new IllegalArgumentException("Capacity must be positive");
+        }
+        this.maxVU = newCapacity;
+        this.storedVU = Math.min(this.storedVU, newCapacity);
     }
 }

@@ -123,26 +123,116 @@ public final class VoltWorksGameTests {
         });
     }
 
-    @GameTest(templateNamespace = VoltWorks.MOD_ID, template = "empty3x3x3", timeoutTicks = 40)
-    public static void wrenchRotatesAndShiftRemovesMachine(GameTestHelper helper) {
-        BlockPos pos = new BlockPos(1, 1, 1);
-        placeMachine(helper, pos, Registration.GENERATOR.get(), Direction.NORTH);
+    @GameTest(templateNamespace = VoltWorks.MOD_ID, template = "empty3x3x3", timeoutTicks = 60)
+    public static void wrenchCyclesSidesAndMovesBatBoxOutput(GameTestHelper helper) {
+        BlockPos generatorPos = new BlockPos(0, 1, 1);
+        BlockPos batBoxPos = new BlockPos(2, 1, 1);
+        placeMachine(helper, generatorPos, Registration.GENERATOR.get(), Direction.NORTH);
+        placeMachine(helper, batBoxPos, Registration.BATBOX.get(), Direction.NORTH);
+        MachineBlockEntity generator = machine(helper, generatorPos);
+        MachineBlockEntity batBox = machine(helper, batBoxPos);
         Player player = helper.makeMockPlayer();
         ItemStack wrench = new ItemStack(Registration.WRENCH.get(), 1);
         player.setItemInHand(InteractionHand.MAIN_HAND, wrench);
-        BlockPos absolute = helper.absolutePos(pos);
-        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(absolute), Direction.UP, absolute, false);
-        UseOnContext context = new UseOnContext(helper.getLevel(), player, InteractionHand.MAIN_HAND, wrench, hit);
 
-        ((WrenchItem) Registration.WRENCH.get()).useOn(context);
-        check(helper, helper.getBlockState(pos).getValue(BlockStateProperties.HORIZONTAL_FACING) == Direction.EAST,
-                "Wrench did not rotate the machine clockwise");
+        BlockPos absoluteGenerator = helper.absolutePos(generatorPos);
+        BlockHitResult generatorHit = new BlockHitResult(Vec3.atCenterOf(absoluteGenerator),
+                Direction.NORTH, absoluteGenerator, false);
+        UseOnContext generatorContext = new UseOnContext(helper.getLevel(), player,
+                InteractionHand.MAIN_HAND, wrench, generatorHit);
+        WrenchItem wrenchItem = (WrenchItem) Registration.WRENCH.get();
 
+        // Generator sides default to Output; the cycle is Output -> Disabled -> Input.
+        wrenchItem.useOn(generatorContext);
+        check(helper, generator.getSideMode(Direction.NORTH) == com.voltworks.energy.SideMode.DISABLED,
+                "Wrench did not cycle the generator side to Disabled");
+        check(helper, !generator.canExtract(Direction.NORTH),
+                "Disabled generator side still extracts energy");
+        wrenchItem.useOn(generatorContext);
+        check(helper, generator.getSideMode(Direction.NORTH) == com.voltworks.energy.SideMode.INPUT,
+                "Wrench did not cycle the generator side to Input");
+
+        // BatBox: clicking a face moves the single output port there.
+        BlockPos absoluteBatBox = helper.absolutePos(batBoxPos);
+        BlockHitResult batBoxHit = new BlockHitResult(Vec3.atCenterOf(absoluteBatBox),
+                Direction.SOUTH, absoluteBatBox, false);
+        UseOnContext batBoxContext = new UseOnContext(helper.getLevel(), player,
+                InteractionHand.MAIN_HAND, wrench, batBoxHit);
+        wrenchItem.useOn(batBoxContext);
+        check(helper, batBox.getOutputFace() == Direction.SOUTH,
+                "BatBox output port did not move to the clicked face");
+        batBox.getVuStorage().setStoredVU(1_000);
+        check(helper, batBox.extractVU(Direction.SOUTH, 32, true) == 32,
+                "BatBox moved output face does not extract");
+        check(helper, batBox.extractVU(Direction.NORTH, 32, true) == 0,
+                "BatBox old output face still extracts after the move");
+        check(helper, batBox.receiveVU(Direction.NORTH, VoltageTier.LV, 32, true) == 32,
+                "BatBox old output face did not become an input");
+
+        // Shift+RMB toggles auto-eject.
         player.setShiftKeyDown(true);
-        ((WrenchItem) Registration.WRENCH.get()).useOn(context);
-        check(helper, helper.getBlockState(pos).is(Blocks.AIR), "Shift-wrench did not remove the machine");
-        helper.assertItemEntityPresent(Registration.GENERATOR_ITEM.get(), pos, 2.0);
+        wrenchItem.useOn(generatorContext);
+        check(helper, generator.isAutoEject(), "Shift+wrench did not enable auto-eject");
+        wrenchItem.useOn(generatorContext);
+        check(helper, !generator.isAutoEject(), "Second shift+wrench did not disable auto-eject");
         helper.succeed();
+    }
+
+    @GameTest(templateNamespace = VoltWorks.MOD_ID, template = "empty3x3x3", timeoutTicks = 120)
+    public static void upgradeSlotsExtendCapacityAndAutoEject(GameTestHelper helper) {
+        BlockPos machinePos = new BlockPos(0, 1, 1);
+        BlockPos chestPos = new BlockPos(1, 1, 1);
+        placeMachine(helper, machinePos, Registration.MACERATOR.get(), Direction.NORTH);
+        helper.setBlock(chestPos, Blocks.CHEST.defaultBlockState());
+        MachineBlockEntity macerator = machine(helper, machinePos);
+        check(helper, macerator.getMaxVU() == 4_000, "Base machine capacity changed");
+
+        macerator.setItem(MachineBlockEntity.UPGRADE_SLOT_1, new ItemStack(Registration.ENERGY_UPGRADE.get()));
+        macerator.setItem(MachineBlockEntity.UPGRADE_SLOT_2, new ItemStack(Registration.ENERGY_UPGRADE.get()));
+        check(helper, macerator.getMaxVU() == 24_000,
+                "Energy upgrades did not add10,000 VU each");
+        macerator.setItem(MachineBlockEntity.UPGRADE_SLOT_1, ItemStack.EMPTY);
+        check(helper, macerator.getMaxVU() == 14_000,
+                "Removing an Energy upgrade did not restore capacity");
+
+        macerator.setItem(1, new ItemStack(Registration.TIN_DUST.get(), 4));
+        macerator.toggleAutoEject();
+        helper.runAfterDelay(10, () -> {
+            BlockEntity chestEntity = helper.getBlockEntity(chestPos);
+            check(helper, chestEntity instanceof net.minecraft.world.Container container,
+                    "Adjacent chest has no container");
+            net.minecraft.world.Container container = (net.minecraft.world.Container) chestEntity;
+            boolean moved = false;
+            for (int slot = 0; slot < container.getContainerSize(); slot++) {
+                if (container.getItem(slot).is(Registration.TIN_DUST.get())) {
+                    moved = true;
+                    break;
+                }
+            }
+            check(helper, moved, "Auto-eject did not move output into the adjacent chest");
+            check(helper, macerator.getItem(1).isEmpty(), "Auto-eject left output behind");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(templateNamespace = VoltWorks.MOD_ID, template = "empty3x3x3", timeoutTicks = 300)
+    public static void furnaceBatchSmeltsEightPerCycle(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        placeMachine(helper, pos, Registration.ELECTRIC_FURNACE.get(), Direction.NORTH);
+        MachineBlockEntity furnace = machine(helper, pos);
+        furnace.getVuStorage().setStoredVU(4_000);
+        furnace.setItem(0, new ItemStack(Items.IRON_ORE, 16));
+        furnace.cycleBatchMode();
+        check(helper, furnace.getBatchMode() == 1, "Batch toggle did not select size8");
+
+        helper.runAfterDelay(150, () -> {
+            ItemStack output = furnace.getItem(1);
+            check(helper, output.is(Items.IRON_INGOT) && output.getCount() == 8,
+                    "Batch cycle did not smelt exactly8 iron ingots; output=" + output);
+            check(helper, furnace.getItem(0).getCount() == 8,
+                    "Batch cycle consumed the wrong number of inputs");
+            helper.succeed();
+        });
     }
 
     private static void placeMachine(GameTestHelper helper, BlockPos pos, Block block, Direction facing) {

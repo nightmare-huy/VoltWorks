@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P P",
+    "RBR",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "item": "voltworks:iron_plate"
+    },
+    "R": {
+      "item": "voltworks:rubber"
+    },
+    "B": {
+      "item": "voltworks:re_battery"
+    }
+  },
+  "result": {
+    "item": "voltworks:batpack"
+  }
+}

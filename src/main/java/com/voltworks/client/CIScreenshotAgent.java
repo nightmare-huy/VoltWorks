@@ -116,6 +116,20 @@ public final class CIScreenshotAgent {
             }
             case 9 -> {
                 if (phaseTick >= OPEN_DELAY_TICKS) {
+                    minecraft.player.getInventory().add(
+                            new net.minecraft.world.item.ItemStack(Registration.VOLTWORKS_MANUAL.get()));
+                    minecraft.setScreen(new GuidebookScreen());
+                    advance();
+                }
+            }
+            case 10 -> {
+                if (phaseTick >= SCREEN_HOLD_TICKS) {
+                    grab(minecraft, "06-guidebook.png");
+                    advance();
+                }
+            }
+            case 11 -> {
+                if (phaseTick >= OPEN_DELAY_TICKS) {
                     minecraft.setScreen(null);
                     advance();
                 }

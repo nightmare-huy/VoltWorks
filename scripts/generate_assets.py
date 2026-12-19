@@ -155,11 +155,250 @@ def make_block_textures() -> None:
     save(batbox_face, "block", "batbox_front_on")
 
 
+def add_volume(image: Image.Image) -> Image.Image:
+    """Deterministic texture pass: top-light gradient, subtle speckle and a
+    darker bottom edge give dusts and plates depth without changing their
+    silhouette. The pattern is a pure coordinate hash, so runs stay
+    byte-identical."""
+    image = image.copy()
+    pixels = image.load()
+    width, height = image.size
+    for y in range(height):
+        for x in range(width):
+            red, green, blue, alpha = pixels[x, y]
+            if alpha == 0:
+                continue
+            gradient = 1.12 - 0.24 * (y / max(1, height - 1))
+            gradient += 0.06 - 0.12 * (x / max(1, width - 1))
+            speckle = 1.0 + (((x * 73 + y * 151 + x * y * 17) % 11) - 5) * 0.014
+            factor = gradient * speckle
+            if y >= height - 2:
+                factor *= 0.82
+            pixels[x, y] = (
+                max(0, min(255, round(red * factor))),
+                max(0, min(255, round(green * factor))),
+                max(0, min(255, round(blue * factor))),
+                alpha,
+            )
+    return image
+
+
+def draw_ingot(dark: str, base: str, light: str, edge: str) -> Image.Image:
+    """Original JAPPA-flavoured ingot: three visible faces at a ~45 degree
+    view with crisp bevels and a top highlight (no flat horizontal brick)."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    # Top face (parallelogram), front face, right face.
+    draw.polygon([(4, 5), (9, 3), (14, 6), (9, 8)], fill=rgba(light))
+    draw.polygon([(4, 5), (9, 8), (9, 14), (4, 11)], fill=rgba(base))
+    draw.polygon([(9, 8), (14, 6), (14, 12), (9, 14)], fill=rgba(dark))
+    # Outline and bevels.
+    draw.line([(4, 5), (9, 3), (14, 6), (14, 12), (9, 14), (4, 11), (4, 5)],
+              fill=rgba(edge), width=1)
+    draw.line([(5, 5), (9, 4), (13, 6)], fill=rgba("#FFFFFF"), width=1)
+    draw.line([(5, 10), (9, 13)], fill=rgba(edge), width=1)
+    return image
+
+
+def draw_tree_tap() -> Image.Image:
+    """Original wooden spout: a log saddle with a channel and a downspout."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    wood_edge, wood_dark, wood, wood_light = "#3E2C1E", "#5D4429", "#7A5A38", "#A87C4E"
+    # Saddle block.
+    draw.rectangle((2, 3, 12, 8), fill=rgba(wood), outline=rgba(wood_edge))
+    draw.line([(3, 4), (11, 4)], fill=rgba(wood_light))
+    # Carved channel.
+    draw.rectangle((4, 5, 10, 7), fill=rgba(wood_dark))
+    draw.line([(4, 5), (10, 5)], fill=rgba("#2E2116"))
+    # Downspout on the right.
+    draw.rectangle((10, 8, 13, 13), fill=rgba(wood), outline=rgba(wood_edge))
+    draw.line([(11, 9), (11, 12)], fill=rgba(wood_light))
+    draw.rectangle((11, 13, 12, 14), fill=rgba("#2E2116"))
+    # Grain accents.
+    draw.point((5, 4), fill=rgba(wood_dark))
+    draw.point((8, 7), fill=rgba(wood_light))
+    return image
+
+
+def draw_mining_drill(diamond: bool) -> Image.Image:
+    """Original electric drill sprite; the diamond variant gets a crystal bit."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    steel_edge, steel_dark, steel, steel_light = "#263238", "#455A64", "#78909A", "#B0BEC5"
+    body_top = "#5C8FD6" if diamond else "#6E9EAA"
+    draw.rectangle((5, 2, 10, 9), fill=rgba(steel), outline=rgba(steel_edge))
+    draw.line([(6, 3), (9, 3)], fill=rgba(steel_light))
+    draw.rectangle((6, 4, 9, 6), fill=rgba(body_top))
+    draw.point((7, 5), fill=rgba("#D4E5D8"))
+    draw.rectangle((5, 8, 10, 9), fill=rgba("#C98550"))
+    # Chuck and bit.
+    draw.rectangle((6, 10, 9, 11), fill=rgba(steel_dark), outline=rgba(steel_edge))
+    bit = "#4AEDD9" if diamond else steel_light
+    draw.polygon([(6, 12), (9, 12), (8, 15), (7, 15)], fill=rgba(bit),
+                 outline=rgba(steel_edge))
+    if diamond:
+        draw.point((7, 13), fill=rgba("#FFFFFF"))
+    return image
+
+
+def draw_chainsaw() -> Image.Image:
+    """Original electric chainsaw: bar with teeth and an orange motor body."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    edge, dark = "#263238", "#8D4A22"
+    # Guide bar with chain teeth.
+    draw.rectangle((1, 6, 9, 9), fill=rgba("#90A4AE"), outline=rgba(edge))
+    for x in range(1, 10, 2):
+        draw.point((x, 5), fill=rgba("#CFD8DC"))
+        draw.point((x, 10), fill=rgba("#78909A"))
+    draw.line([(2, 7), (8, 7)], fill=rgba("#CFD8DC"))
+    # Motor body and handle.
+    draw.rectangle((9, 4, 14, 11), fill=rgba("#E07B39"), outline=rgba(edge))
+    draw.line([(10, 5), (13, 5)], fill=rgba("#F5A25F"))
+    draw.rectangle((10, 7, 12, 9), fill=rgba(dark))
+    draw.rectangle((11, 2, 13, 4), fill=rgba("#455A64"), outline=rgba(edge))
+    draw.point((12, 8), fill=rgba("#FFD54F"))
+    return image
+
+
+def draw_wire_cutters() -> Image.Image:
+    """Original cutting pliers: steel jaws, copper pivot, orange grips."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    edge = "#263238"
+    # Jaws.
+    draw.polygon([(4, 2), (7, 2), (8, 6), (6, 7), (4, 5)], fill=rgba("#90A4AE"),
+                 outline=rgba(edge))
+    draw.polygon([(11, 2), (8, 2), (7, 6), (9, 7), (11, 5)], fill=rgba("#B0BEC5"),
+                 outline=rgba(edge))
+    # Pivot.
+    draw.rectangle((7, 6, 9, 8), fill=rgba("#C98550"), outline=rgba(edge))
+    draw.point((8, 7), fill=rgba("#F0C08A"))
+    # Handles with grips.
+    draw.line([(7, 9), (5, 14)], fill=rgba("#78909A"), width=2)
+    draw.line([(9, 9), (11, 14)], fill=rgba("#78909A"), width=2)
+    draw.line([(5, 12), (5, 14)], fill=rgba("#E07B39"), width=2)
+    draw.line([(11, 12), (11, 14)], fill=rgba("#E07B39"), width=2)
+    return image
+
+
+def draw_soft_mallet() -> Image.Image:
+    """Original rubber-faced wooden mallet."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    edge, wood, wood_light, wood_dark = "#3E2C1E", "#7A5A38", "#A87C4E", "#5D4429"
+    # Head with rubber faces.
+    draw.rectangle((3, 3, 12, 7), fill=rgba(wood), outline=rgba(edge))
+    draw.line([(4, 4), (11, 4)], fill=rgba(wood_light))
+    draw.rectangle((2, 3, 3, 7), fill=rgba("#263238"), outline=rgba(edge))
+    draw.rectangle((12, 3, 13, 7), fill=rgba("#263238"), outline=rgba(edge))
+    # Handle.
+    draw.rectangle((7, 8, 8, 14), fill=rgba(wood), outline=rgba(edge))
+    draw.line([(7, 9), (7, 13)], fill=rgba(wood_light))
+    draw.point((8, 12), fill=rgba(wood_dark))
+    return image
+
+
+def draw_multi_tool() -> Image.Image:
+    """Original multi-tool: steel body, teal display, four mode LEDs."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    edge, body, body_light = "#1B2932", "#455A64", "#78909A"
+    draw.rectangle((5, 2, 10, 13), fill=rgba(body), outline=rgba(edge))
+    draw.line([(6, 3), (9, 3)], fill=rgba(body_light))
+    draw.rectangle((6, 4, 9, 6), fill=rgba("#2E4A5C"))
+    draw.point((7, 5), fill=rgba("#83C99A"))
+    # Mode LEDs: drill, saw, wrench, cutters.
+    for index, color in enumerate(("#5C8FD6", "#E0A32E", "#62B982", "#D94B3D")):
+        draw.point((6 + index, 8), fill=rgba(color))
+    draw.rectangle((6, 10, 9, 11), fill=rgba("#C98550"))
+    draw.polygon([(6, 13), (9, 13), (8, 15), (7, 15)], fill=rgba("#B0BEC5"),
+                 outline=rgba(edge))
+    return image
+
+
+def draw_batpack() -> Image.Image:
+    """Original accumulator backpack plate with four charged cells."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    edge, plate = "#1B2932", "#2E3B42"
+    draw.rectangle((3, 2, 12, 14), fill=rgba(plate), outline=rgba(edge))
+    # Shoulder straps.
+    draw.rectangle((1, 3, 2, 11), fill=rgba("#455A64"), outline=rgba(edge))
+    draw.rectangle((13, 3, 14, 11), fill=rgba("#455A64"), outline=rgba(edge))
+    # Cells.
+    for x0, y0 in ((4, 3), (8, 3), (4, 8), (8, 8)):
+        draw.rectangle((x0, y0, x0 + 3, y0 + 3), fill=rgba("#62B982"),
+                       outline=rgba(edge))
+        draw.line([(x0 + 1, y0 + 1), (x0 + 2, y0 + 1)], fill=rgba("#A5D6B4"))
+    # Charge bolt.
+    draw.polygon([(8, 12), (6, 13), (7, 13), (6, 14), (9, 12), (8, 12)],
+                 fill=rgba("#E0A32E"))
+    return image
+
+
+def draw_ore_scanner() -> Image.Image:
+    """Original handheld scanner: dark body, teal screen, antenna."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    edge, body = "#1B2932", "#37474F"
+    draw.rectangle((4, 3, 11, 13), fill=rgba(body), outline=rgba(edge))
+    # Antenna.
+    draw.line([(10, 1), (10, 3)], fill=rgba("#90A4AE"))
+    draw.point((10, 0), fill=rgba("#D94B3D"))
+    # Screen with a sweep line and blip.
+    draw.rectangle((5, 4, 10, 8), fill=rgba("#2E4A5C"), outline=rgba(edge))
+    draw.line([(6, 7), (9, 7)], fill=rgba("#62B982"))
+    draw.point((8, 5), fill=rgba("#83C99A"))
+    # Buttons.
+    for x in (5, 7, 9):
+        draw.point((x, 10), fill=rgba("#90A4AE"))
+    draw.point((5, 11), fill=rgba("#E0A32E"))
+    draw.point((7, 11), fill=rgba("#D94B3D"))
+    return image
+
+
+def draw_manual() -> Image.Image:
+    """Original guidebook: teal cover, copper corner, diamond emblem."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    edge, cover, spine = "#101820", "#2E4A5C", "#1E3440"
+    draw.rectangle((3, 2, 12, 14), fill=rgba(cover), outline=rgba(edge))
+    draw.rectangle((3, 2, 4, 14), fill=rgba(spine))
+    draw.rectangle((12, 3, 13, 13), fill=rgba("#E8E0CC"))
+    draw.rectangle((3, 2, 6, 4), fill=rgba("#C98550"))
+    # Diamond emblem.
+    for x, y in ((7, 6), (8, 6), (6, 7), (7, 7), (8, 7), (9, 7), (7, 8), (8, 8)):
+        draw.point((x, y), fill=rgba("#D4E5D8"))
+    draw.point((7, 7), fill=rgba("#FFFFFF"))
+    return image
+
+
+def draw_upgrade_card(kind: str) -> Image.Image:
+    """Original upgrade module cards: blue overclocker, amber energy cell."""
+    image = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    edge, card = "#1B2932", "#37474F"
+    draw.rectangle((3, 3, 12, 13), fill=rgba(card), outline=rgba(edge))
+    # Gold contacts.
+    for x in range(4, 12, 2):
+        draw.line([(x, 12), (x + 1, 12)], fill=rgba("#E0A32E"))
+    if kind == "overclocker":
+        # Double chevron.
+        draw.line([(5, 6), (7, 8), (5, 10)], fill=rgba("#5C8FD6"), width=1)
+        draw.line([(8, 6), (10, 8), (8, 10)], fill=rgba("#81C0F0"), width=1)
+    else:
+        # Lightning bolt.
+        draw.polygon([(8, 4), (6, 8), (7, 8), (6, 11), (9, 7), (8, 7), (9, 4)],
+                     fill=rgba("#E0A32E"))
+        draw.point((8, 5), fill=rgba("#FFD98A"))
+    return image
+
+
 def make_item_textures() -> None:
     direct = {
         "raw_tin": "mekanism/item/raw_tin.png",
-        "tin_ingot": "mekanism/item/ingot_tin.png",
-        "bronze_ingot": "mekanism/item/ingot_bronze.png",
         "tin_dust": "mekanism/item/dust_tin.png",
         "bronze_dust": "mekanism/item/dust_bronze.png",
         "copper_dust": "mekanism/item/dust_copper.png",
@@ -169,20 +408,42 @@ def make_item_textures() -> None:
         "electronic_circuit": "mekanism/item/basic_control_circuit.png",
         "re_battery": "mekanism/item/energy_tablet.png",
         "wrench": "gregtech/item/wrench.png",
-        "tree_tap": "create/block/spout.png",
         "iron_plate": "create/item/iron_sheet.png",
         "copper_plate": "create/item/copper_sheet.png",
         "bronze_plate": "create/item/brass_sheet.png",
     }
+    # Only dusts and plates receive the depth pass; everything else (raw tin,
+    # circuit, battery, approved wrench) keeps its exact pixels.
+    volumed = {"tin_dust", "bronze_dust", "copper_dust", "iron_dust", "gold_dust",
+               "coal_dust", "iron_plate", "copper_plate", "bronze_plate"}
     for name, source in direct.items():
-        save(frame16(load_src(source)), "item", name)
+        image = frame16(load_src(source))
+        if name in volumed:
+            image = add_volume(image)
+        save(image, "item", name)
     # Tin plate: the Create iron sheet pushed onto the Voltworks tin ramp.
-    save(duotone(frame16(load_src("create/item/iron_sheet.png")),
-                 "#7E8C8C", "#DCEAE7"), "item", "tin_plate")
+    save(add_volume(duotone(frame16(load_src("create/item/iron_sheet.png")),
+                            "#7E8C8C", "#DCEAE7")), "item", "tin_plate")
     # Rubber and resin share the vanilla slime silhouette on two ramps.
     slime = frame16(load_src("vanilla/items/slime_ball.png"))
     save(duotone(slime, "#0E1114", "#40474E"), "item", "rubber")
     save(duotone(slime, "#8A5518", "#FFDF9A"), "item", "sticky_resin")
+    # Original redraws: JAPPA-style ingots and the wooden tree tap.
+    save(draw_ingot("#6E7C7C", "#9FAFAF", "#DCEAE7", "#4A5656"), "item", "tin_ingot")
+    save(draw_ingot("#7A4E2C", "#B07844", "#E8B578", "#54341C"), "item", "bronze_ingot")
+    save(draw_tree_tap(), "item", "tree_tap")
+    # New electric tools, scanner, manual, BatPack and upgrade modules.
+    save(draw_mining_drill(diamond=False), "item", "mining_drill")
+    save(draw_mining_drill(diamond=True), "item", "diamond_drill")
+    save(draw_chainsaw(), "item", "chainsaw")
+    save(draw_wire_cutters(), "item", "wire_cutters")
+    save(draw_soft_mallet(), "item", "soft_mallet")
+    save(draw_multi_tool(), "item", "multi_tool")
+    save(draw_batpack(), "item", "batpack")
+    save(draw_ore_scanner(), "item", "ore_scanner")
+    save(draw_manual(), "item", "voltworks_manual")
+    save(draw_upgrade_card("overclocker"), "item", "overclocker_upgrade")
+    save(draw_upgrade_card("energy"), "item", "energy_upgrade")
 
 
 def make_gui(name: str, slots: list[tuple[int, int]], arrow: bool) -> None:
@@ -224,6 +485,8 @@ def make_gui(name: str, slots: list[tuple[int, int]], arrow: bool) -> None:
         base.paste(empty_arrow, (52, 35))
         base.paste(filled, (176, 0))
     save(base, "gui", name)
+    # NOTE: slot lists are passed by main(); the two right-hand sockets at
+    # (152,35)/(152,62) belong to the upgrade module slots of every machine.
     # Inventory icons assembled from the matching block textures.
     icon_sources = {
         "machine": "ic2/block/general/machine_side.png",
@@ -269,8 +532,34 @@ def model(parent: str, textures: dict) -> dict:
     return {"parent": parent, "textures": textures}
 
 
+def cable_element(box: tuple[int, int, int, int, int, int]) -> dict:
+    x0, y0, z0, x1, y1, z1 = box
+    faces = {direction: {"texture": "#wire"}
+             for direction in ("north", "south", "east", "west", "up", "down")}
+    return {"from": [x0, y0, z0], "to": [x1, y1, z1], "faces": faces}
+
+
+def cable_blockstate(name: str) -> dict:
+    """Multipart state: the4x4 core plus one arm per connected face."""
+    parts = [{"apply": {"model": f"voltworks:block/{name}_core"}}]
+    for face in ("north", "south", "east", "west", "up", "down"):
+        parts.append({"when": {face: "connected"},
+                      "apply": {"model": f"voltworks:block/{name}_arm_{face}"}})
+    return {"multipart": parts}
+
+
+CABLE_ARMS = {
+    "north": (6, 6, 0, 10, 10, 6),
+    "south": (6, 6, 10, 10, 10, 16),
+    "east": (10, 6, 6, 16, 10, 10),
+    "west": (0, 6, 6, 6, 10, 10),
+    "up": (6, 10, 6, 10, 16, 10),
+    "down": (6, 0, 6, 10, 6, 10),
+}
+
+
 def make_models_and_states() -> None:
-    simple = ["tin_ore", "deepslate_tin_ore", "tin_block", "bronze_block", "coal_block", "basic_machine_casing", "gelwood_leaves", "copper_cable", "insulated_cable"]
+    simple = ["tin_ore", "deepslate_tin_ore", "tin_block", "bronze_block", "coal_block", "basic_machine_casing", "gelwood_leaves"]
     machines = ["solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor"]
     for name in simple:
         dump(f"assets/voltworks/blockstates/{name}.json", {"variants": {"": {"model": f"voltworks:block/{name}"}}})
@@ -287,6 +576,20 @@ def make_models_and_states() -> None:
     dump("assets/voltworks/blockstates/gelwood_sapling.json", {"variants": {"": {"model": "voltworks:block/gelwood_sapling"}}})
     dump("assets/voltworks/models/block/gelwood_sapling.json", model("minecraft:block/cross", {"cross": "voltworks:block/gelwood_sapling"}))
     dump("assets/voltworks/models/item/gelwood_sapling.json", model("minecraft:item/generated", {"layer0": "voltworks:block/gelwood_sapling"}))
+    # Thin wires: cube_all model stays for the item icon; the block itself is
+    # a multipart core + per-face arms (see CableBlock).
+    for name in ("copper_cable", "insulated_cable"):
+        texture = f"voltworks:block/{name}"
+        dump(f"assets/voltworks/models/block/{name}.json", model("minecraft:block/cube_all", {"all": texture}))
+        dump(f"assets/voltworks/models/item/{name}.json", model(f"voltworks:block/{name}", {}))
+        dump(f"assets/voltworks/blockstates/{name}.json", cable_blockstate(name))
+        dump(f"assets/voltworks/models/block/{name}_core.json", {
+            "textures": {"wire": texture},
+            "elements": [cable_element((6, 6, 6, 10, 10, 10))]})
+        for face, box in CABLE_ARMS.items():
+            dump(f"assets/voltworks/models/block/{name}_arm_{face}.json", {
+                "textures": {"wire": texture},
+                "elements": [cable_element(box)]})
     for name in machines:
         variants = {}
         for facing, rotation in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
@@ -299,7 +602,13 @@ def make_models_and_states() -> None:
                 "up": "voltworks:block/machine_top", "north": f"voltworks:block/{name}_front_{state}",
                 "south": "voltworks:block/machine_side", "east": "voltworks:block/machine_side", "west": "voltworks:block/machine_side"}))
         dump(f"assets/voltworks/models/item/{name}.json", model(f"voltworks:block/{name}_front_off", {}))
-    for name in ["raw_tin", "tin_ingot", "bronze_ingot", "rubber", "sticky_resin", "copper_dust", "tin_dust", "iron_dust", "gold_dust", "bronze_dust", "coal_dust", "iron_plate", "copper_plate", "tin_plate", "bronze_plate", "electronic_circuit", "re_battery", "wrench", "tree_tap"]:
+    item_models = ["raw_tin", "tin_ingot", "bronze_ingot", "rubber", "sticky_resin", "copper_dust",
+                   "tin_dust", "iron_dust", "gold_dust", "bronze_dust", "coal_dust", "iron_plate",
+                   "copper_plate", "tin_plate", "bronze_plate", "electronic_circuit", "re_battery",
+                   "wrench", "tree_tap", "voltworks_manual", "mining_drill", "diamond_drill",
+                   "chainsaw", "wire_cutters", "soft_mallet", "multi_tool", "batpack",
+                   "ore_scanner", "overclocker_upgrade", "energy_upgrade"]
+    for name in item_models:
         dump(f"assets/voltworks/models/item/{name}.json", model("minecraft:item/generated", {"layer0": f"voltworks:item/{name}"}))
 
 
@@ -311,6 +620,9 @@ EN = {
     "bronze_ingot": "Bronze Ingot", "rubber": "Rubber", "sticky_resin": "Sticky Resin", "copper_dust": "Copper Dust", "tin_dust": "Tin Dust", "iron_dust": "Iron Dust",
     "gold_dust": "Gold Dust", "bronze_dust": "Bronze Dust", "coal_dust": "Coal Dust", "iron_plate": "Iron Plate", "copper_plate": "Copper Plate", "tin_plate": "Tin Plate",
     "bronze_plate": "Bronze Plate", "electronic_circuit": "Electronic Circuit", "re_battery": "RE-Battery", "wrench": "Wrench", "tree_tap": "Tree Tap",
+    "voltworks_manual": "VoltWorks Manual", "mining_drill": "Mining Drill", "diamond_drill": "Diamond Drill", "chainsaw": "Electric Chainsaw",
+    "wire_cutters": "Wire Cutters", "soft_mallet": "Soft Mallet", "multi_tool": "Electric Multi-Tool", "batpack": "BatPack",
+    "ore_scanner": "Ore Scanner", "overclocker_upgrade": "Overclocker Upgrade", "energy_upgrade": "Energy Storage Upgrade",
 }
 RU = {
     "tin_ore": "Оловянная руда", "deepslate_tin_ore": "Глубокосланцевая оловянная руда", "tin_block": "Блок олова", "bronze_block": "Блок бронзы", "coal_block": "Блок угля",
@@ -320,6 +632,147 @@ RU = {
     "bronze_ingot": "Бронзовый слиток", "rubber": "Резина", "sticky_resin": "Липкая смола", "copper_dust": "Медная пыль", "tin_dust": "Оловянная пыль", "iron_dust": "Железная пыль",
     "gold_dust": "Золотая пыль", "bronze_dust": "Бронзовая пыль", "coal_dust": "Угольная пыль", "iron_plate": "Железная пластина", "copper_plate": "Медная пластина", "tin_plate": "Оловянная пластина",
     "bronze_plate": "Бронзовая пластина", "electronic_circuit": "Электросхема", "re_battery": "RE-Battery", "wrench": "Гаечный ключ", "tree_tap": "Краник",
+    "voltworks_manual": "Руководство VoltWorks", "mining_drill": "Шахтёрский бур", "diamond_drill": "Алмазный бур", "chainsaw": "Электропила",
+    "wire_cutters": "Кусачки", "soft_mallet": "Киянка", "multi_tool": "Электро-мультитул", "batpack": "BatPack",
+    "ore_scanner": "Сканер руд", "overclocker_upgrade": "Ускоритель", "energy_upgrade": "Энергоапгрейд",
+}
+
+# UI strings: messages, tooltips, GUI labels (locale -> key -> text).
+UI = {
+    "en_us": {
+        "itemGroup.voltworks": "VoltWorks",
+        "itemGroup.voltworks.tab": "VoltWorks",
+        "tooltip.voltworks.vu": "Stored: %s / %s VU",
+        "tooltip.voltworks.tier": "%s (%s VU/t)",
+        "tooltip.voltworks.capacity": "Capacity: %s VU",
+        "tooltip.voltworks.upgrade_overclocker": "+25% speed, +40% VU cost per module",
+        "tooltip.voltworks.upgrade_energy": "+10,000 VU buffer",
+        "tooltip.voltworks.mode": "Mode: %s",
+        "tooltip.voltworks.batpack": "Charges electric tools in your hands",
+        "message.voltworks.side_mode": "Face %s: %s",
+        "message.voltworks.side_input": "Input",
+        "message.voltworks.side_output": "Output",
+        "message.voltworks.side_disabled": "Disabled",
+        "message.voltworks.output_moved": "BatBox output moved to %s",
+        "message.voltworks.autoreject_on": "Auto-eject: ON",
+        "message.voltworks.autoreject_off": "Auto-eject: OFF",
+        "message.voltworks.suspend_on": "Machine suspended",
+        "message.voltworks.suspend_off": "Machine resumed",
+        "message.voltworks.cable_disconnected": "Cable side disconnected",
+        "message.voltworks.cable_connected": "Cable side connected",
+        "message.voltworks.drill_mode": "Drill mode: %s",
+        "message.voltworks.multitool_mode": "Multi-tool: %s",
+        "message.voltworks.mode_normal": "Normal",
+        "message.voltworks.mode_speed": "Speed",
+        "message.voltworks.mode_big": "Big Holes (3x3)",
+        "message.voltworks.mode_drill": "Drill",
+        "message.voltworks.mode_saw": "Saw",
+        "message.voltworks.mode_wrench": "Wrench",
+        "message.voltworks.mode_cutters": "Cutters",
+        "message.voltworks.scan_no_charge": "Ore scanner: not enough VU (%s required)",
+        "message.voltworks.scan_empty": "No ores in this chunk",
+        "message.voltworks.scan_result": "Ore scan: %s - %s blocks",
+        "gui.voltworks.batch.single": "Single",
+        "gui.voltworks.batch.n": "Batch x%s",
+        "gui.voltworks.batch.tooltip": "Batch smelts8 /16 /64 items in one work cycle",
+        "gui.voltworks.batch.tooltip2": "Not enough VU? Smelts only what is paid for",
+        "guide.voltworks.title": "VoltWorks Manual",
+        "guide.voltworks.toc": "Contents",
+        "guide.voltworks.c1.t": "Energy and Volt Units",
+        "guide.voltworks.c1.p1": "Volt Units (VU) are the energy of Voltworks. Machines store VU in buffers and spend it every tick while working.",
+        "guide.voltworks.c1.p2": "The LV tier moves at most32 VU per tick. Feeding an LV machine or cable more - for example MV at128 VU/t - overloads it: cables burn and machines explode.",
+        "guide.voltworks.c1.p3": "Watch the bar in every machine GUI. An empty buffer stalls production until energy returns.",
+        "guide.voltworks.c1.p4": "RE-Batteries, electric tools and the BatPack store charge in the same VU.",
+        "guide.voltworks.c2.t": "Rubber and Materials",
+        "guide.voltworks.c2.p1": "Gelwood trees grow in the world. Tap their logs with a Tree Tap to collect Sticky Resin.",
+        "guide.voltworks.c2.p2": "The Extractor turns Sticky Resin into Rubber - three pieces per resin. Rubber insulates cables and builds tools.",
+        "guide.voltworks.c2.p3": "Tin comes from Tin Ore and smelts into ingots. Bronze is crafted from Copper and Tin Ingots.",
+        "guide.voltworks.c3.t": "Cables and Safety",
+        "guide.voltworks.c3.p1": "Copper Cables carry VU between machines. Uninsulated cables shock mobs and players that touch them while energised.",
+        "guide.voltworks.c3.p2": "Craft Insulated Copper Cable with Rubber to make wiring safe to walk past.",
+        "guide.voltworks.c3.p3": "Wire Cutters sever a single cable side: right-click a connection to disconnect it, cutting both sides to run parallel lines flush without shorting.",
+        "guide.voltworks.c4.t": "Power Generation and Storage",
+        "guide.voltworks.c4.p1": "The Solid Fuel Generator burns furnace fuels and produces up to10 VU per tick.",
+        "guide.voltworks.c4.p2": "The LV BatBox stores up to40,000 VU. Its single output face is moved by right-clicking a face with the Wrench.",
+        "guide.voltworks.c4.p3": "Shift+right-click any machine with the Wrench to toggle auto-eject: finished items are pushed into an adjacent chest or hopper.",
+        "guide.voltworks.c5.t": "LV Machines",
+        "guide.voltworks.c5.p1": "The Macerator doubles ores: one ore block becomes two dusts, and dusts smelt back into ingots.",
+        "guide.voltworks.c5.p2": "The Extractor processes resin and plants into Rubber. The Compressor presses ingots into plates and dusts into blocks.",
+        "guide.voltworks.c5.p3": "The Electric Furnace smelts with VU instead of fuel. Toggle Single/Batch in its GUI: batches of8,16 or64 items share one work cycle.",
+        "guide.voltworks.c5.p4": "If the buffer cannot pay for the whole batch, the furnace smelts only what the stored VU covers.",
+        "guide.voltworks.c6.t": "Tools and Upgrades",
+        "guide.voltworks.c6.p1": "Electric tools run on VU, not durability. The Mining Drill digs stone and soil; the Diamond Drill adds Normal, Speed and3x3 modes (Shift+RMB in air).",
+        "guide.voltworks.c6.p2": "The Electric Chainsaw fells logs and leaves fast. Wire Cutters sever cable sides, the Soft Mallet suspends a machine, and the Multi-Tool switches between all of them.",
+        "guide.voltworks.c6.p3": "The BatPack holds60,000 VU and feeds tools in your hands. The Ore Scanner costs100 VU per scan of the chunk under your feet.",
+        "guide.voltworks.c6.p4": "Every machine has two upgrade slots: Overclockers add+25% speed for+40% VU, Energy Storage adds10,000 VU of buffer.",
+    },
+    "ru_ru": {
+        "itemGroup.voltworks": "VoltWorks",
+        "itemGroup.voltworks.tab": "VoltWorks",
+        "tooltip.voltworks.vu": "Заряд: %s / %s VU",
+        "tooltip.voltworks.tier": "%s (%s VU/t)",
+        "tooltip.voltworks.capacity": "Ёмкость: %s VU",
+        "tooltip.voltworks.upgrade_overclocker": "+25% скорости, +40% расхода VU за модуль",
+        "tooltip.voltworks.upgrade_energy": "+10 000 VU к буферу",
+        "tooltip.voltworks.mode": "Режим: %s",
+        "tooltip.voltworks.batpack": "Заряжает электроинструменты в руках",
+        "message.voltworks.side_mode": "Грань %s: %s",
+        "message.voltworks.side_input": "Вход",
+        "message.voltworks.side_output": "Выход",
+        "message.voltworks.side_disabled": "Отключено",
+        "message.voltworks.output_moved": "Выход BatBox перенесён на %s",
+        "message.voltworks.autoreject_on": "Авто-выгрузка: ВКЛ",
+        "message.voltworks.autoreject_off": "Авто-выгрузка: ВЫКЛ",
+        "message.voltworks.suspend_on": "Механизм поставлен на паузу",
+        "message.voltworks.suspend_off": "Механизм снят с паузы",
+        "message.voltworks.cable_disconnected": "Сторона кабеля отсоединена",
+        "message.voltworks.cable_connected": "Сторона кабеля соединена",
+        "message.voltworks.drill_mode": "Режим бура: %s",
+        "message.voltworks.multitool_mode": "Мультитул: %s",
+        "message.voltworks.mode_normal": "Обычный",
+        "message.voltworks.mode_speed": "Быстрый",
+        "message.voltworks.mode_big": "Большие отверстия (3x3)",
+        "message.voltworks.mode_drill": "Бур",
+        "message.voltworks.mode_saw": "Пила",
+        "message.voltworks.mode_wrench": "Ключ",
+        "message.voltworks.mode_cutters": "Кусачки",
+        "message.voltworks.scan_no_charge": "Сканер руд: недостаточно VU (нужно %s)",
+        "message.voltworks.scan_empty": "В этом чанке нет руд",
+        "message.voltworks.scan_result": "Скан руд: %s - %s блоков",
+        "gui.voltworks.batch.single": "Одиночная",
+        "gui.voltworks.batch.n": "Пакет x%s",
+        "gui.voltworks.batch.tooltip": "Пакет плавит8 /16 /64 предмета за один цикл",
+        "gui.voltworks.batch.tooltip2": "Не хватает VU? Плавится только оплаченное",
+        "guide.voltworks.title": "Руководство VoltWorks",
+        "guide.voltworks.toc": "Содержание",
+        "guide.voltworks.c1.t": "Энергия и вольт-единицы",
+        "guide.voltworks.c1.p1": "Вольт-единицы (VU) - энергия Voltworks. Механизмы хранят VU в буферах и тратят каждый тик во время работы.",
+        "guide.voltworks.c1.p2": "Тир LV переносит не более32 VU за тик. Подача в LV-механизм или кабель большего напряжения - например MV,128 VU/t - перегружает их: кабели сгорают, механизмы взрываются.",
+        "guide.voltworks.c1.p3": "Следите за полосой в GUI механизма. Пустой буфер останавливает производство до появления энергии.",
+        "guide.voltworks.c1.p4": "RE-Battery, электроинструменты и BatPack хранят заряд в тех же VU.",
+        "guide.voltworks.c2.t": "Резина и материалы",
+        "guide.voltworks.c2.p1": "Деревья гевеи растут в мире. Собирайте смолу с брёвен краником.",
+        "guide.voltworks.c2.p2": "Экстрактор превращает липкую смолу в резину - три куска за смолу. Резина изолирует кабели и нужна инструментам.",
+        "guide.voltworks.c2.p3": "Олово добывается из оловянной руды и плавится в слитки. Бронза крафтится из медного и оловянного слитков.",
+        "guide.voltworks.c3.t": "Кабели и безопасность",
+        "guide.voltworks.c3.p1": "Медные кабели переносят VU между механизмами. Неизолированный кабель бьёт током мобов и игроков при касании под напряжением.",
+        "guide.voltworks.c3.p2": "Изолированный медный кабель крафтится из резины - по нему можно ходить безопасно.",
+        "guide.voltworks.c3.p3": "Кусачки отсоединяют конкретную сторону кабеля: ПКМ по стыку разрывает связь. Разрежите обе стороны, чтобы вести параллельные линии вплотную без замыкания.",
+        "guide.voltworks.c4.t": "Генерация и хранение",
+        "guide.voltworks.c4.p1": "Генератор на твёрдом топливе сжигает топливо печи и выдаёт до10 VU за тик.",
+        "guide.voltworks.c4.p2": "LV BatBox хранит до40 000 VU. Единственный выходной порт переносится ПКМ ключом по нужной грани.",
+        "guide.voltworks.c4.p3": "Shift+ПКМ ключом по механизму переключает авто-выгрузку: готовые предметы уходят в соседний сундук или воронку.",
+        "guide.voltworks.c5.t": "LV механизмы",
+        "guide.voltworks.c5.p1": "Дробитель удваивает руды: один блок руды даёт две пыли, а пыли плавятся обратно в слитки.",
+        "guide.voltworks.c5.p2": "Экстрактор перерабатывает смолу и растения в резину. Компрессор прессует слитки в пластины, а пыли - в блоки.",
+        "guide.voltworks.c5.p3": "Электропечь плавит на VU вместо топлива. Переключатель Одиночная/Пакет в GUI: пачки8,16 или64 предметов делят один рабочий цикл.",
+        "guide.voltworks.c5.p4": "Если буфера не хватает на весь стак, печь плавит столько, на сколько хватает VU.",
+        "guide.voltworks.c6.t": "Инструменты и апгрейды",
+        "guide.voltworks.c6.p1": "Электроинструменты работают на VU, а не на прочности. Шахтёрский бур копает породу и землю; алмазный бур добавляет режимы Обычный, Быстрый и3x3 (Shift+ПКМ в воздухе).",
+        "guide.voltworks.c6.p2": "Электропила быстро рубит деревья и листву. Кусачки разрывают стороны кабелей, киянка ставит механизм на паузу, а мультитул переключается между всеми режимами.",
+        "guide.voltworks.c6.p3": "BatPack вмещает60 000 VU и питает инструменты в руках. Сканер руд тратит100 VU за сканирование чанка под ногами.",
+        "guide.voltworks.c6.p4": "В каждом механизме два слота апгрейдов: ускорители дают+25% скорости за+40% VU, энергоапгрейд добавляет10 000 VU буфера.",
+    },
 }
 
 
@@ -329,12 +782,7 @@ def make_lang() -> None:
         for name, text in names.items():
             values[f"block.voltworks.{name}"] = text
             values[f"item.voltworks.{name}"] = text
-        values.update({
-            "tooltip.voltworks.vu": "Stored: %s / %s VU" if locale == "en_us" else "Заряд: %s / %s VU",
-            "tooltip.voltworks.tier": "%s (%s VU/t)" if locale == "en_us" else "%s (%s VU/t)",
-            "tooltip.voltworks.capacity": "Capacity: %s VU" if locale == "en_us" else "Ёмкость: %s VU",
-            "itemGroup.voltworks": "Voltworks" if locale == "en_us" else "Voltworks",
-        })
+        values.update(UI[locale])
         dump(f"assets/voltworks/lang/{locale}.json", values)
 
 
@@ -373,6 +821,34 @@ def make_recipes() -> None:
     dump("data/voltworks/recipes/re_battery.json", shaped("re_battery", ["PCP", "R R", "PPP"], {"P": "voltworks:iron_plate", "C": "voltworks:copper_cable", "R": "voltworks:rubber"}))
     dump("data/voltworks/recipes/wrench.json", shaped("wrench", ["II ", " S ", " S "], {"I": "minecraft:iron_ingot", "S": "minecraft:stick"}))
     dump("data/voltworks/recipes/tree_tap.json", shaped("tree_tap", ["I ", "SR", " S"], {"I": "minecraft:iron_ingot", "S": "minecraft:stick", "R": "voltworks:rubber"}))
+    # Guidebook, electric tools, BatPack, scanner and upgrade modules.
+    dump("data/voltworks/recipes/voltworks_manual.json",
+         shapeless("voltworks_manual", ["minecraft:book", "minecraft:copper_ingot"]))
+    dump("data/voltworks/recipes/mining_drill.json", shaped("mining_drill",
+         ["PCP", "I I", "R R"], {"P": "voltworks:iron_plate", "C": "voltworks:electronic_circuit",
+                                  "I": "minecraft:iron_ingot", "R": "voltworks:rubber"}))
+    dump("data/voltworks/recipes/diamond_drill.json",
+         shapeless("diamond_drill", ["voltworks:mining_drill", "minecraft:diamond", "minecraft:diamond"]))
+    dump("data/voltworks/recipes/chainsaw.json", shaped("chainsaw",
+         ["P P", "CEC", "R R"], {"P": "voltworks:iron_plate", "C": "voltworks:copper_cable",
+                                  "E": "voltworks:electronic_circuit", "R": "voltworks:rubber"}))
+    dump("data/voltworks/recipes/wire_cutters.json", shaped("wire_cutters",
+         ["I I", " C ", "R R"], {"I": "minecraft:iron_ingot", "C": "voltworks:copper_cable",
+                                  "R": "voltworks:rubber"}))
+    dump("data/voltworks/recipes/soft_mallet.json", shaped("soft_mallet",
+         ["RR", " S", " S"], {"R": "voltworks:rubber", "S": "minecraft:stick"}))
+    dump("data/voltworks/recipes/multi_tool.json", shapeless("multi_tool",
+         ["voltworks:mining_drill", "voltworks:chainsaw", "voltworks:wrench", "voltworks:wire_cutters"]))
+    dump("data/voltworks/recipes/batpack.json", shaped("batpack",
+         ["P P", "RBR", "PBP"], {"P": "voltworks:iron_plate", "R": "voltworks:rubber",
+                                  "B": "voltworks:re_battery"}))
+    dump("data/voltworks/recipes/ore_scanner.json", shaped("ore_scanner",
+         ["C C", "RER", "P P"], {"C": "voltworks:copper_cable", "R": "voltworks:rubber",
+                                  "E": "voltworks:electronic_circuit", "P": "voltworks:iron_plate"}))
+    dump("data/voltworks/recipes/overclocker_upgrade.json", shaped("overclocker_upgrade",
+         [" R ", "RER", " R "], {"R": "minecraft:redstone", "E": "voltworks:electronic_circuit"}))
+    dump("data/voltworks/recipes/energy_upgrade.json", shaped("energy_upgrade",
+         [" R ", "RBR", " R "], {"R": "minecraft:redstone", "B": "voltworks:re_battery"}))
     dump("data/voltworks/recipes/solid_fuel_generator.json", shaped("solid_fuel_generator", ["CCC", "ECE", " F "], {"C": "voltworks:copper_cable", "E": "voltworks:electronic_circuit", "F": "minecraft:furnace"}))
     dump("data/voltworks/recipes/batbox.json", shaped("batbox", ["PPP", "CBC", "ECE"], {"P": "voltworks:iron_plate", "C": "voltworks:copper_cable", "B": "voltworks:re_battery", "E": "voltworks:electronic_circuit"}))
     for name, middle in (("electric_furnace", "minecraft:furnace"), ("macerator", "voltworks:iron_plate"), ("extractor", "voltworks:rubber"), ("compressor", "minecraft:anvil")):
@@ -496,9 +972,11 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     make_block_textures()
     make_item_textures()
-    make_gui("machine_gui", [(26, 35), (116, 35), (71, 62)], arrow=True)
-    make_gui("generator_gui", [(26, 35), (116, 35)], arrow=False)
-    make_gui("batbox_gui", [(26, 35), (26, 62)], arrow=False)
+    # Slot layout stays in sync with MachineMenu, including the two upgrade
+    # module sockets on the right edge of every machine GUI.
+    make_gui("machine_gui", [(26, 35), (116, 35), (71, 62), (152, 35), (152, 62)], arrow=True)
+    make_gui("generator_gui", [(26, 35), (116, 35), (152, 35), (152, 62)], arrow=False)
+    make_gui("batbox_gui", [(26, 35), (26, 62), (152, 35), (152, 62)], arrow=False)
     make_icon()
     make_models_and_states()
     make_lang()

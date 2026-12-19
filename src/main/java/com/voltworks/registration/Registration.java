@@ -4,9 +4,18 @@ import com.voltworks.VoltWorks;
 import com.voltworks.block.CableBlock;
 import com.voltworks.block.GelwoodSaplingBlock;
 import com.voltworks.block.MachineBlock;
+import com.voltworks.item.BatPackItem;
 import com.voltworks.item.BatteryItem;
+import com.voltworks.item.ElectricChainsawItem;
+import com.voltworks.item.GuideBookItem;
+import com.voltworks.item.MiningDrillItem;
+import com.voltworks.item.MultiToolItem;
+import com.voltworks.item.OreScannerItem;
+import com.voltworks.item.SoftMalletItem;
 import com.voltworks.item.TreeTapItem;
+import com.voltworks.item.UpgradeItem;
 import com.voltworks.item.VoltBlockItem;
+import com.voltworks.item.WireCuttersItem;
 import com.voltworks.item.WrenchItem;
 import com.voltworks.machine.MachineBlockEntity;
 import com.voltworks.machine.MachineType;
@@ -15,9 +24,11 @@ import com.voltworks.network.CableBlockEntity;
 import com.voltworks.recipe.MachineRecipe;
 import com.voltworks.recipe.MachineRecipeSerializer;
 import com.voltworks.world.GelwoodTreeFeature;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
@@ -29,7 +40,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.registries.DeferredRegister;
@@ -41,6 +51,8 @@ import java.util.function.Supplier;
 public final class Registration {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, VoltWorks.MOD_ID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, VoltWorks.MOD_ID);
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
+            DeferredRegister.create(ForgeRegistries.CREATIVE_MODE_TABS, VoltWorks.MOD_ID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, VoltWorks.MOD_ID);
     public static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, VoltWorks.MOD_ID);
@@ -105,6 +117,30 @@ public final class Registration {
     public static final RegistryObject<Item> TREE_TAP = item("tree_tap",
             () -> new TreeTapItem(new Item.Properties().durability(180)));
 
+    // Guidebook, electric tools, BatPack, scanner and upgrade modules.
+    public static final RegistryObject<Item> VOLTWORKS_MANUAL = item("voltworks_manual",
+            () -> new GuideBookItem(new Item.Properties()));
+    public static final RegistryObject<Item> MINING_DRILL = item("mining_drill",
+            () -> new MiningDrillItem(new Item.Properties(), 10_000, false));
+    public static final RegistryObject<Item> DIAMOND_DRILL = item("diamond_drill",
+            () -> new MiningDrillItem(new Item.Properties(), 10_000, true));
+    public static final RegistryObject<Item> CHAINSAW = item("chainsaw",
+            () -> new ElectricChainsawItem(new Item.Properties(), 10_000));
+    public static final RegistryObject<Item> WIRE_CUTTERS = item("wire_cutters",
+            () -> new WireCuttersItem(new Item.Properties()));
+    public static final RegistryObject<Item> SOFT_MALLET = item("soft_mallet",
+            () -> new SoftMalletItem(new Item.Properties()));
+    public static final RegistryObject<Item> MULTI_TOOL = item("multi_tool",
+            () -> new MultiToolItem(new Item.Properties(), 10_000));
+    public static final RegistryObject<Item> BATPACK = item("batpack",
+            () -> new BatPackItem(new Item.Properties()));
+    public static final RegistryObject<Item> ORE_SCANNER = item("ore_scanner",
+            () -> new OreScannerItem(new Item.Properties(), 10_000));
+    public static final RegistryObject<Item> OVERCLOCKER_UPGRADE = item("overclocker_upgrade",
+            () -> new UpgradeItem(UpgradeItem.Kind.OVERCLOCKER, new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> ENERGY_UPGRADE = item("energy_upgrade",
+            () -> new UpgradeItem(UpgradeItem.Kind.ENERGY, new Item.Properties().stacksTo(16)));
+
     public static final RegistryObject<Item> TIN_ORE_ITEM = blockItem("tin_ore", TIN_ORE);
     public static final RegistryObject<Item> DEEPSLATE_TIN_ORE_ITEM = blockItem("deepslate_tin_ore", DEEPSLATE_TIN_ORE);
     public static final RegistryObject<Item> TIN_BLOCK_ITEM = blockItem("tin_block", TIN_BLOCK);
@@ -151,32 +187,49 @@ public final class Registration {
     public static final RegistryObject<Feature<NoneFeatureConfiguration>> GELWOOD_TREE_FEATURE = FEATURES.register("gelwood_tree",
             () -> new GelwoodTreeFeature(NoneFeatureConfiguration.CODEC));
 
-    private Registration() {
+    /**
+     * The single VoltWorks creative tab. Order: manual -> ores/materials ->
+     * components -> cables -> generators/batteries -> machines -> upgrades ->
+     * tools and armor.
+     */
+    public static final RegistryObject<CreativeModeTab> MAIN_TAB = CREATIVE_TABS.register("tab",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.voltworks.tab"))
+                    .icon(() -> new ItemStack(BASIC_MACHINE_CASING.get()))
+                    .displayItems((parameters, output) -> {
+                        for (RegistryObject<Item> entry : tabOrder()) {
+                            output.accept(entry.get());
+                        }
+                    })
+                    .build());
+
+    private static Iterable<RegistryObject<Item>> tabOrder() {
+        return java.util.List.of(
+                VOLTWORKS_MANUAL,
+                TIN_ORE_ITEM, DEEPSLATE_TIN_ORE_ITEM, RAW_TIN, TIN_INGOT, BRONZE_INGOT,
+                TIN_BLOCK_ITEM, BRONZE_BLOCK_ITEM, COAL_BLOCK_ITEM,
+                GELWOOD_LOG_ITEM, GELWOOD_LEAVES_ITEM, GELWOOD_SAPLING_ITEM,
+                RUBBER, STICKY_RESIN,
+                BASIC_MACHINE_CASING_ITEM,
+                COPPER_DUST, TIN_DUST, IRON_DUST, GOLD_DUST, BRONZE_DUST, COAL_DUST,
+                IRON_PLATE, COPPER_PLATE, TIN_PLATE, BRONZE_PLATE,
+                ELECTRONIC_CIRCUIT, RE_BATTERY,
+                COPPER_CABLE_ITEM, INSULATED_CABLE_ITEM,
+                GENERATOR_ITEM, BATBOX_ITEM,
+                ELECTRIC_FURNACE_ITEM, MACERATOR_ITEM, EXTRACTOR_ITEM, COMPRESSOR_ITEM,
+                OVERCLOCKER_UPGRADE, ENERGY_UPGRADE,
+                WRENCH, TREE_TAP, WIRE_CUTTERS, SOFT_MALLET,
+                MINING_DRILL, DIAMOND_DRILL, CHAINSAW, MULTI_TOOL,
+                ORE_SCANNER, BATPACK);
     }
 
-    public static void buildCreativeModeTabContents(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-            for (RegistryObject<Item> entry : java.util.List.of(TIN_ORE_ITEM, DEEPSLATE_TIN_ORE_ITEM, TIN_BLOCK_ITEM,
-                    BRONZE_BLOCK_ITEM, COAL_BLOCK_ITEM, BASIC_MACHINE_CASING_ITEM, GELWOOD_LOG_ITEM, GELWOOD_LEAVES_ITEM,
-                    GELWOOD_SAPLING_ITEM, COPPER_CABLE_ITEM, INSULATED_CABLE_ITEM, GENERATOR_ITEM, BATBOX_ITEM,
-                    ELECTRIC_FURNACE_ITEM, MACERATOR_ITEM, EXTRACTOR_ITEM, COMPRESSOR_ITEM)) {
-                event.accept(entry);
-            }
-        } else if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            for (RegistryObject<Item> entry : java.util.List.of(RAW_TIN, TIN_INGOT, BRONZE_INGOT, RUBBER, STICKY_RESIN,
-                    COPPER_DUST, TIN_DUST, IRON_DUST, GOLD_DUST, BRONZE_DUST, COAL_DUST, IRON_PLATE, COPPER_PLATE,
-                    TIN_PLATE, BRONZE_PLATE, ELECTRONIC_CIRCUIT, RE_BATTERY)) {
-                event.accept(entry);
-            }
-        } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            event.accept(WRENCH);
-            event.accept(TREE_TAP);
-        }
+    private Registration() {
     }
 
     public static void register(IEventBus bus) {
         BLOCKS.register(bus);
         ITEMS.register(bus);
+        CREATIVE_TABS.register(bus);
         BLOCK_ENTITIES.register(bus);
         MENUS.register(bus);
         RECIPE_TYPES.register(bus);

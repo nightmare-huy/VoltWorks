@@ -2,6 +2,7 @@ package com.voltworks;
 
 import com.voltworks.data.VoltworksDataGen;
 import com.voltworks.energy.VUCapability;
+import com.voltworks.item.ElectricToolEvents;
 import com.voltworks.network.VoltNetworkManager;
 import com.voltworks.registration.Registration;
 import net.minecraftforge.common.MinecraftForge;
@@ -18,8 +19,9 @@ public final class VoltWorks {
         Registration.register(modBus);
         modBus.addListener(VUCapability::registerCapabilities);
         modBus.addListener(VoltworksDataGen::gatherData);
-        modBus.addListener(Registration::buildCreativeModeTabContents);
         MinecraftForge.EVENT_BUS.addListener(VoltNetworkManager::onLevelTick);
         MinecraftForge.EVENT_BUS.addListener(VoltNetworkManager::onLevelUnload);
+        MinecraftForge.EVENT_BUS.addListener(ElectricToolEvents::onBlockBreak);
+        MinecraftForge.EVENT_BUS.addListener(ElectricToolEvents::onPlayerTick);
     }
 }

@@ -94,11 +94,61 @@
       }
     },
     "assets/voltworks/blockstates/copper_cable.json": {
-      "variants": {
-        "": {
-          "model": "voltworks:block/copper_cable"
+      "multipart": [
+        {
+          "apply": {
+            "model": "voltworks:block/copper_cable_core"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/copper_cable_arm_north"
+          },
+          "when": {
+            "north": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/copper_cable_arm_south"
+          },
+          "when": {
+            "south": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/copper_cable_arm_east"
+          },
+          "when": {
+            "east": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/copper_cable_arm_west"
+          },
+          "when": {
+            "west": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/copper_cable_arm_up"
+          },
+          "when": {
+            "up": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/copper_cable_arm_down"
+          },
+          "when": {
+            "down": "connected"
+          }
         }
-      }
+      ]
     },
     "assets/voltworks/blockstates/deepslate_tin_ore.json": {
       "variants": {
@@ -210,11 +260,61 @@
       }
     },
     "assets/voltworks/blockstates/insulated_cable.json": {
-      "variants": {
-        "": {
-          "model": "voltworks:block/insulated_cable"
+      "multipart": [
+        {
+          "apply": {
+            "model": "voltworks:block/insulated_cable_core"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/insulated_cable_arm_north"
+          },
+          "when": {
+            "north": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/insulated_cable_arm_south"
+          },
+          "when": {
+            "south": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/insulated_cable_arm_east"
+          },
+          "when": {
+            "east": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/insulated_cable_arm_west"
+          },
+          "when": {
+            "west": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/insulated_cable_arm_up"
+          },
+          "when": {
+            "up": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/insulated_cable_arm_down"
+          },
+          "when": {
+            "down": "connected"
+          }
         }
-      }
+      ]
     },
     "assets/voltworks/blockstates/macerator.json": {
       "variants": {
@@ -305,10 +405,12 @@
     "assets/voltworks/lang/en_us.json": {
       "block.voltworks.basic_machine_casing": "Basic Machine Casing",
       "block.voltworks.batbox": "LV BatBox",
+      "block.voltworks.batpack": "BatPack",
       "block.voltworks.bronze_block": "Block of Bronze",
       "block.voltworks.bronze_dust": "Bronze Dust",
       "block.voltworks.bronze_ingot": "Bronze Ingot",
       "block.voltworks.bronze_plate": "Bronze Plate",
+      "block.voltworks.chainsaw": "Electric Chainsaw",
       "block.voltworks.coal_block": "Block of Coal",
       "block.voltworks.coal_dust": "Coal Dust",
       "block.voltworks.compressor": "Compressor",
@@ -316,8 +418,10 @@
       "block.voltworks.copper_dust": "Copper Dust",
       "block.voltworks.copper_plate": "Copper Plate",
       "block.voltworks.deepslate_tin_ore": "Deepslate Tin Ore",
+      "block.voltworks.diamond_drill": "Diamond Drill",
       "block.voltworks.electric_furnace": "Electric Furnace",
       "block.voltworks.electronic_circuit": "Electronic Circuit",
+      "block.voltworks.energy_upgrade": "Energy Storage Upgrade",
       "block.voltworks.extractor": "Extractor",
       "block.voltworks.gelwood_leaves": "Gelwood Leaves",
       "block.voltworks.gelwood_log": "Gelwood Log",
@@ -327,9 +431,14 @@
       "block.voltworks.iron_dust": "Iron Dust",
       "block.voltworks.iron_plate": "Iron Plate",
       "block.voltworks.macerator": "Macerator",
+      "block.voltworks.mining_drill": "Mining Drill",
+      "block.voltworks.multi_tool": "Electric Multi-Tool",
+      "block.voltworks.ore_scanner": "Ore Scanner",
+      "block.voltworks.overclocker_upgrade": "Overclocker Upgrade",
       "block.voltworks.raw_tin": "Raw Tin",
       "block.voltworks.re_battery": "RE-Battery",
       "block.voltworks.rubber": "Rubber",
+      "block.voltworks.soft_mallet": "Soft Mallet",
       "block.voltworks.solid_fuel_generator": "Solid Fuel Generator",
       "block.voltworks.sticky_resin": "Sticky Resin",
       "block.voltworks.tin_block": "Block of Tin",
@@ -338,13 +447,50 @@
       "block.voltworks.tin_ore": "Tin Ore",
       "block.voltworks.tin_plate": "Tin Plate",
       "block.voltworks.tree_tap": "Tree Tap",
+      "block.voltworks.voltworks_manual": "VoltWorks Manual",
+      "block.voltworks.wire_cutters": "Wire Cutters",
       "block.voltworks.wrench": "Wrench",
+      "gui.voltworks.batch.n": "Batch x%s",
+      "gui.voltworks.batch.single": "Single",
+      "gui.voltworks.batch.tooltip": "Batch smelts8 /16 /64 items in one work cycle",
+      "gui.voltworks.batch.tooltip2": "Not enough VU? Smelts only what is paid for",
+      "guide.voltworks.c1.p1": "Volt Units (VU) are the energy of Voltworks. Machines store VU in buffers and spend it every tick while working.",
+      "guide.voltworks.c1.p2": "The LV tier moves at most32 VU per tick. Feeding an LV machine or cable more - for example MV at128 VU/t - overloads it: cables burn and machines explode.",
+      "guide.voltworks.c1.p3": "Watch the bar in every machine GUI. An empty buffer stalls production until energy returns.",
+      "guide.voltworks.c1.p4": "RE-Batteries, electric tools and the BatPack store charge in the same VU.",
+      "guide.voltworks.c1.t": "Energy and Volt Units",
+      "guide.voltworks.c2.p1": "Gelwood trees grow in the world. Tap their logs with a Tree Tap to collect Sticky Resin.",
+      "guide.voltworks.c2.p2": "The Extractor turns Sticky Resin into Rubber - three pieces per resin. Rubber insulates cables and builds tools.",
+      "guide.voltworks.c2.p3": "Tin comes from Tin Ore and smelts into ingots. Bronze is crafted from Copper and Tin Ingots.",
+      "guide.voltworks.c2.t": "Rubber and Materials",
+      "guide.voltworks.c3.p1": "Copper Cables carry VU between machines. Uninsulated cables shock mobs and players that touch them while energised.",
+      "guide.voltworks.c3.p2": "Craft Insulated Copper Cable with Rubber to make wiring safe to walk past.",
+      "guide.voltworks.c3.p3": "Wire Cutters sever a single cable side: right-click a connection to disconnect it, cutting both sides to run parallel lines flush without shorting.",
+      "guide.voltworks.c3.t": "Cables and Safety",
+      "guide.voltworks.c4.p1": "The Solid Fuel Generator burns furnace fuels and produces up to10 VU per tick.",
+      "guide.voltworks.c4.p2": "The LV BatBox stores up to40,000 VU. Its single output face is moved by right-clicking a face with the Wrench.",
+      "guide.voltworks.c4.p3": "Shift+right-click any machine with the Wrench to toggle auto-eject: finished items are pushed into an adjacent chest or hopper.",
+      "guide.voltworks.c4.t": "Power Generation and Storage",
+      "guide.voltworks.c5.p1": "The Macerator doubles ores: one ore block becomes two dusts, and dusts smelt back into ingots.",
+      "guide.voltworks.c5.p2": "The Extractor processes resin and plants into Rubber. The Compressor presses ingots into plates and dusts into blocks.",
+      "guide.voltworks.c5.p3": "The Electric Furnace smelts with VU instead of fuel. Toggle Single/Batch in its GUI: batches of8,16 or64 items share one work cycle.",
+      "guide.voltworks.c5.p4": "If the buffer cannot pay for the whole batch, the furnace smelts only what the stored VU covers.",
+      "guide.voltworks.c5.t": "LV Machines",
+      "guide.voltworks.c6.p1": "Electric tools run on VU, not durability. The Mining Drill digs stone and soil; the Diamond Drill adds Normal, Speed and3x3 modes (Shift+RMB in air).",
+      "guide.voltworks.c6.p2": "The Electric Chainsaw fells logs and leaves fast. Wire Cutters sever cable sides, the Soft Mallet suspends a machine, and the Multi-Tool switches between all of them.",
+      "guide.voltworks.c6.p3": "The BatPack holds60,000 VU and feeds tools in your hands. The Ore Scanner costs100 VU per scan of the chunk under your feet.",
+      "guide.voltworks.c6.p4": "Every machine has two upgrade slots: Overclockers add+25% speed for+40% VU, Energy Storage adds10,000 VU of buffer.",
+      "guide.voltworks.c6.t": "Tools and Upgrades",
+      "guide.voltworks.title": "VoltWorks Manual",
+      "guide.voltworks.toc": "Contents",
       "item.voltworks.basic_machine_casing": "Basic Machine Casing",
       "item.voltworks.batbox": "LV BatBox",
+      "item.voltworks.batpack": "BatPack",
       "item.voltworks.bronze_block": "Block of Bronze",
       "item.voltworks.bronze_dust": "Bronze Dust",
       "item.voltworks.bronze_ingot": "Bronze Ingot",
       "item.voltworks.bronze_plate": "Bronze Plate",
+      "item.voltworks.chainsaw": "Electric Chainsaw",
       "item.voltworks.coal_block": "Block of Coal",
       "item.voltworks.coal_dust": "Coal Dust",
       "item.voltworks.compressor": "Compressor",
@@ -352,8 +498,10 @@
       "item.voltworks.copper_dust": "Copper Dust",
       "item.voltworks.copper_plate": "Copper Plate",
       "item.voltworks.deepslate_tin_ore": "Deepslate Tin Ore",
+      "item.voltworks.diamond_drill": "Diamond Drill",
       "item.voltworks.electric_furnace": "Electric Furnace",
       "item.voltworks.electronic_circuit": "Electronic Circuit",
+      "item.voltworks.energy_upgrade": "Energy Storage Upgrade",
       "item.voltworks.extractor": "Extractor",
       "item.voltworks.gelwood_leaves": "Gelwood Leaves",
       "item.voltworks.gelwood_log": "Gelwood Log",
@@ -363,9 +511,14 @@
       "item.voltworks.iron_dust": "Iron Dust",
       "item.voltworks.iron_plate": "Iron Plate",
       "item.voltworks.macerator": "Macerator",
+      "item.voltworks.mining_drill": "Mining Drill",
+      "item.voltworks.multi_tool": "Electric Multi-Tool",
+      "item.voltworks.ore_scanner": "Ore Scanner",
+      "item.voltworks.overclocker_upgrade": "Overclocker Upgrade",
       "item.voltworks.raw_tin": "Raw Tin",
       "item.voltworks.re_battery": "RE-Battery",
       "item.voltworks.rubber": "Rubber",
+      "item.voltworks.soft_mallet": "Soft Mallet",
       "item.voltworks.solid_fuel_generator": "Solid Fuel Generator",
       "item.voltworks.sticky_resin": "Sticky Resin",
       "item.voltworks.tin_block": "Block of Tin",
@@ -374,19 +527,51 @@
       "item.voltworks.tin_ore": "Tin Ore",
       "item.voltworks.tin_plate": "Tin Plate",
       "item.voltworks.tree_tap": "Tree Tap",
+      "item.voltworks.voltworks_manual": "VoltWorks Manual",
+      "item.voltworks.wire_cutters": "Wire Cutters",
       "item.voltworks.wrench": "Wrench",
-      "itemGroup.voltworks": "Voltworks",
+      "itemGroup.voltworks": "VoltWorks",
+      "itemGroup.voltworks.tab": "VoltWorks",
+      "message.voltworks.autoreject_off": "Auto-eject: OFF",
+      "message.voltworks.autoreject_on": "Auto-eject: ON",
+      "message.voltworks.cable_connected": "Cable side connected",
+      "message.voltworks.cable_disconnected": "Cable side disconnected",
+      "message.voltworks.drill_mode": "Drill mode: %s",
+      "message.voltworks.mode_big": "Big Holes (3x3)",
+      "message.voltworks.mode_cutters": "Cutters",
+      "message.voltworks.mode_drill": "Drill",
+      "message.voltworks.mode_normal": "Normal",
+      "message.voltworks.mode_saw": "Saw",
+      "message.voltworks.mode_speed": "Speed",
+      "message.voltworks.mode_wrench": "Wrench",
+      "message.voltworks.multitool_mode": "Multi-tool: %s",
+      "message.voltworks.output_moved": "BatBox output moved to %s",
+      "message.voltworks.scan_empty": "No ores in this chunk",
+      "message.voltworks.scan_no_charge": "Ore scanner: not enough VU (%s required)",
+      "message.voltworks.scan_result": "Ore scan: %s - %s blocks",
+      "message.voltworks.side_disabled": "Disabled",
+      "message.voltworks.side_input": "Input",
+      "message.voltworks.side_mode": "Face %s: %s",
+      "message.voltworks.side_output": "Output",
+      "message.voltworks.suspend_off": "Machine resumed",
+      "message.voltworks.suspend_on": "Machine suspended",
+      "tooltip.voltworks.batpack": "Charges electric tools in your hands",
       "tooltip.voltworks.capacity": "Capacity: %s VU",
+      "tooltip.voltworks.mode": "Mode: %s",
       "tooltip.voltworks.tier": "%s (%s VU/t)",
+      "tooltip.voltworks.upgrade_energy": "+10,000 VU buffer",
+      "tooltip.voltworks.upgrade_overclocker": "+25% speed, +40% VU cost per module",
       "tooltip.voltworks.vu": "Stored: %s / %s VU"
     },
     "assets/voltworks/lang/ru_ru.json": {
       "block.voltworks.basic_machine_casing": "Базовый корпус механизма",
       "block.voltworks.batbox": "LV BatBox",
+      "block.voltworks.batpack": "BatPack",
       "block.voltworks.bronze_block": "Блок бронзы",
       "block.voltworks.bronze_dust": "Бронзовая пыль",
       "block.voltworks.bronze_ingot": "Бронзовый слиток",
       "block.voltworks.bronze_plate": "Бронзовая пластина",
+      "block.voltworks.chainsaw": "Электропила",
       "block.voltworks.coal_block": "Блок угля",
       "block.voltworks.coal_dust": "Угольная пыль",
       "block.voltworks.compressor": "Компрессор",
@@ -394,8 +579,10 @@
       "block.voltworks.copper_dust": "Медная пыль",
       "block.voltworks.copper_plate": "Медная пластина",
       "block.voltworks.deepslate_tin_ore": "Глубокосланцевая оловянная руда",
+      "block.voltworks.diamond_drill": "Алмазный бур",
       "block.voltworks.electric_furnace": "Электропечь",
       "block.voltworks.electronic_circuit": "Электросхема",
+      "block.voltworks.energy_upgrade": "Энергоапгрейд",
       "block.voltworks.extractor": "Экстрактор",
       "block.voltworks.gelwood_leaves": "Листва гевеи",
       "block.voltworks.gelwood_log": "Древесина гевеи",
@@ -405,9 +592,14 @@
       "block.voltworks.iron_dust": "Железная пыль",
       "block.voltworks.iron_plate": "Железная пластина",
       "block.voltworks.macerator": "Дробитель",
+      "block.voltworks.mining_drill": "Шахтёрский бур",
+      "block.voltworks.multi_tool": "Электро-мультитул",
+      "block.voltworks.ore_scanner": "Сканер руд",
+      "block.voltworks.overclocker_upgrade": "Ускоритель",
       "block.voltworks.raw_tin": "Сырое олово",
       "block.voltworks.re_battery": "RE-Battery",
       "block.voltworks.rubber": "Резина",
+      "block.voltworks.soft_mallet": "Киянка",
       "block.voltworks.solid_fuel_generator": "Генератор на твёрдом топливе",
       "block.voltworks.sticky_resin": "Липкая смола",
       "block.voltworks.tin_block": "Блок олова",
@@ -416,13 +608,50 @@
       "block.voltworks.tin_ore": "Оловянная руда",
       "block.voltworks.tin_plate": "Оловянная пластина",
       "block.voltworks.tree_tap": "Краник",
+      "block.voltworks.voltworks_manual": "Руководство VoltWorks",
+      "block.voltworks.wire_cutters": "Кусачки",
       "block.voltworks.wrench": "Гаечный ключ",
+      "gui.voltworks.batch.n": "Пакет x%s",
+      "gui.voltworks.batch.single": "Одиночная",
+      "gui.voltworks.batch.tooltip": "Пакет плавит8 /16 /64 предмета за один цикл",
+      "gui.voltworks.batch.tooltip2": "Не хватает VU? Плавится только оплаченное",
+      "guide.voltworks.c1.p1": "Вольт-единицы (VU) - энергия Voltworks. Механизмы хранят VU в буферах и тратят каждый тик во время работы.",
+      "guide.voltworks.c1.p2": "Тир LV переносит не более32 VU за тик. Подача в LV-механизм или кабель большего напряжения - например MV,128 VU/t - перегружает их: кабели сгорают, механизмы взрываются.",
+      "guide.voltworks.c1.p3": "Следите за полосой в GUI механизма. Пустой буфер останавливает производство до появления энергии.",
+      "guide.voltworks.c1.p4": "RE-Battery, электроинструменты и BatPack хранят заряд в тех же VU.",
+      "guide.voltworks.c1.t": "Энергия и вольт-единицы",
+      "guide.voltworks.c2.p1": "Деревья гевеи растут в мире. Собирайте смолу с брёвен краником.",
+      "guide.voltworks.c2.p2": "Экстрактор превращает липкую смолу в резину - три куска за смолу. Резина изолирует кабели и нужна инструментам.",
+      "guide.voltworks.c2.p3": "Олово добывается из оловянной руды и плавится в слитки. Бронза крафтится из медного и оловянного слитков.",
+      "guide.voltworks.c2.t": "Резина и материалы",
+      "guide.voltworks.c3.p1": "Медные кабели переносят VU между механизмами. Неизолированный кабель бьёт током мобов и игроков при касании под напряжением.",
+      "guide.voltworks.c3.p2": "Изолированный медный кабель крафтится из резины - по нему можно ходить безопасно.",
+      "guide.voltworks.c3.p3": "Кусачки отсоединяют конкретную сторону кабеля: ПКМ по стыку разрывает связь. Разрежите обе стороны, чтобы вести параллельные линии вплотную без замыкания.",
+      "guide.voltworks.c3.t": "Кабели и безопасность",
+      "guide.voltworks.c4.p1": "Генератор на твёрдом топливе сжигает топливо печи и выдаёт до10 VU за тик.",
+      "guide.voltworks.c4.p2": "LV BatBox хранит до40 000 VU. Единственный выходной порт переносится ПКМ ключом по нужной грани.",
+      "guide.voltworks.c4.p3": "Shift+ПКМ ключом по механизму переключает авто-выгрузку: готовые предметы уходят в соседний сундук или воронку.",
+      "guide.voltworks.c4.t": "Генерация и хранение",
+      "guide.voltworks.c5.p1": "Дробитель удваивает руды: один блок руды даёт две пыли, а пыли плавятся обратно в слитки.",
+      "guide.voltworks.c5.p2": "Экстрактор перерабатывает смолу и растения в резину. Компрессор прессует слитки в пластины, а пыли - в блоки.",
+      "guide.voltworks.c5.p3": "Электропечь плавит на VU вместо топлива. Переключатель Одиночная/Пакет в GUI: пачки8,16 или64 предметов делят один рабочий цикл.",
+      "guide.voltworks.c5.p4": "Если буфера не хватает на весь стак, печь плавит столько, на сколько хватает VU.",
+      "guide.voltworks.c5.t": "LV механизмы",
+      "guide.voltworks.c6.p1": "Электроинструменты работают на VU, а не на прочности. Шахтёрский бур копает породу и землю; алмазный бур добавляет режимы Обычный, Быстрый и3x3 (Shift+ПКМ в воздухе).",
+      "guide.voltworks.c6.p2": "Электропила быстро рубит деревья и листву. Кусачки разрывают стороны кабелей, киянка ставит механизм на паузу, а мультитул переключается между всеми режимами.",
+      "guide.voltworks.c6.p3": "BatPack вмещает60 000 VU и питает инструменты в руках. Сканер руд тратит100 VU за сканирование чанка под ногами.",
+      "guide.voltworks.c6.p4": "В каждом механизме два слота апгрейдов: ускорители дают+25% скорости за+40% VU, энергоапгрейд добавляет10 000 VU буфера.",
+      "guide.voltworks.c6.t": "Инструменты и апгрейды",
+      "guide.voltworks.title": "Руководство VoltWorks",
+      "guide.voltworks.toc": "Содержание",
       "item.voltworks.basic_machine_casing": "Базовый корпус механизма",
       "item.voltworks.batbox": "LV BatBox",
+      "item.voltworks.batpack": "BatPack",
       "item.voltworks.bronze_block": "Блок бронзы",
       "item.voltworks.bronze_dust": "Бронзовая пыль",
       "item.voltworks.bronze_ingot": "Бронзовый слиток",
       "item.voltworks.bronze_plate": "Бронзовая пластина",
+      "item.voltworks.chainsaw": "Электропила",
       "item.voltworks.coal_block": "Блок угля",
       "item.voltworks.coal_dust": "Угольная пыль",
       "item.voltworks.compressor": "Компрессор",
@@ -430,8 +659,10 @@
       "item.voltworks.copper_dust": "Медная пыль",
       "item.voltworks.copper_plate": "Медная пластина",
       "item.voltworks.deepslate_tin_ore": "Глубокосланцевая оловянная руда",
+      "item.voltworks.diamond_drill": "Алмазный бур",
       "item.voltworks.electric_furnace": "Электропечь",
       "item.voltworks.electronic_circuit": "Электросхема",
+      "item.voltworks.energy_upgrade": "Энергоапгрейд",
       "item.voltworks.extractor": "Экстрактор",
       "item.voltworks.gelwood_leaves": "Листва гевеи",
       "item.voltworks.gelwood_log": "Древесина гевеи",
@@ -441,9 +672,14 @@
       "item.voltworks.iron_dust": "Железная пыль",
       "item.voltworks.iron_plate": "Железная пластина",
       "item.voltworks.macerator": "Дробитель",
+      "item.voltworks.mining_drill": "Шахтёрский бур",
+      "item.voltworks.multi_tool": "Электро-мультитул",
+      "item.voltworks.ore_scanner": "Сканер руд",
+      "item.voltworks.overclocker_upgrade": "Ускоритель",
       "item.voltworks.raw_tin": "Сырое олово",
       "item.voltworks.re_battery": "RE-Battery",
       "item.voltworks.rubber": "Резина",
+      "item.voltworks.soft_mallet": "Киянка",
       "item.voltworks.solid_fuel_generator": "Генератор на твёрдом топливе",
       "item.voltworks.sticky_resin": "Липкая смола",
       "item.voltworks.tin_block": "Блок олова",
@@ -452,10 +688,40 @@
       "item.voltworks.tin_ore": "Оловянная руда",
       "item.voltworks.tin_plate": "Оловянная пластина",
       "item.voltworks.tree_tap": "Краник",
+      "item.voltworks.voltworks_manual": "Руководство VoltWorks",
+      "item.voltworks.wire_cutters": "Кусачки",
       "item.voltworks.wrench": "Гаечный ключ",
-      "itemGroup.voltworks": "Voltworks",
+      "itemGroup.voltworks": "VoltWorks",
+      "itemGroup.voltworks.tab": "VoltWorks",
+      "message.voltworks.autoreject_off": "Авто-выгрузка: ВЫКЛ",
+      "message.voltworks.autoreject_on": "Авто-выгрузка: ВКЛ",
+      "message.voltworks.cable_connected": "Сторона кабеля соединена",
+      "message.voltworks.cable_disconnected": "Сторона кабеля отсоединена",
+      "message.voltworks.drill_mode": "Режим бура: %s",
+      "message.voltworks.mode_big": "Большие отверстия (3x3)",
+      "message.voltworks.mode_cutters": "Кусачки",
+      "message.voltworks.mode_drill": "Бур",
+      "message.voltworks.mode_normal": "Обычный",
+      "message.voltworks.mode_saw": "Пила",
+      "message.voltworks.mode_speed": "Быстрый",
+      "message.voltworks.mode_wrench": "Ключ",
+      "message.voltworks.multitool_mode": "Мультитул: %s",
+      "message.voltworks.output_moved": "Выход BatBox перенесён на %s",
+      "message.voltworks.scan_empty": "В этом чанке нет руд",
+      "message.voltworks.scan_no_charge": "Сканер руд: недостаточно VU (нужно %s)",
+      "message.voltworks.scan_result": "Скан руд: %s - %s блоков",
+      "message.voltworks.side_disabled": "Отключено",
+      "message.voltworks.side_input": "Вход",
+      "message.voltworks.side_mode": "Грань %s: %s",
+      "message.voltworks.side_output": "Выход",
+      "message.voltworks.suspend_off": "Механизм снят с паузы",
+      "message.voltworks.suspend_on": "Механизм поставлен на паузу",
+      "tooltip.voltworks.batpack": "Заряжает электроинструменты в руках",
       "tooltip.voltworks.capacity": "Ёмкость: %s VU",
+      "tooltip.voltworks.mode": "Режим: %s",
       "tooltip.voltworks.tier": "%s (%s VU/t)",
+      "tooltip.voltworks.upgrade_energy": "+10 000 VU к буферу",
+      "tooltip.voltworks.upgrade_overclocker": "+25% скорости, +40% расхода VU за модуль",
       "tooltip.voltworks.vu": "Заряд: %s / %s VU"
     },
     "assets/voltworks/models/block/basic_machine_casing.json": {
@@ -528,6 +794,279 @@
       "parent": "minecraft:block/cube_all",
       "textures": {
         "all": "voltworks:block/copper_cable"
+      }
+    },
+    "assets/voltworks/models/block/copper_cable_arm_down.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            0,
+            6
+          ],
+          "to": [
+            10,
+            6,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/copper_cable"
+      }
+    },
+    "assets/voltworks/models/block/copper_cable_arm_east.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            10,
+            6,
+            6
+          ],
+          "to": [
+            16,
+            10,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/copper_cable"
+      }
+    },
+    "assets/voltworks/models/block/copper_cable_arm_north.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            6,
+            0
+          ],
+          "to": [
+            10,
+            10,
+            6
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/copper_cable"
+      }
+    },
+    "assets/voltworks/models/block/copper_cable_arm_south.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            6,
+            10
+          ],
+          "to": [
+            10,
+            10,
+            16
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/copper_cable"
+      }
+    },
+    "assets/voltworks/models/block/copper_cable_arm_up.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            10,
+            6
+          ],
+          "to": [
+            10,
+            16,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/copper_cable"
+      }
+    },
+    "assets/voltworks/models/block/copper_cable_arm_west.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            0,
+            6,
+            6
+          ],
+          "to": [
+            6,
+            10,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/copper_cable"
+      }
+    },
+    "assets/voltworks/models/block/copper_cable_core.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            6,
+            6
+          ],
+          "to": [
+            10,
+            10,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/copper_cable"
       }
     },
     "assets/voltworks/models/block/deepslate_tin_ore.json": {
@@ -609,6 +1148,279 @@
         "all": "voltworks:block/insulated_cable"
       }
     },
+    "assets/voltworks/models/block/insulated_cable_arm_down.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            0,
+            6
+          ],
+          "to": [
+            10,
+            6,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/insulated_cable"
+      }
+    },
+    "assets/voltworks/models/block/insulated_cable_arm_east.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            10,
+            6,
+            6
+          ],
+          "to": [
+            16,
+            10,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/insulated_cable"
+      }
+    },
+    "assets/voltworks/models/block/insulated_cable_arm_north.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            6,
+            0
+          ],
+          "to": [
+            10,
+            10,
+            6
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/insulated_cable"
+      }
+    },
+    "assets/voltworks/models/block/insulated_cable_arm_south.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            6,
+            10
+          ],
+          "to": [
+            10,
+            10,
+            16
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/insulated_cable"
+      }
+    },
+    "assets/voltworks/models/block/insulated_cable_arm_up.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            10,
+            6
+          ],
+          "to": [
+            10,
+            16,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/insulated_cable"
+      }
+    },
+    "assets/voltworks/models/block/insulated_cable_arm_west.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            0,
+            6,
+            6
+          ],
+          "to": [
+            6,
+            10,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/insulated_cable"
+      }
+    },
+    "assets/voltworks/models/block/insulated_cable_core.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            6,
+            6
+          ],
+          "to": [
+            10,
+            10,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/insulated_cable"
+      }
+    },
     "assets/voltworks/models/block/macerator_front_off.json": {
       "parent": "minecraft:block/cube",
       "textures": {
@@ -677,6 +1489,12 @@
       "parent": "voltworks:block/batbox_front_off",
       "textures": {}
     },
+    "assets/voltworks/models/item/batpack.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/batpack"
+      }
+    },
     "assets/voltworks/models/item/bronze_block.json": {
       "parent": "voltworks:block/bronze_block",
       "textures": {}
@@ -697,6 +1515,12 @@
       "parent": "minecraft:item/generated",
       "textures": {
         "layer0": "voltworks:item/bronze_plate"
+      }
+    },
+    "assets/voltworks/models/item/chainsaw.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/chainsaw"
       }
     },
     "assets/voltworks/models/item/coal_block.json": {
@@ -733,6 +1557,12 @@
       "parent": "voltworks:block/deepslate_tin_ore",
       "textures": {}
     },
+    "assets/voltworks/models/item/diamond_drill.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/diamond_drill"
+      }
+    },
     "assets/voltworks/models/item/electric_furnace.json": {
       "parent": "voltworks:block/electric_furnace_front_off",
       "textures": {}
@@ -741,6 +1571,12 @@
       "parent": "minecraft:item/generated",
       "textures": {
         "layer0": "voltworks:item/electronic_circuit"
+      }
+    },
+    "assets/voltworks/models/item/energy_upgrade.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/energy_upgrade"
       }
     },
     "assets/voltworks/models/item/extractor.json": {
@@ -787,6 +1623,30 @@
       "parent": "voltworks:block/macerator_front_off",
       "textures": {}
     },
+    "assets/voltworks/models/item/mining_drill.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/mining_drill"
+      }
+    },
+    "assets/voltworks/models/item/multi_tool.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/multi_tool"
+      }
+    },
+    "assets/voltworks/models/item/ore_scanner.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/ore_scanner"
+      }
+    },
+    "assets/voltworks/models/item/overclocker_upgrade.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/overclocker_upgrade"
+      }
+    },
     "assets/voltworks/models/item/raw_tin.json": {
       "parent": "minecraft:item/generated",
       "textures": {
@@ -803,6 +1663,12 @@
       "parent": "minecraft:item/generated",
       "textures": {
         "layer0": "voltworks:item/rubber"
+      }
+    },
+    "assets/voltworks/models/item/soft_mallet.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/soft_mallet"
       }
     },
     "assets/voltworks/models/item/solid_fuel_generator.json": {
@@ -845,6 +1711,18 @@
       "parent": "minecraft:item/generated",
       "textures": {
         "layer0": "voltworks:item/tree_tap"
+      }
+    },
+    "assets/voltworks/models/item/voltworks_manual.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/voltworks_manual"
+      }
+    },
+    "assets/voltworks/models/item/wire_cutters.json": {
+      "parent": "minecraft:item/generated",
+      "textures": {
+        "layer0": "voltworks:item/wire_cutters"
       }
     },
     "assets/voltworks/models/item/wrench.json": {
@@ -1334,6 +2212,28 @@
       },
       "type": "minecraft:crafting_shaped"
     },
+    "data/voltworks/recipes/batpack.json": {
+      "key": {
+        "B": {
+          "item": "voltworks:re_battery"
+        },
+        "P": {
+          "item": "voltworks:iron_plate"
+        },
+        "R": {
+          "item": "voltworks:rubber"
+        }
+      },
+      "pattern": [
+        "P P",
+        "RBR",
+        "PBP"
+      ],
+      "result": {
+        "item": "voltworks:batpack"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
     "data/voltworks/recipes/bronze_ingot.json": {
       "ingredients": [
         {
@@ -1359,6 +2259,31 @@
         "item": "voltworks:bronze_plate"
       },
       "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/chainsaw.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "E": {
+          "item": "voltworks:electronic_circuit"
+        },
+        "P": {
+          "item": "voltworks:iron_plate"
+        },
+        "R": {
+          "item": "voltworks:rubber"
+        }
+      },
+      "pattern": [
+        "P P",
+        "CEC",
+        "R R"
+      ],
+      "result": {
+        "item": "voltworks:chainsaw"
+      },
+      "type": "minecraft:crafting_shaped"
     },
     "data/voltworks/recipes/compressor.json": {
       "key": {
@@ -1531,6 +2456,23 @@
       },
       "type": "minecraft:crafting_shapeless"
     },
+    "data/voltworks/recipes/diamond_drill.json": {
+      "ingredients": [
+        {
+          "item": "voltworks:mining_drill"
+        },
+        {
+          "item": "minecraft:diamond"
+        },
+        {
+          "item": "minecraft:diamond"
+        }
+      ],
+      "result": {
+        "item": "voltworks:diamond_drill"
+      },
+      "type": "minecraft:crafting_shapeless"
+    },
     "data/voltworks/recipes/electric_furnace.json": {
       "key": {
         "C": {
@@ -1575,6 +2517,25 @@
       ],
       "result": {
         "item": "voltworks:electronic_circuit"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/energy_upgrade.json": {
+      "key": {
+        "B": {
+          "item": "voltworks:re_battery"
+        },
+        "R": {
+          "item": "minecraft:redstone"
+        }
+      },
+      "pattern": [
+        " R ",
+        "RBR",
+        " R "
+      ],
+      "result": {
+        "item": "voltworks:energy_upgrade"
       },
       "type": "minecraft:crafting_shaped"
     },
@@ -1929,6 +2890,95 @@
       },
       "type": "minecraft:smelting"
     },
+    "data/voltworks/recipes/mining_drill.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:electronic_circuit"
+        },
+        "I": {
+          "item": "minecraft:iron_ingot"
+        },
+        "P": {
+          "item": "voltworks:iron_plate"
+        },
+        "R": {
+          "item": "voltworks:rubber"
+        }
+      },
+      "pattern": [
+        "PCP",
+        "I I",
+        "R R"
+      ],
+      "result": {
+        "item": "voltworks:mining_drill"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/multi_tool.json": {
+      "ingredients": [
+        {
+          "item": "voltworks:mining_drill"
+        },
+        {
+          "item": "voltworks:chainsaw"
+        },
+        {
+          "item": "voltworks:wrench"
+        },
+        {
+          "item": "voltworks:wire_cutters"
+        }
+      ],
+      "result": {
+        "item": "voltworks:multi_tool"
+      },
+      "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/ore_scanner.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "E": {
+          "item": "voltworks:electronic_circuit"
+        },
+        "P": {
+          "item": "voltworks:iron_plate"
+        },
+        "R": {
+          "item": "voltworks:rubber"
+        }
+      },
+      "pattern": [
+        "C C",
+        "RER",
+        "P P"
+      ],
+      "result": {
+        "item": "voltworks:ore_scanner"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/overclocker_upgrade.json": {
+      "key": {
+        "E": {
+          "item": "voltworks:electronic_circuit"
+        },
+        "R": {
+          "item": "minecraft:redstone"
+        }
+      },
+      "pattern": [
+        " R ",
+        "RER",
+        " R "
+      ],
+      "result": {
+        "item": "voltworks:overclocker_upgrade"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
     "data/voltworks/recipes/re_battery.json": {
       "key": {
         "C": {
@@ -1948,6 +2998,25 @@
       ],
       "result": {
         "item": "voltworks:re_battery"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/soft_mallet.json": {
+      "key": {
+        "R": {
+          "item": "voltworks:rubber"
+        },
+        "S": {
+          "item": "minecraft:stick"
+        }
+      },
+      "pattern": [
+        "RR",
+        " S",
+        " S"
+      ],
+      "result": {
+        "item": "voltworks:soft_mallet"
       },
       "type": "minecraft:crafting_shaped"
     },
@@ -2017,6 +3086,20 @@
       },
       "type": "minecraft:smelting"
     },
+    "data/voltworks/recipes/voltworks_manual.json": {
+      "ingredients": [
+        {
+          "item": "minecraft:book"
+        },
+        {
+          "item": "minecraft:copper_ingot"
+        }
+      ],
+      "result": {
+        "item": "voltworks:voltworks_manual"
+      },
+      "type": "minecraft:crafting_shapeless"
+    },
     "data/voltworks/recipes/voltworks_tin_ingot_from_deepslate_tin_ore.json": {
       "cookingtime": 200,
       "experience": 0.2,
@@ -2049,6 +3132,28 @@
         "item": "voltworks:tin_ingot"
       },
       "type": "minecraft:smelting"
+    },
+    "data/voltworks/recipes/wire_cutters.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "I": {
+          "item": "minecraft:iron_ingot"
+        },
+        "R": {
+          "item": "voltworks:rubber"
+        }
+      },
+      "pattern": [
+        "I I",
+        " C ",
+        "R R"
+      ],
+      "result": {
+        "item": "voltworks:wire_cutters"
+      },
+      "type": "minecraft:crafting_shaped"
     },
     "data/voltworks/recipes/wrench.json": {
       "key": {

@@ -1,10 +1,15 @@
 package com.voltworks.network;
 
+import com.voltworks.block.CableBlock;
 import com.voltworks.energy.IVUStorage;
 import com.voltworks.energy.SideStorageView;
 import com.voltworks.energy.VUCapability;
+import com.voltworks.energy.VoltageTier;
+import com.voltworks.machine.MachineBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.event.TickEvent;
@@ -104,7 +109,7 @@ public final class VoltNetworkManager {
                 java.util.List<BlockPos> adjacent = new ArrayList<>(6);
                 for (Direction direction : Direction.values()) {
                     BlockPos next = pos.relative(direction);
-                    if (cables.containsKey(next)) {
+                    if (cables.containsKey(next) && CableBlock.conductsTowards(level, pos, direction)) {
                         adjacent.add(next);
                     }
                 }
@@ -121,6 +126,10 @@ public final class VoltNetworkManager {
                     if (cables.containsKey(endpointPos)) {
                         continue;
                     }
+                    // Severed arms (wire cutters) expose no endpoint.
+                    if (!CableBlock.conductsTowards(level, cablePos, direction)) {
+                        continue;
+                    }
                     BlockEntity blockEntity = level.getBlockEntity(endpointPos);
                     if (blockEntity == null) {
                         continue;
@@ -135,14 +144,57 @@ public final class VoltNetworkManager {
                     }
                 }
             }
-            int moved = VoltNetwork.transfer(new ArrayList<>(endpoints.values()), 32);
-            if (moved > 0) {
+            // The network runs at the highest output tier of its sources.
+            // LV cables cannot survive MV, and LV machines fed MV explode.
+            VoltageTier networkTier = VoltageTier.LV;
+            for (VoltNetwork.Endpoint endpoint : endpoints.values()) {
+                IVUStorage storage = endpoint.storage();
+                if (storage.canExtract() && storage.getMaxOutputTier().ordinal() > networkTier.ordinal()) {
+                    networkTier = storage.getMaxOutputTier();
+                }
+            }
+            VoltNetwork.TransferResult result = VoltNetwork.transferTiered(
+                    new ArrayList<>(endpoints.values()), networkTier, networkTier.getMaxPacketVU());
+            if (networkTier.ordinal() > VoltageTier.LV.ordinal()) {
+                burnCables(network);
+                explodeOverloadedMachines(result.overloaded());
+                return;
+            }
+            if (result.isOverloaded()) {
+                explodeOverloadedMachines(result.overloaded());
+                return;
+            }
+            if (result.moved() > 0) {
                 for (BlockPos cablePos : network) {
                     CableBlockEntity cable = cables.get(cablePos);
                     if (cable != null) {
                         cable.markEnergized();
                     }
                 }
+            }
+        }
+
+        /** LV-rated wires short out and burn when MV is applied. */
+        private void burnCables(Set<BlockPos> network) {
+            for (BlockPos cablePos : network) {
+                if (!(level.getBlockState(cablePos).getBlock() instanceof CableBlock)) {
+                    continue;
+                }
+                level.destroyBlock(cablePos, false);
+                level.sendParticles(ParticleTypes.SMOKE, cablePos.getX() + 0.5, cablePos.getY() + 0.5,
+                        cablePos.getZ() + 0.5, 6, 0.1, 0.1, 0.1, 0.02);
+                level.playSound(null, cablePos, SoundEvents.REDSTONE_TORCH_BURNOUT, 0.8F, 1.4F);
+            }
+        }
+
+        /** Machines fed above their tier explode, dropping their casing. */
+        private void explodeOverloadedMachines(java.util.List<Object> owners) {
+            for (Object owner : owners) {
+                if (!(owner instanceof BlockPos pos) || !(level.getBlockEntity(pos) instanceof MachineBlockEntity)) {
+                    continue;
+                }
+                level.explode(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                        1.5F, Level.ExplosionInteraction.BLOCK);
             }
         }
 

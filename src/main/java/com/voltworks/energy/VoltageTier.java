@@ -8,7 +8,8 @@ import java.util.Optional;
  * extending Voltworks; storage compatibility checks use this ordering.
  */
 public enum VoltageTier {
-    LV(32, "LV");
+    LV(32, "LV"),
+    MV(128, "MV");
 
     private final int maxPacketVU;
     private final String displayName;

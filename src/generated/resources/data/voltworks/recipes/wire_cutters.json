@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    " C ",
+    "R R"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "voltworks:copper_cable"
+    },
+    "R": {
+      "item": "voltworks:rubber"
+    }
+  },
+  "result": {
+    "item": "voltworks:wire_cutters"
+  }
+}

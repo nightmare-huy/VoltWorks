@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PCP",
+    "I I",
+    "R R"
+  ],
+  "key": {
+    "P": {
+      "item": "voltworks:iron_plate"
+    },
+    "C": {
+      "item": "voltworks:electronic_circuit"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "voltworks:rubber"
+    }
+  },
+  "result": {
+    "item": "voltworks:mining_drill"
+  }
+}

@@ -1,6 +1,8 @@
 package com.voltworks.client;
 
 import com.voltworks.VoltWorks;
+import com.voltworks.machine.BatchSmelting;
+import com.voltworks.machine.MachineType;
 import com.voltworks.menu.MachineMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -8,7 +10,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
+import java.util.List;
+
 public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
+    /** Batch-mode button on the Electric Furnace (Single / x8 / x16 / x64). */
+    private static final int BUTTON_X = 124;
+    private static final int BUTTON_Y = 4;
+    private static final int BUTTON_WIDTH = 48;
+    private static final int BUTTON_HEIGHT = 12;
     private final ResourceLocation texture;
 
     public MachineScreen(MachineMenu menu, Inventory inventory, Component title) {
@@ -42,6 +51,55 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             int progressWidth = Math.max(0, Math.min(22, menu.getProgress() * 22 / menu.getMaxProgress()));
             graphics.blit(texture, x + 52, y + 35, 176, 0, progressWidth, 16, 256, 256);
         }
+        if (menu.getMachineType() == MachineType.ELECTRIC_FURNACE) {
+            boolean hovered = isBatchButtonAt(mouseX, mouseY);
+            graphics.fill(x + BUTTON_X, y + BUTTON_Y, x + BUTTON_X + BUTTON_WIDTH,
+                    y + BUTTON_Y + BUTTON_HEIGHT, hovered ? 0xFF3E5A66 : 0xFF2E4A5C);
+            graphics.renderOutline(x + BUTTON_X, y + BUTTON_Y, BUTTON_WIDTH, BUTTON_HEIGHT, 0xFF78909A);
+            String label = batchLabel();
+            graphics.drawString(font, label, x + BUTTON_X + (BUTTON_WIDTH - font.width(label)) / 2,
+                    y + BUTTON_Y + 3, 0xD4E5D8, false);
+        }
+    }
+
+    private String batchLabel() {
+        int mode = menu.getBatchMode();
+        Component label = mode <= 0
+                ? Component.translatable("gui.voltworks.batch.single")
+                : Component.translatable("gui.voltworks.batch.n", BatchSmelting.sizeOf(mode));
+        return label.getString();
+    }
+
+    private boolean isBatchButtonAt(double mouseX, double mouseY) {
+        if (menu.getMachineType() != MachineType.ELECTRIC_FURNACE) {
+            return false;
+        }
+        int x = (width - imageWidth) / 2;
+        int y = (height - imageHeight) / 2;
+        return mouseX >= x + BUTTON_X && mouseX < x + BUTTON_X + BUTTON_WIDTH
+                && mouseY >= y + BUTTON_Y && mouseY < y + BUTTON_Y + BUTTON_HEIGHT;
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        if (button == 0 && isBatchButtonAt(mouseX, mouseY)) {
+            if (minecraft != null && minecraft.gameMode != null) {
+                minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 0);
+            }
+            return true;
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    protected void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
+        if (isBatchButtonAt(mouseX, mouseY)) {
+            graphics.renderTooltip(font, List.of(
+                    Component.translatable("gui.voltworks.batch.tooltip"),
+                    Component.translatable("gui.voltworks.batch.tooltip2")), mouseX, mouseY);
+            return;
+        }
+        super.renderTooltip(graphics, mouseX, mouseY);
     }
 
     @Override

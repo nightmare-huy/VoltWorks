@@ -67,4 +67,39 @@ class VoltNetworkTest {
         assertEquals(50, source.getStoredVU());
         assertEquals(100, fullSink.getStoredVU());
     }
+
+    @Test
+    void mvSourceIntoLvSinkFlagsOverloadAndMovesNothing() {
+        VUStorage mvSource = new VUStorage(1_000, VoltageTier.MV, VoltageTier.MV, true, true);
+        VUStorage lvSink = new VUStorage(4_000, VoltageTier.LV, VoltageTier.LV, true, false);
+        mvSource.setStoredVU(1_000);
+        List<VoltNetwork.Endpoint> endpoints = List.of(
+                new VoltNetwork.Endpoint(mvSource, "mv-source"),
+                new VoltNetwork.Endpoint(lvSink, "lv-machine"));
+
+        VoltNetwork.TransferResult result = VoltNetwork.transferTiered(endpoints, VoltageTier.MV, 128);
+
+        assertTrue(result.isOverloaded());
+        assertEquals(List.of("lv-machine"), result.overloaded());
+        assertEquals(0, result.moved());
+        assertEquals(1_000, mvSource.getStoredVU());
+        assertEquals(0, lvSink.getStoredVU());
+    }
+
+    @Test
+    void lvTransferThroughTieredApiMatchesLegacyBehaviour() {
+        VUStorage batBox = new VUStorage(40_000);
+        VUStorage machine = new VUStorage(4_000, VoltageTier.LV, true, false);
+        batBox.setStoredVU(1_000);
+        List<VoltNetwork.Endpoint> endpoints = List.of(
+                new VoltNetwork.Endpoint(batBox, "batbox"),
+                new VoltNetwork.Endpoint(machine, "machine"));
+
+        VoltNetwork.TransferResult result = VoltNetwork.transferTiered(endpoints, VoltageTier.LV, 32);
+
+        assertFalse(result.isOverloaded());
+        assertEquals(32, result.moved());
+        assertEquals(968, batBox.getStoredVU());
+        assertEquals(32, machine.getStoredVU());
+    }
 }

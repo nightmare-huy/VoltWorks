@@ -54,22 +54,45 @@ public final class VoltNetwork {
         return result;
     }
 
+    /** Outcome of a tier-aware transfer: energy moved plus overloaded sinks. */
+    public record TransferResult(int moved, List<Object> overloaded) {
+        public TransferResult {
+            overloaded = List.copyOf(overloaded);
+        }
+
+        public boolean isOverloaded() {
+            return !overloaded.isEmpty();
+        }
+    }
+
     /**
-     * Moves at most 32 VU in one LV network tick. Simulation is used before
-     * mutation so a full sink cannot accidentally drain a source.
+     * Tier-aware LV/MV transfer. A sink whose input tier is below the source
+     * tier is an overload: the whole tick aborts without moving anything and
+     * the caller receives the offending endpoints to destroy. LV transfers
+     * behave exactly like the legacy method.
      */
-    public static int transfer(List<Endpoint> endpoints, int maxTransfer) {
-        int budget = Math.min(maxTransfer, VoltageTier.LV.getMaxPacketVU());
+    public static TransferResult transferTiered(List<Endpoint> endpoints, VoltageTier tier, int maxTransfer) {
+        List<Object> overloaded = new ArrayList<>();
+        for (Endpoint endpoint : endpoints) {
+            IVUStorage storage = endpoint.storage();
+            if (storage.canReceive() && !tier.isAtMost(storage.getMaxInputTier())) {
+                overloaded.add(endpoint.owner());
+            }
+        }
+        if (!overloaded.isEmpty()) {
+            return new TransferResult(0, overloaded);
+        }
+        int budget = Math.min(maxTransfer, tier.getMaxPacketVU());
         if (budget <= 0) {
-            return 0;
+            return new TransferResult(0, List.of());
         }
         int moved = 0;
         for (Endpoint source : endpoints) {
             if (moved >= budget || !source.storage().canExtract()) {
                 continue;
             }
-            int available = source.storage().extractVU(VoltageTier.LV,
-                    Math.min(budget - moved, VoltageTier.LV.getMaxPacketVU()), true);
+            int available = source.storage().extractVU(tier,
+                    Math.min(budget - moved, tier.getMaxPacketVU()), true);
             if (available <= 0) {
                 continue;
             }
@@ -78,27 +101,35 @@ public final class VoltNetwork {
                     continue;
                 }
                 int requested = Math.min(available, budget - moved);
-                int accepted = sink.storage().receiveVU(VoltageTier.LV, requested, true);
+                int accepted = sink.storage().receiveVU(tier, requested, true);
                 if (accepted <= 0) {
                     continue;
                 }
-                int extracted = source.storage().extractVU(VoltageTier.LV, accepted, false);
+                int extracted = source.storage().extractVU(tier, accepted, false);
                 if (extracted <= 0) {
                     continue;
                 }
-                int received = sink.storage().receiveVU(VoltageTier.LV, extracted, false);
+                int received = sink.storage().receiveVU(tier, extracted, false);
                 available -= received;
                 moved += received;
                 if (received < extracted) {
                     // A deterministic storage should not take this branch. Keep
                     // the source consistent if a custom capability is not atomic.
-                    source.storage().receiveVU(VoltageTier.LV, extracted - received, false);
+                    source.storage().receiveVU(tier, extracted - received, false);
                 }
                 if (available <= 0) {
                     break;
                 }
             }
         }
-        return moved;
+        return new TransferResult(moved, List.of());
+    }
+
+    /**
+     * Moves at most 32 VU in one LV network tick. Simulation is used before
+     * mutation so a full sink cannot accidentally drain a source.
+     */
+    public static int transfer(List<Endpoint> endpoints, int maxTransfer) {
+        return transferTiered(endpoints, VoltageTier.LV, maxTransfer).moved();
     }
 }

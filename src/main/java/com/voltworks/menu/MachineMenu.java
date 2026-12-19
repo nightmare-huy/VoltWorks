@@ -33,10 +33,11 @@ public class MachineMenu extends AbstractContainerMenu {
         this.type = type;
         this.container = container;
         this.data = data;
-        checkContainerSize(container, type.isGenerator() || type.isBatBox() ? 2 : 3);
+        checkContainerSize(container, MachineBlockEntity.SLOT_COUNT);
         checkContainerDataCount(data, MachineBlockEntity.DATA_COUNT);
         addDataSlots(data);
-        this.machineSlotCount = type.isGenerator() || type.isBatBox() ? 2 : 3;
+        this.machineSlotCount = (type.isGenerator() || type.isBatBox() ? 2 : 3)
+                + com.voltworks.machine.UpgradeEffects.SLOTS;
         addMachineSlots();
         addPlayerSlots(playerInventory);
     }
@@ -62,6 +63,23 @@ public class MachineMenu extends AbstractContainerMenu {
             addSlot(new MachineSlot(container, 1, 116, 35, 1));
             addSlot(new MachineSlot(container, 2, 71, 62, 2));
         }
+        // Two upgrade slots shared by every machine type.
+        addSlot(new MachineSlot(container, MachineBlockEntity.UPGRADE_SLOT_1, 152, 35, MachineBlockEntity.UPGRADE_SLOT_1));
+        addSlot(new MachineSlot(container, MachineBlockEntity.UPGRADE_SLOT_2, 152, 62, MachineBlockEntity.UPGRADE_SLOT_2));
+    }
+
+    /** Server-side GUI button: cycles the furnace smelting mode. */
+    @Override
+    public boolean clickMenuButton(Player player, int buttonId) {
+        if (buttonId == 0 && type == MachineType.ELECTRIC_FURNACE && container instanceof MachineBlockEntity machine) {
+            machine.cycleBatchMode();
+            return true;
+        }
+        return super.clickMenuButton(player, buttonId);
+    }
+
+    public int getBatchMode() {
+        return data.get(7);
     }
 
     private void addPlayerSlots(Inventory inventory) {
@@ -144,8 +162,13 @@ public class MachineMenu extends AbstractContainerMenu {
 
         @Override
         public boolean mayPlace(ItemStack stack) {
+            if (machineIndex == MachineBlockEntity.UPGRADE_SLOT_1
+                    || machineIndex == MachineBlockEntity.UPGRADE_SLOT_2) {
+                return stack.getItem() instanceof com.voltworks.item.UpgradeItem;
+            }
             if (type.isBatBox() || (type.isGenerator() && machineIndex == 1) || machineIndex == 2) {
-                return stack.getItem() instanceof BatteryItem;
+                // Battery and discharge slots accept any chargeable VU item.
+                return stack.getCapability(com.voltworks.energy.VUCapability.VU_STORAGE, null).isPresent();
             }
             if (!type.isGenerator() && machineIndex == 1) {
                 return false;
