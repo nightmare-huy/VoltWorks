@@ -94,7 +94,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         graphics.fill(x - 1, y - 1, x + width + 1, y + height + 1, 0xFF1C2124);
         graphics.fill(x, y, x + width, y + height, 0xFF33383C);
         if (amount > 0) {
-            Fluid fluid = BuiltInRegistries.FLUID.get(fluidId);
+            Fluid fluid = BuiltInRegistries.FLUID.byId(fluidId);
             int tint = fluid == null || fluid == Fluids.EMPTY
                     ? 0xFF888888
                     : IClientFluidTypeExtensions.of(fluid).getTintColor();
@@ -176,10 +176,10 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             int y = (height - imageHeight) / 2 + TANK_Y;
             if (mouseX >= x && mouseX < x + TANK_WIDTH && mouseY >= y && mouseY < y + TANK_HEIGHT) {
                 int fluidId = menu.getTankFluidId(tank);
-                Fluid fluid = BuiltInRegistries.FLUID.get(fluidId);
+                Fluid fluid = BuiltInRegistries.FLUID.byId(fluidId);
                 Component name = fluid == null || fluid == Fluids.EMPTY
                         ? Component.translatable("gui.voltworks.tank.empty")
-                        : new FluidStack(fluid, 1).getName();
+                        : new FluidStack(fluid, 1).getDisplayName();
                 graphics.renderComponentTooltip(font, List.of(name,
                         Component.translatable("gui.voltworks.tank.amount",
                                 menu.getTankAmount(tank), menu.getTankCapacity(tank))),
