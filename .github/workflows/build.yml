@@ -117,10 +117,10 @@ jobs:
           tail -120 server.log
           exit "${status:-1}"
       - name: Check game logs for asset and recipe errors
-        if: success()
+        if: always()
         run: |
           logs=()
-          for log in unit.log datagen.log build.log gametest.log server.log run/logs/latest.log run-data/logs/latest.log; do
+          for log in unit.log datagen.log build.log gametest.log server.log logs/latest.log run/logs/latest.log run-data/logs/latest.log; do
             if [ -f "$log" ]; then logs+=("$log"); fi
           done
           python3 scripts/check_game_logs.py "${logs[@]}"
@@ -145,6 +145,7 @@ jobs:
           name: voltworks-logs-${{ github.sha }}
           path: |
             *.log
+            logs/latest.log
             run/logs/latest.log
             run-data/logs/latest.log
           if-no-files-found: warn
