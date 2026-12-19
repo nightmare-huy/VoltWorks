@@ -161,6 +161,11 @@ public class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEnti
     }
 
     private void serverTick(Level level, BlockPos pos, BlockState state) {
+        if (type.isHatch()) {
+            // Hatches only forward capabilities into a formed structure;
+            // they carry no slots, tanks or work of their own.
+            return;
+        }
         if (suspended) {
             if (lit) {
                 lit = false;
