@@ -67,6 +67,25 @@ def main() -> None:
     manifest = json.loads((MAIN / "voltworks/datagen_manifest.json").read_text(encoding="utf-8"))
     assert len(manifest["files"]) == len(json_files), "DataGen manifest is stale"
 
+    # Lang sanity: key parity, a name for every model/blockstate, and the
+    # guidebook paragraph counts in sync with GuidebookScreen.PARAGRAPHS.
+    en = json.loads((GEN / "assets/voltworks/lang/en_us.json").read_text(encoding="utf-8"))
+    ru = json.loads((GEN / "assets/voltworks/lang/ru_ru.json").read_text(encoding="utf-8"))
+    assert set(en) == set(ru), f"en_us/ru_ru key mismatch: {sorted(set(en) ^ set(ru))}"
+    for model in sorted((GEN / "assets/voltworks/models/item").glob("*.json")):
+        assert f"item.voltworks.{model.stem}" in en, f"Missing lang key for item model {model.stem}"
+    for state in sorted((GEN / "assets/voltworks/blockstates").glob("*.json")):
+        assert f"block.voltworks.{state.stem}" in en, f"Missing lang key for blockstate {state.stem}"
+    screen = (ROOT / "src/main/java/com/voltworks/client/GuidebookScreen.java").read_text(encoding="utf-8")
+    match = re.search(r"PARAGRAPHS = \{([^}]*)\}", screen)
+    assert match, "GuidebookScreen.PARAGRAPHS not found"
+    counts = [int(part) for part in match.group(1).split(",")]
+    for index, expected in enumerate(counts, start=1):
+        actual = sum(1 for key in en if re.fullmatch(rf"guide\.voltworks\.c{index}\.p\d+", key))
+        assert actual == expected, f"Guide chapter {index}: {actual} lang paragraphs vs {expected} in PARAGRAPHS"
+    titles = sum(1 for key in en if re.fullmatch(r"guide\.voltworks\.c\d+\.t", key))
+    assert titles == len(counts), f"{titles} chapter titles for {len(counts)} PARAGRAPHS entries"
+
     # Every shipped texture must be attributed in texture_sources/SOURCES.json
     # as either a vendored output or original procedural art - and every
     # documented entry must still exist (no stale attribution).

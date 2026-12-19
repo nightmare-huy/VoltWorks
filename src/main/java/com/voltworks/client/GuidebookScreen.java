@@ -14,7 +14,7 @@ import java.util.List;
  */
 public final class GuidebookScreen extends Screen {
     /** Paragraph counts per chapter; must match the guide.voltworks.cN.pM keys. */
-    private static final int[] PARAGRAPHS = {4, 3, 3, 3, 4, 4};
+    private static final int[] PARAGRAPHS = {4, 3, 3, 3, 4, 4, 4, 4, 4};
     private static final int PANEL_WIDTH = 308;
     private static final int PANEL_HEIGHT = 204;
     private static final int TOC_WIDTH = 104;
