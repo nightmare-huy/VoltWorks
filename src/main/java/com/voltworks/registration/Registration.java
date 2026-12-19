@@ -125,6 +125,8 @@ public final class Registration {
     public static final RegistryObject<Block> MV_ELECTRIC_FURNACE = machine("mv_electric_furnace", MachineType.MV_ELECTRIC_FURNACE);
     public static final RegistryObject<Block> ELECTRIC_BLAST_FURNACE = machine("electric_blast_furnace", MachineType.ELECTRIC_BLAST_FURNACE);
     public static final RegistryObject<Block> METAL_FORMER = machine("metal_former", MachineType.METAL_FORMER);
+    public static final RegistryObject<Block> BRONZE_BOILER = machine("bronze_boiler", MachineType.BRONZE_BOILER);
+    public static final RegistryObject<Block> STEEL_BOILER = machine("steel_boiler", MachineType.STEEL_BOILER);
 
     // Liquid rubber fluid block: the only VoltWorks fluid that exists in the world.
     public static final RegistryObject<LiquidBlock> LIQUID_RUBBER_BLOCK = BLOCKS.register("liquid_rubber",
@@ -273,6 +275,8 @@ public final class Registration {
     public static final RegistryObject<Item> MV_ELECTRIC_FURNACE_ITEM = blockItem("mv_electric_furnace", MV_ELECTRIC_FURNACE);
     public static final RegistryObject<Item> ELECTRIC_BLAST_FURNACE_ITEM = blockItem("electric_blast_furnace", ELECTRIC_BLAST_FURNACE);
     public static final RegistryObject<Item> METAL_FORMER_ITEM = blockItem("metal_former", METAL_FORMER);
+    public static final RegistryObject<Item> BRONZE_BOILER_ITEM = blockItem("bronze_boiler", BRONZE_BOILER);
+    public static final RegistryObject<Item> STEEL_BOILER_ITEM = blockItem("steel_boiler", STEEL_BOILER);
 
     public static final RegistryObject<BlockEntityType<MachineBlockEntity>> MACHINE_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("machine", () -> BlockEntityType.Builder.of(MachineBlockEntity::new,
@@ -348,10 +352,10 @@ public final class Registration {
                 IRON_PLATE, COPPER_PLATE, TIN_PLATE, BRONZE_PLATE,
                 ELECTRONIC_CIRCUIT, RE_BATTERY,
                 COPPER_CABLE_ITEM, INSULATED_CABLE_ITEM, GOLD_CABLE_ITEM, INSULATED_GOLD_CABLE_ITEM, TRANSFORMER_ITEM,
-                GENERATOR_ITEM, BATBOX_ITEM, MFE_ITEM, GEOTHERMAL_GENERATOR_ITEM, SOLAR_PANEL_ITEM,
+                GENERATOR_ITEM, BATBOX_ITEM, MFE_ITEM, GEOTHERMAL_GENERATOR_ITEM, SOLAR_PANEL_ITEM, BRONZE_BOILER_ITEM,
                 ELECTRIC_FURNACE_ITEM, MACERATOR_ITEM, EXTRACTOR_ITEM, COMPRESSOR_ITEM,
                 MV_MACERATOR_ITEM, MV_COMPRESSOR_ITEM, MV_EXTRACTOR_ITEM, MV_ELECTRIC_FURNACE_ITEM,
-                ELECTRIC_BLAST_FURNACE_ITEM, METAL_FORMER_ITEM,
+                ELECTRIC_BLAST_FURNACE_ITEM, METAL_FORMER_ITEM, STEEL_BOILER_ITEM,
                 OVERCLOCKER_UPGRADE, ENERGY_UPGRADE,
                 NICKEL_ORE_ITEM, DEEPSLATE_NICKEL_ORE_ITEM, ALUMINUM_ORE_ITEM, RAW_NICKEL, RAW_ALUMINUM,
                 NICKEL_DUST, NICKEL_INGOT, NICKEL_PLATE, STEEL_DUST, STEEL_INGOT, STEEL_PLATE,

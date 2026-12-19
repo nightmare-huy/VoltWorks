@@ -64,6 +64,42 @@
         }
       }
     },
+    "assets/voltworks/blockstates/bronze_boiler.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/bronze_boiler_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/bronze_boiler_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/bronze_boiler_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/bronze_boiler_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/bronze_boiler_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/bronze_boiler_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/bronze_boiler_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/bronze_boiler_front_on",
+          "y": 270
+        }
+      }
+    },
     "assets/voltworks/blockstates/coal_block.json": {
       "variants": {
         "": {
@@ -830,6 +866,42 @@
         }
       }
     },
+    "assets/voltworks/blockstates/steel_boiler.json": {
+      "variants": {
+        "facing=east,lit=false": {
+          "model": "voltworks:block/steel_boiler_front_off",
+          "y": 90
+        },
+        "facing=east,lit=true": {
+          "model": "voltworks:block/steel_boiler_front_on",
+          "y": 90
+        },
+        "facing=north,lit=false": {
+          "model": "voltworks:block/steel_boiler_front_off",
+          "y": 0
+        },
+        "facing=north,lit=true": {
+          "model": "voltworks:block/steel_boiler_front_on",
+          "y": 0
+        },
+        "facing=south,lit=false": {
+          "model": "voltworks:block/steel_boiler_front_off",
+          "y": 180
+        },
+        "facing=south,lit=true": {
+          "model": "voltworks:block/steel_boiler_front_on",
+          "y": 180
+        },
+        "facing=west,lit=false": {
+          "model": "voltworks:block/steel_boiler_front_off",
+          "y": 270
+        },
+        "facing=west,lit=true": {
+          "model": "voltworks:block/steel_boiler_front_on",
+          "y": 270
+        }
+      }
+    },
     "assets/voltworks/blockstates/tin_block.json": {
       "variants": {
         "": {
@@ -907,6 +979,7 @@
       "block.voltworks.batbox": "LV BatBox",
       "block.voltworks.batpack": "BatPack",
       "block.voltworks.bronze_block": "Block of Bronze",
+      "block.voltworks.bronze_boiler": "Bronze Boiler",
       "block.voltworks.bronze_dust": "Bronze Dust",
       "block.voltworks.bronze_ingot": "Bronze Ingot",
       "block.voltworks.bronze_plate": "Bronze Plate",
@@ -973,6 +1046,7 @@
       "block.voltworks.solar_panel": "MV Solar Panel",
       "block.voltworks.solid_fuel_generator": "Solid Fuel Generator",
       "block.voltworks.steel_block": "Block of Steel",
+      "block.voltworks.steel_boiler": "Steel Boiler",
       "block.voltworks.steel_dust": "Steel Dust",
       "block.voltworks.steel_ingot": "Steel Ingot",
       "block.voltworks.steel_plate": "Steel Plate",
@@ -1012,6 +1086,8 @@
       "gui.voltworks.form.tooltip": "Forming mode: plate, wire or rod",
       "gui.voltworks.form.tooltip2": "Only recipes of the active mode run",
       "gui.voltworks.form.wire": "Wire",
+      "gui.voltworks.tank.amount": "%s / %s mB",
+      "gui.voltworks.tank.empty": "Empty",
       "guide.voltworks.c1.p1": "Volt Units (VU) are the energy of Voltworks. Machines store VU in buffers and spend it every tick while working.",
       "guide.voltworks.c1.p2": "The LV tier moves at most32 VU per tick. Feeding an LV machine or cable more - for example MV at128 VU/t - overloads it: cables burn and machines explode.",
       "guide.voltworks.c1.p3": "Watch the bar in every machine GUI. An empty buffer stalls production until energy returns.",
@@ -1053,6 +1129,7 @@
       "item.voltworks.batbox": "LV BatBox",
       "item.voltworks.batpack": "BatPack",
       "item.voltworks.bronze_block": "Block of Bronze",
+      "item.voltworks.bronze_boiler": "Bronze Boiler",
       "item.voltworks.bronze_dust": "Bronze Dust",
       "item.voltworks.bronze_ingot": "Bronze Ingot",
       "item.voltworks.bronze_plate": "Bronze Plate",
@@ -1119,6 +1196,7 @@
       "item.voltworks.solar_panel": "MV Solar Panel",
       "item.voltworks.solid_fuel_generator": "Solid Fuel Generator",
       "item.voltworks.steel_block": "Block of Steel",
+      "item.voltworks.steel_boiler": "Steel Boiler",
       "item.voltworks.steel_dust": "Steel Dust",
       "item.voltworks.steel_ingot": "Steel Ingot",
       "item.voltworks.steel_plate": "Steel Plate",
@@ -1190,6 +1268,7 @@
       "block.voltworks.batbox": "LV BatBox",
       "block.voltworks.batpack": "BatPack",
       "block.voltworks.bronze_block": "Блок бронзы",
+      "block.voltworks.bronze_boiler": "Бронзовый котёл",
       "block.voltworks.bronze_dust": "Бронзовая пыль",
       "block.voltworks.bronze_ingot": "Бронзовый слиток",
       "block.voltworks.bronze_plate": "Бронзовая пластина",
@@ -1256,6 +1335,7 @@
       "block.voltworks.solar_panel": "Солнечная панель MV",
       "block.voltworks.solid_fuel_generator": "Генератор на твёрдом топливе",
       "block.voltworks.steel_block": "Блок стали",
+      "block.voltworks.steel_boiler": "Стальной котёл",
       "block.voltworks.steel_dust": "Стальная пыль",
       "block.voltworks.steel_ingot": "Стальной слиток",
       "block.voltworks.steel_plate": "Стальная пластина",
@@ -1295,6 +1375,8 @@
       "gui.voltworks.form.tooltip": "Режим формовки: пластина, проволока или стержень",
       "gui.voltworks.form.tooltip2": "Работают только рецепты активного режима",
       "gui.voltworks.form.wire": "Проволока",
+      "gui.voltworks.tank.amount": "%s / %s мБ",
+      "gui.voltworks.tank.empty": "Пусто",
       "guide.voltworks.c1.p1": "Вольт-единицы (VU) - энергия Voltworks. Механизмы хранят VU в буферах и тратят каждый тик во время работы.",
       "guide.voltworks.c1.p2": "Тир LV переносит не более32 VU за тик. Подача в LV-механизм или кабель большего напряжения - например MV,128 VU/t - перегружает их: кабели сгорают, механизмы взрываются.",
       "guide.voltworks.c1.p3": "Следите за полосой в GUI механизма. Пустой буфер останавливает производство до появления энергии.",
@@ -1336,6 +1418,7 @@
       "item.voltworks.batbox": "LV BatBox",
       "item.voltworks.batpack": "BatPack",
       "item.voltworks.bronze_block": "Блок бронзы",
+      "item.voltworks.bronze_boiler": "Бронзовый котёл",
       "item.voltworks.bronze_dust": "Бронзовая пыль",
       "item.voltworks.bronze_ingot": "Бронзовый слиток",
       "item.voltworks.bronze_plate": "Бронзовая пластина",
@@ -1402,6 +1485,7 @@
       "item.voltworks.solar_panel": "Солнечная панель MV",
       "item.voltworks.solid_fuel_generator": "Генератор на твёрдом топливе",
       "item.voltworks.steel_block": "Блок стали",
+      "item.voltworks.steel_boiler": "Стальной котёл",
       "item.voltworks.steel_dust": "Стальная пыль",
       "item.voltworks.steel_ingot": "Стальной слиток",
       "item.voltworks.steel_plate": "Стальная пластина",
@@ -1506,6 +1590,30 @@
       "parent": "minecraft:block/cube_all",
       "textures": {
         "all": "voltworks:block/bronze_block"
+      }
+    },
+    "assets/voltworks/models/block/bronze_boiler_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/bronze_boiler_front_off",
+        "particle": "voltworks:block/bronze_boiler_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/bronze_boiler_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/bronze_boiler_front_on",
+        "particle": "voltworks:block/bronze_boiler_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
       }
     },
     "assets/voltworks/models/block/coal_block.json": {
@@ -3127,6 +3235,30 @@
         "all": "voltworks:block/steel_block"
       }
     },
+    "assets/voltworks/models/block/steel_boiler_front_off.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/steel_boiler_front_off",
+        "particle": "voltworks:block/steel_boiler_front_off",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
+    "assets/voltworks/models/block/steel_boiler_front_on.json": {
+      "parent": "minecraft:block/cube",
+      "textures": {
+        "down": "voltworks:block/machine_bottom",
+        "east": "voltworks:block/machine_side",
+        "north": "voltworks:block/steel_boiler_front_on",
+        "particle": "voltworks:block/steel_boiler_front_on",
+        "south": "voltworks:block/machine_side",
+        "up": "voltworks:block/machine_top",
+        "west": "voltworks:block/machine_side"
+      }
+    },
     "assets/voltworks/models/block/tin_block.json": {
       "parent": "minecraft:block/cube_all",
       "textures": {
@@ -3277,6 +3409,10 @@
     },
     "assets/voltworks/models/item/bronze_block.json": {
       "parent": "voltworks:block/bronze_block",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/bronze_boiler.json": {
+      "parent": "voltworks:block/bronze_boiler_front_off",
       "textures": {}
     },
     "assets/voltworks/models/item/bronze_dust.json": {
@@ -3619,6 +3755,10 @@
     },
     "assets/voltworks/models/item/steel_block.json": {
       "parent": "voltworks:block/steel_block",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/steel_boiler.json": {
+      "parent": "voltworks:block/steel_boiler_front_off",
       "textures": {}
     },
     "assets/voltworks/models/item/steel_dust.json": {
@@ -4091,6 +4231,25 @@
           "entries": [
             {
               "name": "voltworks:bronze_block",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/bronze_boiler.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:bronze_boiler",
               "type": "minecraft:item"
             }
           ],
@@ -4631,6 +4790,25 @@
       ],
       "type": "minecraft:block"
     },
+    "data/voltworks/loot_tables/blocks/steel_boiler.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:steel_boiler",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
     "data/voltworks/loot_tables/blocks/tin_block.json": {
       "pools": [
         {
@@ -4815,6 +4993,31 @@
       },
       "time": 6000,
       "type": "voltworks:blast_furnace"
+    },
+    "data/voltworks/recipes/bronze_boiler.json": {
+      "key": {
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "E": {
+          "item": "voltworks:electronic_circuit"
+        },
+        "M": {
+          "item": "minecraft:furnace"
+        },
+        "P": {
+          "item": "voltworks:bronze_plate"
+        }
+      },
+      "pattern": [
+        "PPP",
+        "CMC",
+        " E "
+      ],
+      "result": {
+        "item": "voltworks:bronze_boiler"
+      },
+      "type": "minecraft:crafting_shaped"
     },
     "data/voltworks/recipes/bronze_ingot.json": {
       "ingredients": [
@@ -6476,6 +6679,31 @@
       ],
       "result": {
         "item": "voltworks:steel_block"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
+    "data/voltworks/recipes/steel_boiler.json": {
+      "key": {
+        "A": {
+          "item": "voltworks:advanced_circuit"
+        },
+        "C": {
+          "item": "voltworks:copper_cable"
+        },
+        "L": {
+          "item": "voltworks:bronze_boiler"
+        },
+        "S": {
+          "item": "voltworks:steel_plate"
+        }
+      },
+      "pattern": [
+        "SCS",
+        "AMA",
+        "CLC"
+      ],
+      "result": {
+        "item": "voltworks:steel_boiler"
       },
       "type": "minecraft:crafting_shaped"
     },

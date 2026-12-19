@@ -7,14 +7,23 @@ import com.voltworks.machine.MachineType;
 import com.voltworks.menu.MachineMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.minecraftforge.fluids.FluidStack;
 
 import java.util.List;
 
 public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     /** Batch-mode button on the Electric Furnace (Single / x8 / x16 / x64). */
+    private static final int TANK_X = 76;
+    private static final int TANK_Y = 26;
+    private static final int TANK_WIDTH = 16;
+    private static final int TANK_HEIGHT = 24;
     private static final int BUTTON_X = 124;
     private static final int BUTTON_Y = 4;
     private static final int BUTTON_WIDTH = 48;
@@ -31,6 +40,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         this.inventoryLabelY = 72;
         this.texture = new ResourceLocation(VoltWorks.MOD_ID,
                 menu.getMachineType().isMfe() ? "textures/gui/mfe_gui.png"
+                        : menu.getMachineType().isBoiler() ? "textures/gui/boiler_gui.png"
                         : menu.getMachineType().isMV() ? "textures/gui/mv_machine_gui.png"
                         : menu.getMachineType().isBatBox() ? "textures/gui/batbox_gui.png"
                         : menu.getMachineType().isGenerator() ? "textures/gui/generator_gui.png"
@@ -71,6 +81,30 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             graphics.drawString(font, label, x + BUTTON_X + (BUTTON_WIDTH - font.width(label)) / 2,
                     y + BUTTON_Y + 3, textColor, false);
         }
+        for (int tank = 0; tank < menu.getTankCount(); tank++) {
+            drawTank(graphics, x + TANK_X + tank * 24, y + TANK_Y, TANK_WIDTH, TANK_HEIGHT, tank);
+        }
+    }
+
+    /** Vertical fluid gauge: dark frame, tinted fill from the bottom. */
+    private void drawTank(GuiGraphics graphics, int x, int y, int width, int height, int tank) {
+        int fluidId = menu.getTankFluidId(tank);
+        int amount = menu.getTankAmount(tank);
+        int capacity = Math.max(1, menu.getTankCapacity(tank));
+        graphics.fill(x - 1, y - 1, x + width + 1, y + height + 1, 0xFF1C2124);
+        graphics.fill(x, y, x + width, y + height, 0xFF33383C);
+        if (amount > 0) {
+            Fluid fluid = BuiltInRegistries.FLUID.get(fluidId);
+            int tint = fluid == null || fluid == Fluids.EMPTY
+                    ? 0xFF888888
+                    : IClientFluidTypeExtensions.of(fluid).getTintColor();
+            int fillHeight = Math.max(1, (int) ((long) height * amount / capacity));
+            int top = y + height - fillHeight;
+            graphics.fill(x, top, x + width, y + height, tint | 0xFF000000);
+            int surface = (tint & 0x00FFFFFF) | 0xAA000000;
+            graphics.fill(x, top, x + width, Math.min(y + height, top + 1), surface);
+        }
+        graphics.renderOutline(x - 1, y - 1, width + 2, height + 2, 0xFF78909A);
     }
 
     private String batchLabel() {
@@ -137,14 +171,32 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                     Component.translatable("gui.voltworks.form.tooltip2")), mouseX, mouseY);
             return;
         }
+        for (int tank = 0; tank < menu.getTankCount(); tank++) {
+            int x = (width - imageWidth) / 2 + TANK_X + tank * 24;
+            int y = (height - imageHeight) / 2 + TANK_Y;
+            if (mouseX >= x && mouseX < x + TANK_WIDTH && mouseY >= y && mouseY < y + TANK_HEIGHT) {
+                int fluidId = menu.getTankFluidId(tank);
+                Fluid fluid = BuiltInRegistries.FLUID.get(fluidId);
+                Component name = fluid == null || fluid == Fluids.EMPTY
+                        ? Component.translatable("gui.voltworks.tank.empty")
+                        : new FluidStack(fluid, 1).getName();
+                graphics.renderComponentTooltip(font, List.of(name,
+                        Component.translatable("gui.voltworks.tank.amount",
+                                menu.getTankAmount(tank), menu.getTankCapacity(tank))),
+                        mouseX, mouseY);
+                return;
+            }
+        }
         super.renderTooltip(graphics, mouseX, mouseY);
     }
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         super.renderLabels(graphics, mouseX, mouseY);
-        String energy = menu.getStoredVU() + " / " + menu.getMaxVU() + " VU";
-        graphics.drawString(font, energy, 8, 20, 0x2E4A5C, false);
+        if (menu.getMaxVU() > 0) {
+            String energy = menu.getStoredVU() + " / " + menu.getMaxVU() + " VU";
+            graphics.drawString(font, energy, 8, 20, 0x2E4A5C, false);
+        }
     }
 
     @Override

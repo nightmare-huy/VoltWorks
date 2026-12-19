@@ -91,11 +91,20 @@ public final class MachineBlock extends BaseEntityBlock {
         if (player.getItemInHand(hand).getItem() instanceof WrenchItem wrench) {
             return wrench.useOn(new UseOnContext(level, player, hand, player.getItemInHand(hand), hit));
         }
-        if (!level.isClientSide && player instanceof ServerPlayer serverPlayer
-                && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
-            NetworkHooks.openScreen(serverPlayer,
-                    new SimpleMenuProvider((id, inventory, ignored) -> new MachineMenu(id, inventory, machine),
-                            machine.getDisplayName()), pos);
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+            // Water buckets refill the boiler instead of placing a source.
+            if (machine.getTankCount() > 0 && player.getItemInHand(hand).is(net.minecraft.world.item.Items.WATER_BUCKET)) {
+                if (!level.isClientSide && machine.fillWater(1_000) == 1_000
+                        && !player.getAbilities().instabuild) {
+                    player.setItemInHand(hand, new ItemStack(net.minecraft.world.item.Items.BUCKET));
+                }
+                return InteractionResult.sidedSuccess(level.isClientSide);
+            }
+            if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
+                NetworkHooks.openScreen(serverPlayer,
+                        new SimpleMenuProvider((id, inventory, ignored) -> new MachineMenu(id, inventory, machine),
+                                machine.getDisplayName()), pos);
+            }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "CMC",
+    " E "
+  ],
+  "key": {
+    "P": {
+      "item": "voltworks:bronze_plate"
+    },
+    "M": {
+      "item": "minecraft:furnace"
+    },
+    "C": {
+      "item": "voltworks:copper_cable"
+    },
+    "E": {
+      "item": "voltworks:electronic_circuit"
+    }
+  },
+  "result": {
+    "item": "voltworks:bronze_boiler"
+  }
+}

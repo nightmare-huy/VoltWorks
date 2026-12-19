@@ -15,7 +15,9 @@ public enum MachineType {
     MV_EXTRACTOR("mv_extractor", 16_000, true, false, VoltageTier.MV, VoltageTier.MV),
     MV_ELECTRIC_FURNACE("mv_electric_furnace", 16_000, true, false, VoltageTier.MV, VoltageTier.MV),
     ELECTRIC_BLAST_FURNACE("electric_blast_furnace", 16_000, true, false, VoltageTier.MV, VoltageTier.MV),
-    METAL_FORMER("metal_former", 16_000, true, false, VoltageTier.MV, VoltageTier.MV);
+    METAL_FORMER("metal_former", 16_000, true, false, VoltageTier.MV, VoltageTier.MV),
+    BRONZE_BOILER("bronze_boiler", 0, false, false),
+    STEEL_BOILER("steel_boiler", 0, false, false, VoltageTier.MV, VoltageTier.MV);
 
     private final String blockName;
     private final int capacity;
@@ -87,6 +89,11 @@ public enum MachineType {
         return isBatBox() || isMfe();
     }
 
+    /** Fuel boilers: burn solid fuel with water to make steam, no VU buffer. */
+    public boolean isBoiler() {
+        return this == BRONZE_BOILER || this == STEEL_BOILER;
+    }
+
     /** Whether this type runs on the MV tier (128 VU/t in and out). */
     public boolean isMV() {
         return inputTier.ordinal() > VoltageTier.LV.ordinal()
@@ -102,17 +109,26 @@ public enum MachineType {
 
     /** Input/output slots before the upgrade column (2 for battery boxes). */
     public int getMachineSlots() {
+        if (isBoiler()) {
+            return 1;
+        }
         return isGenerator() || isBatteryBox() ? 2 : 3;
     }
 
     /** The MFE and every MV machine carry four upgrade modules. */
     public int getUpgradeSlots() {
+        if (isBoiler()) {
+            return 0;
+        }
         return isMV() ? 4 : 2;
     }
 
     /** Container index of the first upgrade slot (MFE packs upgrades
      * directly after its two battery slots). */
     public int getUpgradeSlotStart() {
+        if (isBoiler()) {
+            return 1;
+        }
         return isMfe() ? 2 : 3;
     }
 
@@ -140,5 +156,21 @@ public enum MachineType {
     /** Machines whose recipe depends on a GUI-selected mode (Metal Former). */
     public boolean hasFormMode() {
         return this == METAL_FORMER;
+    }
+
+    /** Fluid tanks exposed by this machine (boilers: water + steam). */
+    public int getTankCount() {
+        return isBoiler() ? 2 : 0;
+    }
+
+    /** Static tank size; index0 is always the water tank on a boiler. */
+    public int getTankCapacity(int index) {
+        if (!isBoiler() || index < 0 || index >= getTankCount()) {
+            return 0;
+        }
+        if (index == 0) {
+            return 4_000;
+        }
+        return this == STEEL_BOILER ? 16_000 : 8_000;
     }
 }

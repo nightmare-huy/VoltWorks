@@ -57,6 +57,9 @@ public class MachineMenu extends AbstractContainerMenu {
         } else if (type.isGenerator()) {
             addSlot(new MachineSlot(container, 0, 26, 35, 0));
             addSlot(new MachineSlot(container, 1, 116, 35, 1));
+        } else if (type.isBoiler()) {
+            // Fuel only: water and steam live in tanks, not item slots.
+            addSlot(new MachineSlot(container, 0, 26, 35, 0));
         } else {
             addSlot(new MachineSlot(container, 0, 26, 35, 0));
             addSlot(new MachineSlot(container, 1, 116, 35, 1));
@@ -69,7 +72,7 @@ public class MachineMenu extends AbstractContainerMenu {
             addSlot(new MachineSlot(container, start + 1, 152, 35, start + 1));
             addSlot(new MachineSlot(container, start + 2, 134, 62, start + 2));
             addSlot(new MachineSlot(container, start + 3, 152, 62, start + 3));
-        } else {
+        } else if (type.getUpgradeSlots() == 2) {
             addSlot(new MachineSlot(container, start, 152, 35, start));
             addSlot(new MachineSlot(container, start + 1, 152, 62, start + 1));
         }
@@ -96,6 +99,26 @@ public class MachineMenu extends AbstractContainerMenu {
     /** Container-data ordinal of the Metal Former Plate/Wire/Rod mode. */
     public int getFormMode() {
         return data.get(8);
+    }
+
+    /** Fluid tanks exposed by the machine (0 on dry machines). */
+    public int getTankCount() {
+        return type.getTankCount();
+    }
+
+    /** Registry id of the fluid in tank {@code index} (0 = empty). */
+    public int getTankFluidId(int index) {
+        return data.get(9 + index * 2);
+    }
+
+    /** Millibuckets in tank {@code index}. */
+    public int getTankAmount(int index) {
+        return data.get(10 + index * 2);
+    }
+
+    /** Static capacity of tank {@code index}. */
+    public int getTankCapacity(int index) {
+        return type.getTankCapacity(index);
     }
 
     private void addPlayerSlots(Inventory inventory) {

@@ -4,6 +4,17 @@ import com.voltworks.block.MachineBlock;
 import com.voltworks.energy.IVUStorage;
 import com.voltworks.energy.SideMode;
 import com.voltworks.energy.VUData;
+import com.voltworks.fluid.VoltFluids;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.fluids.capability.templates.FluidTank;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
+import org.jetbrains.annotations.Nullable;
 import com.voltworks.energy.VUStorage;
 import com.voltworks.energy.VoltageTier;
 import com.voltworks.energy.VUCapability;
@@ -40,7 +51,7 @@ import java.util.Map;
 
 
 public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEntity implements Container {
-    public static final int DATA_COUNT = 9;
+    public static final int DATA_COUNT = 15;
     private static final int FUEL_SLOT = 0;
     private static final int BATTERY_SLOT = 1;
     private static final int INPUT_SLOT = 0;
@@ -56,6 +67,10 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
     private int progress;
     private int maxProgress;
     private FormMode formMode = FormMode.PLATE;
+    /** Fluid tanks (boilers: water in, steam out); empty on dry machines. */
+    private final MachineTank[] tanks;
+    private LazyOptional<IFluidHandler> fluidCapability;
+    private final Map<Direction, LazyOptional<IFluidHandler>> sideFluidCapabilities = new EnumMap<>(Direction.class);
     private int burnTime;
     private int maxBurnTime;
     private boolean lit;
@@ -79,6 +94,12 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
                 case 6 -> lit ? 1 : 0;
                 case 7 -> batchMode;
                 case 8 -> formMode.ordinal();
+                case 9 -> tanks.length > 0 ? BuiltInRegistries.FLUID.getId(tanks[0].getFluid().getFluid()) : 0;
+                case 10 -> tanks.length > 0 ? tanks[0].getFluidAmount() : 0;
+                case 11 -> tanks.length > 1 ? BuiltInRegistries.FLUID.getId(tanks[1].getFluid().getFluid()) : 0;
+                case 12 -> tanks.length > 1 ? tanks[1].getFluidAmount() : 0;
+                case 13 -> tanks.length > 2 ? BuiltInRegistries.FLUID.getId(tanks[2].getFluid().getFluid()) : 0;
+                case 14 -> tanks.length > 2 ? tanks[2].getFluidAmount() : 0;
                 default -> 0;
             };
         }
@@ -103,6 +124,8 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
                 type.getInputTier(), type.getOutputTier(), type.canReceive(), type.canExtract()));
         this.type = type;
         this.items = NonNullList.withSize(type.getSlotCount(), ItemStack.EMPTY);
+        this.tanks = createTanks();
+        this.fluidCapability = LazyOptional.of(() -> new SidedFluids(null));
         this.outputFace = state.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)
                 ? state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)
                 : Direction.NORTH;
@@ -127,6 +150,9 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
             tickGenerator(level);
         } else if (type.isBatteryBox()) {
             tickBatBox();
+        } else if (type.isBoiler()) {
+            tickBoiler();
+            autoEjectFluids(level);
         } else {
             tickMachine(level);
             autoEjectItems(level);
@@ -153,6 +179,8 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
         }
         switch (kind) {
             case GENERATOR -> serverLevel.sendParticles(ParticleTypes.SMOKE,
+                    pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 1, 0.05, 0.0, 0.05, 0.01);
+            case BRONZE_BOILER, STEEL_BOILER -> serverLevel.sendParticles(ParticleTypes.SMOKE,
                     pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 1, 0.05, 0.0, 0.05, 0.01);
             case MACERATOR -> {
                 Direction front = state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING);
@@ -186,6 +214,242 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
         } else {
             lit = false;
         }
+    }
+
+    /**
+     * Burns solid fuel with water into steam. The firebox only takes fuel
+     * when there is water to boil and room for the steam, and a tick that
+     * lacks either pauses without consuming the loaded fuel.
+     */
+    private void tickBoiler() {
+        FluidTank water = tanks[0];
+        FluidTank steam = tanks[1];
+        int expansion = type.isMV() ? 4 : 1;
+        int waterNeed = expansion;
+        int steamMade = 10 * expansion;
+        boolean productive = water.getFluidAmount() >= waterNeed
+                && steam.getFluidAmount() + steamMade <= steam.getCapacity();
+        if (burnTime <= 0 && productive) {
+            ItemStack fuel = items.get(FUEL_SLOT);
+            Integer fuelValue = AbstractFurnaceBlockEntity.getFuel().get(fuel.getItem());
+            if (fuelValue != null && fuelValue > 0) {
+                fuel.shrink(1);
+                burnTime = fuelValue;
+                maxBurnTime = fuelValue;
+            }
+        }
+        if (burnTime > 0) {
+            lit = true;
+            if (productive) {
+                water.drain(waterNeed, IFluidHandler.FluidAction.EXECUTE);
+                steam.fill(new FluidStack(VoltFluids.STEAM.get(), steamMade),
+                        IFluidHandler.FluidAction.EXECUTE);
+                burnTime--;
+            }
+        } else {
+            lit = false;
+        }
+    }
+
+    /** Pushes steam into adjacent fluid handlers on OUTPUT faces. */
+    private void autoEjectFluids(Level level) {
+        if (!autoEject) {
+            return;
+        }
+        for (MachineTank tank : tanks) {
+            if (!tank.output || tank.getFluidAmount() == 0) {
+                continue;
+            }
+            for (Direction dir : Direction.values()) {
+                if (getSideMode(dir) != SideMode.OUTPUT) {
+                    continue;
+                }
+                BlockEntity neighbour = level.getBlockEntity(worldPosition.relative(dir));
+                if (neighbour == null) {
+                    continue;
+                }
+                IFluidHandler target = neighbour.getCapability(ForgeCapabilities.FLUID_HANDLER,
+                        dir.getOpposite()).resolve().orElse(null);
+                if (target == null) {
+                    continue;
+                }
+                FluidStack offer = new FluidStack(tank.getFluid(), tank.getFluidAmount());
+                int accepted = target.fill(offer, IFluidHandler.FluidAction.SIMULATE);
+                if (accepted <= 0) {
+                    continue;
+                }
+                FluidStack moved = tank.drain(accepted, IFluidHandler.FluidAction.EXECUTE);
+                int filled = target.fill(moved, IFluidHandler.FluidAction.EXECUTE);
+                if (filled < moved.getAmount()) {
+                    // A custom handler that accepted less than it simulated
+                    // gives the remainder straight back into the tank.
+                    tank.fill(new FluidStack(moved.getFluid(), moved.getAmount() - filled),
+                            IFluidHandler.FluidAction.EXECUTE);
+                }
+                if (tank.getFluidAmount() == 0) {
+                    break;
+                }
+            }
+        }
+    }
+
+    /** Bucket refill for water tanks; all-or-nothing so a bucket is never
+     * half-consumed. */
+    public int fillWater(int millibuckets) {
+        if (tanks.length == 0) {
+            return 0;
+        }
+        FluidStack stack = new FluidStack(Fluids.WATER, millibuckets);
+        if (tanks[0].fill(stack, IFluidHandler.FluidAction.SIMULATE) < millibuckets) {
+            return 0;
+        }
+        return tanks[0].fill(stack, IFluidHandler.FluidAction.EXECUTE);
+    }
+
+    /** Number of fluid tanks for the GUI and menu sync. */
+    public int getTankCount() {
+        return tanks.length;
+    }
+
+    private MachineTank[] createTanks() {
+        return switch (type) {
+            case BRONZE_BOILER -> new MachineTank[]{
+                    new MachineTank(type.getTankCapacity(0), Fluids.WATER, false),
+                    new MachineTank(type.getTankCapacity(1), VoltFluids.STEAM.get(), true)};
+            case STEEL_BOILER -> new MachineTank[]{
+                    new MachineTank(type.getTankCapacity(0), Fluids.WATER, false),
+                    new MachineTank(type.getTankCapacity(1), VoltFluids.STEAM.get(), true)};
+            default -> new MachineTank[0];
+        };
+    }
+
+    /** A fluid tank tagged as input (externally fillable) or output (machine
+     * produced, pushed and drainable on OUTPUT faces). */
+    private final class MachineTank extends FluidTank {
+        private final Fluid accept;
+        final boolean output;
+
+        MachineTank(int capacity, Fluid accept, boolean output) {
+            super(capacity);
+            this.accept = accept;
+            this.output = output;
+        }
+
+        @Override
+        protected void onContentsChanged() {
+            setChanged();
+        }
+
+        @Override
+        public boolean isFluidValid(FluidStack stack) {
+            return stack != null && stack.getFluid() == accept;
+        }
+    }
+
+    /** Side-aware fluid view: INPUT faces fill input tanks, OUTPUT faces
+     * drain output tanks, DISABLED faces do nothing. The side is captured
+     * when Forge asks for the capability, matching the VU view pattern. */
+    private final class SidedFluids implements IFluidHandler {
+        @Nullable
+        private final Direction side;
+
+        SidedFluids(@Nullable Direction side) {
+            this.side = side;
+        }
+
+        private boolean mayFill() {
+            return side == null || getSideMode(side) == SideMode.INPUT;
+        }
+
+        private boolean mayDrain() {
+            return side == null || getSideMode(side) == SideMode.OUTPUT;
+        }
+
+        @Override
+        public int getTanks() {
+            return tanks.length;
+        }
+
+        @Override
+        public FluidStack getFluidInTank(int tank) {
+            return tanks[tank].getFluid();
+        }
+
+        @Override
+        public int getTankCapacity(int tank) {
+            return tanks[tank].getCapacity();
+        }
+
+        @Override
+        public boolean isFluidValid(int tank, FluidStack stack) {
+            return tanks[tank].isFluidValid(stack);
+        }
+
+        @Override
+        public int fill(FluidStack resource, FluidAction action) {
+            if (resource == null || resource.isEmpty() || !mayFill()) {
+                return 0;
+            }
+            for (MachineTank tank : tanks) {
+                if (!tank.output && tank.isFluidValid(resource)) {
+                    return tank.fill(resource, action);
+                }
+            }
+            return 0;
+        }
+
+        @Override
+        public FluidStack drain(FluidStack resource, FluidAction action) {
+            if (resource == null || resource.isEmpty() || !mayDrain()) {
+                return FluidStack.EMPTY;
+            }
+            for (MachineTank tank : tanks) {
+                if (tank.output && tank.getFluid().isFluidEqual(resource)) {
+                    return tank.drain(resource.getAmount(), action);
+                }
+            }
+            return FluidStack.EMPTY;
+        }
+
+        @Override
+        public FluidStack drain(int maxDrain, FluidAction action) {
+            if (maxDrain <= 0 || !mayDrain()) {
+                return FluidStack.EMPTY;
+            }
+            for (MachineTank tank : tanks) {
+                if (tank.output && tank.getFluidAmount() > 0) {
+                    return tank.drain(maxDrain, action);
+                }
+            }
+            return FluidStack.EMPTY;
+        }
+    }
+
+    @Override
+    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
+        if (capability == ForgeCapabilities.FLUID_HANDLER) {
+            if (side == null) {
+                return fluidCapability.cast();
+            }
+            return sideFluidCapabilities.computeIfAbsent(side, direction ->
+                    LazyOptional.of(() -> new SidedFluids(direction))).cast();
+        }
+        return super.getCapability(capability, side);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        fluidCapability.invalidate();
+        sideFluidCapabilities.values().forEach(LazyOptional::invalidate);
+        sideFluidCapabilities.clear();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        fluidCapability = LazyOptional.of(() -> new SidedFluids(null));
+        sideFluidCapabilities.clear();
     }
 
     private void tickBatBox() {
@@ -451,6 +715,10 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
         if (stored != null) {
             return stored;
         }
+        if (type.isBoiler()) {
+            // Steam leaves through the front face; the other faces take water.
+            return side == outputFace ? SideMode.OUTPUT : SideMode.INPUT;
+        }
         return type.isGenerator() ? SideMode.OUTPUT : SideMode.INPUT;
     }
 
@@ -650,6 +918,11 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
     public void load(CompoundTag tag) {
         super.load(tag);
         formMode = FormMode.byName(tag.getString("FormMode"));
+        for (int i = 0; i < tanks.length; i++) {
+            if (tag.contains("Tank" + i)) {
+                tanks[i].readFromNBT(tag.getCompound("Tank" + i));
+            }
+        }
         for (int slot = 0; slot < items.size(); slot++) {
             items.set(slot, ItemStack.EMPTY);
         }
@@ -700,6 +973,9 @@ public final class MachineBlockEntity extends com.voltworks.block.entity.VoltBlo
         tag.put("Items", list);
         tag.putInt("Progress", progress);
         tag.putString("FormMode", formMode.name());
+        for (int i = 0; i < tanks.length; i++) {
+            tag.put("Tank" + i, tanks[i].writeToNBT(new CompoundTag()));
+        }
         tag.putInt("MaxProgress", maxProgress);
         tag.putInt("BurnTime", burnTime);
         tag.putInt("MaxBurnTime", maxBurnTime);
