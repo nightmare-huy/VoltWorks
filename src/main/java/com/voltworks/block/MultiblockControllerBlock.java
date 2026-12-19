@@ -28,7 +28,7 @@ public final class MultiblockControllerBlock extends MachineBlock {
     public net.minecraft.world.InteractionResult use(BlockState state, Level level, BlockPos pos,
                                                      net.minecraft.world.entity.player.Player player,
                                                      net.minecraft.world.InteractionHand hand,
-                                                     net.minecraft.phys.BlockHitResult hit) {
+                                                     net.minecraft.world.phys.BlockHitResult hit) {
         // Sneaking right-click projects the ten-second structure hologram;
         // the wrench keeps its own shift behaviour, so it goes first.
         if (!(player.getItemInHand(hand).getItem() instanceof com.voltworks.item.WrenchItem)

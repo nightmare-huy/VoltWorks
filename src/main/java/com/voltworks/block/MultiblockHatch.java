@@ -23,7 +23,7 @@ public final class MultiblockHatch extends MachineBlock {
     public net.minecraft.world.InteractionResult use(BlockState state, Level level, BlockPos pos,
                                                      net.minecraft.world.entity.player.Player player,
                                                      net.minecraft.world.InteractionHand hand,
-                                                     net.minecraft.phys.BlockHitResult hit) {
+                                                     net.minecraft.world.phys.BlockHitResult hit) {
         // Hatches are pure interface blocks: the wrench configures faces,
         // everything else would just show an empty machine window.
         if (player.getItemInHand(hand).getItem() instanceof com.voltworks.item.WrenchItem wrench) {

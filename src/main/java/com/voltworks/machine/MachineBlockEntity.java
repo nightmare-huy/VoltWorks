@@ -431,7 +431,7 @@ public class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEnti
                 && own.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT) != value) {
             level.setBlock(worldPosition, own.setValue(
                     net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT, value),
-                    net.minecraft.world.level.Block.UPDATE_CLIENTS);
+                    Block.UPDATE_CLIENTS);
         }
     }
 
@@ -471,7 +471,7 @@ public class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEnti
         }
         hologramRemaining = 200;
         BlockState own = getBlockState();
-        level.sendBlockUpdated(worldPosition, own, own, net.minecraft.world.level.Block.UPDATE_CLIENTS);
+        level.sendBlockUpdated(worldPosition, own, own, Block.UPDATE_CLIENTS);
         setChanged();
     }
 
