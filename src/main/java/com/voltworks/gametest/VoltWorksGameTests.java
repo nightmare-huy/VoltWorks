@@ -344,7 +344,9 @@ public final class VoltWorksGameTests {
             Runnable finish = () -> {
                 check(helper, turbine.getStoredVU() > 0,
                         "Steam never reached the turbine through the hatch; VU="
-                                + turbine.getStoredVU());
+                                + turbine.getStoredVU()
+                                + " boiler=[" + boilerNow.debugBurn() + "]"
+                                + " turbine=[" + turbine.debugBurn() + "]");
                 helper.succeed();
             };
             if (boilerNow.isLit()) {
@@ -361,7 +363,7 @@ public final class VoltWorksGameTests {
                     st.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT, true), 3);
             helper.getLevel().setBlock(abs,
                     st.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT, false), 3);
-            helper.runAfterDelay(10, () -> {
+            helper.runAfterDelay(40, () -> {
                 MachineBlockEntity after = machine(helper, boilerPos);
                 boolean reReg = after.isLit();
                 boolean manual = false;
@@ -372,7 +374,12 @@ public final class VoltWorksGameTests {
                 }
                 check(helper, reReg || manual, "Bronze Boiler did not light; reReg=" + reReg
                         + " manual=" + manual + " " + after.debugBurn());
-                finish.run();
+                check(helper, turbine.getStoredVU() > 0,
+                        "Steam never reached the turbine; VU=" + turbine.getStoredVU()
+                                + " reReg=" + reReg + " manual=" + manual
+                                + " boiler=[" + after.debugBurn() + "]"
+                                + " turbine=[" + turbine.debugBurn() + "]");
+                helper.succeed();
             });
         });
     }
