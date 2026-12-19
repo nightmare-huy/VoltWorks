@@ -79,6 +79,10 @@ public class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEnti
     private int multiblockError;
     private int multiblockValidateCooldown;
     private final List<BlockPos> multiblockHatches = new ArrayList<>();
+    /** Structure preview: server counts down ticks, the client mirrors the
+     * deadline in wall time so the renderer is frame-rate independent. */
+    private int hologramRemaining;
+    private long hologramEndsAt;
     private LazyOptional<IFluidHandler> fluidCapability;
     private final Map<Direction, LazyOptional<IFluidHandler>> sideFluidCapabilities = new EnumMap<>(Direction.class);
     private int burnTime;
@@ -247,6 +251,9 @@ public class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEnti
      * it stands. A broken part stops the machine until it is fixed again.
      */
     protected void tickMultiblock(Level level) {
+        if (hologramRemaining > 0) {
+            hologramRemaining--;
+        }
         if (++multiblockValidateCooldown >= 20) {
             multiblockValidateCooldown = 0;
             revalidateMultiblock(level);
@@ -429,6 +436,9 @@ public class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEnti
     }
 
     private int tankHeight(Level level, Direction right, Direction behind, int half, StructureSpec spec) {
+        if (level == null) {
+            return spec.minHeight();
+        }
         int height = 1;
         while (height < spec.maxHeight() && completeLayer(level, right, behind, half, height)) {
             height++;
@@ -452,6 +462,53 @@ public class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEnti
     /** True while the multiblock structure stands. */
     public boolean isFormed() {
         return multiblockFormed;
+    }
+
+    /** Starts (or restarts) the ten-second structure preview. */
+    public void startHologram() {
+        if (!type.isMultiblock() || level == null) {
+            return;
+        }
+        hologramRemaining = 200;
+        BlockState own = getBlockState();
+        level.sendBlockUpdated(worldPosition, own, own, net.minecraft.world.level.Block.UPDATE_CLIENTS);
+        setChanged();
+    }
+
+    /** Client-side: whether the preview is still on screen. */
+    public boolean isHologramActive() {
+        return level != null && level.isClientSide && System.currentTimeMillis() < hologramEndsAt;
+    }
+
+    /** Every cell the shell needs, controller slot excluded, in world
+     * coordinates - the hologram draws exactly this list. */
+    public List<BlockPos> structureCellPositions() {
+        if (!type.isMultiblock()) {
+            return List.of();
+        }
+        StructureSpec spec = structureSpec();
+        Direction facing = currentFacing();
+        Direction right = facing.getClockWise();
+        Direction behind = facing.getOpposite();
+        int half = spec.width() / 2;
+        int height = spec.height() <= 0
+                ? tankHeight(level != null ? level : null, right, behind, half, spec)
+                : spec.height();
+        List<BlockPos> cells = new ArrayList<>(spec.width() * height * spec.depth());
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int dy = 0; dy < height; dy++) {
+            for (int dx = -half; dx <= half; dx++) {
+                for (int dz = 0; dz < spec.depth(); dz++) {
+                    if (dx == 0 && dy == 0 && dz == 0) {
+                        continue;
+                    }
+                    cursor.set(worldPosition).move(right, dx)
+                            .move(Direction.UP, dy).move(behind, dz);
+                    cells.add(cursor.immutable());
+                }
+            }
+        }
+        return cells;
     }
 
     /** Fluid currently in tank {@code index} (hatch GUI views). */
@@ -1251,6 +1308,10 @@ public class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEnti
                 tanks[i].readFromNBT(tag.getCompound("Tank" + i));
             }
         }
+        hologramRemaining = Math.max(0, tag.getInt("HoloRemaining"));
+        hologramEndsAt = hologramRemaining > 0
+                ? System.currentTimeMillis() + hologramRemaining * 50L
+                : 0;
         for (int slot = 0; slot < items.size(); slot++) {
             items.set(slot, ItemStack.EMPTY);
         }
@@ -1303,6 +1364,9 @@ public class MachineBlockEntity extends com.voltworks.block.entity.VoltBlockEnti
         tag.putString("FormMode", formMode.name());
         for (int i = 0; i < tanks.length; i++) {
             tag.put("Tank" + i, tanks[i].writeToNBT(new CompoundTag()));
+        }
+        if (hologramRemaining > 0) {
+            tag.putInt("HoloRemaining", hologramRemaining);
         }
         tag.putInt("MaxProgress", maxProgress);
         tag.putInt("BurnTime", burnTime);

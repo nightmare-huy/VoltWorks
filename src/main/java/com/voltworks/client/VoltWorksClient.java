@@ -22,6 +22,9 @@ public final class VoltWorksClient {
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             MenuScreens.register(Registration.MACHINE_MENU.get(), MachineScreen::new);
+            net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(
+                    Registration.MULTIBLOCK_CONTROLLER_BLOCK_ENTITY.get(),
+                    MultiblockHologramRenderer::new);
             // The manual is a common item; the screen lives only on this side.
             GuideBookItem.setScreenOpener(() ->
                     Minecraft.getInstance().setScreen(new GuidebookScreen()));
