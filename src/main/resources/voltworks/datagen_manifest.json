@@ -287,6 +287,63 @@
         }
       }
     },
+    "assets/voltworks/blockstates/gold_cable.json": {
+      "multipart": [
+        {
+          "apply": {
+            "model": "voltworks:block/gold_cable_core"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/gold_cable_arm_north"
+          },
+          "when": {
+            "north": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/gold_cable_arm_south"
+          },
+          "when": {
+            "south": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/gold_cable_arm_east"
+          },
+          "when": {
+            "east": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/gold_cable_arm_west"
+          },
+          "when": {
+            "west": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/gold_cable_arm_up"
+          },
+          "when": {
+            "up": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/gold_cable_arm_down"
+          },
+          "when": {
+            "down": "connected"
+          }
+        }
+      ]
+    },
     "assets/voltworks/blockstates/insulated_cable.json": {
       "multipart": [
         {
@@ -337,6 +394,63 @@
         {
           "apply": {
             "model": "voltworks:block/insulated_cable_arm_down"
+          },
+          "when": {
+            "down": "connected"
+          }
+        }
+      ]
+    },
+    "assets/voltworks/blockstates/insulated_gold_cable.json": {
+      "multipart": [
+        {
+          "apply": {
+            "model": "voltworks:block/insulated_gold_cable_core"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/insulated_gold_cable_arm_north"
+          },
+          "when": {
+            "north": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/insulated_gold_cable_arm_south"
+          },
+          "when": {
+            "south": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/insulated_gold_cable_arm_east"
+          },
+          "when": {
+            "east": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/insulated_gold_cable_arm_west"
+          },
+          "when": {
+            "west": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/insulated_gold_cable_arm_up"
+          },
+          "when": {
+            "up": "connected"
+          }
+        },
+        {
+          "apply": {
+            "model": "voltworks:block/insulated_gold_cable_arm_down"
           },
           "when": {
             "down": "connected"
@@ -486,9 +600,11 @@
       "block.voltworks.gelwood_leaves": "Gelwood Leaves",
       "block.voltworks.gelwood_log": "Gelwood Log",
       "block.voltworks.gelwood_sapling": "Gelwood Sapling",
+      "block.voltworks.gold_cable": "Gold Cable (Uninsulated)",
       "block.voltworks.gold_dust": "Gold Dust",
       "block.voltworks.gold_wire": "Gold Wire",
       "block.voltworks.insulated_cable": "Insulated Copper Cable",
+      "block.voltworks.insulated_gold_cable": "Insulated Gold Cable",
       "block.voltworks.invar_dust": "Invar Dust",
       "block.voltworks.invar_ingot": "Invar Ingot",
       "block.voltworks.invar_plate": "Invar Plate",
@@ -597,9 +713,11 @@
       "item.voltworks.gelwood_leaves": "Gelwood Leaves",
       "item.voltworks.gelwood_log": "Gelwood Log",
       "item.voltworks.gelwood_sapling": "Gelwood Sapling",
+      "item.voltworks.gold_cable": "Gold Cable (Uninsulated)",
       "item.voltworks.gold_dust": "Gold Dust",
       "item.voltworks.gold_wire": "Gold Wire",
       "item.voltworks.insulated_cable": "Insulated Copper Cable",
+      "item.voltworks.insulated_gold_cable": "Insulated Gold Cable",
       "item.voltworks.invar_dust": "Invar Dust",
       "item.voltworks.invar_ingot": "Invar Ingot",
       "item.voltworks.invar_plate": "Invar Plate",
@@ -709,9 +827,11 @@
       "block.voltworks.gelwood_leaves": "Листва гевеи",
       "block.voltworks.gelwood_log": "Древесина гевеи",
       "block.voltworks.gelwood_sapling": "Саженец гевеи",
+      "block.voltworks.gold_cable": "Золотой кабель (неизолированный)",
       "block.voltworks.gold_dust": "Золотая пыль",
       "block.voltworks.gold_wire": "Золотая проволока",
       "block.voltworks.insulated_cable": "Изолированный медный кабель",
+      "block.voltworks.insulated_gold_cable": "Изолированный золотой кабель",
       "block.voltworks.invar_dust": "Инварная пыль",
       "block.voltworks.invar_ingot": "Инварный слиток",
       "block.voltworks.invar_plate": "Инварная пластина",
@@ -820,9 +940,11 @@
       "item.voltworks.gelwood_leaves": "Листва гевеи",
       "item.voltworks.gelwood_log": "Древесина гевеи",
       "item.voltworks.gelwood_sapling": "Саженец гевеи",
+      "item.voltworks.gold_cable": "Золотой кабель (неизолированный)",
       "item.voltworks.gold_dust": "Золотая пыль",
       "item.voltworks.gold_wire": "Золотая проволока",
       "item.voltworks.insulated_cable": "Изолированный медный кабель",
+      "item.voltworks.insulated_gold_cable": "Изолированный золотой кабель",
       "item.voltworks.invar_dust": "Инварная пыль",
       "item.voltworks.invar_ingot": "Инварный слиток",
       "item.voltworks.invar_plate": "Инварная пластина",
@@ -1339,6 +1461,285 @@
         "cross": "voltworks:block/gelwood_sapling"
       }
     },
+    "assets/voltworks/models/block/gold_cable.json": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "voltworks:block/gold_cable"
+      }
+    },
+    "assets/voltworks/models/block/gold_cable_arm_down.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            0,
+            6
+          ],
+          "to": [
+            10,
+            6,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/gold_cable"
+      }
+    },
+    "assets/voltworks/models/block/gold_cable_arm_east.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            10,
+            6,
+            6
+          ],
+          "to": [
+            16,
+            10,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/gold_cable"
+      }
+    },
+    "assets/voltworks/models/block/gold_cable_arm_north.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            6,
+            0
+          ],
+          "to": [
+            10,
+            10,
+            6
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/gold_cable"
+      }
+    },
+    "assets/voltworks/models/block/gold_cable_arm_south.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            6,
+            10
+          ],
+          "to": [
+            10,
+            10,
+            16
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/gold_cable"
+      }
+    },
+    "assets/voltworks/models/block/gold_cable_arm_up.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            10,
+            6
+          ],
+          "to": [
+            10,
+            16,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/gold_cable"
+      }
+    },
+    "assets/voltworks/models/block/gold_cable_arm_west.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            0,
+            6,
+            6
+          ],
+          "to": [
+            6,
+            10,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/gold_cable"
+      }
+    },
+    "assets/voltworks/models/block/gold_cable_core.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            6,
+            6
+          ],
+          "to": [
+            10,
+            10,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/gold_cable"
+      }
+    },
     "assets/voltworks/models/block/insulated_cable.json": {
       "parent": "minecraft:block/cube_all",
       "textures": {
@@ -1618,6 +2019,285 @@
         "wire": "voltworks:block/insulated_cable"
       }
     },
+    "assets/voltworks/models/block/insulated_gold_cable.json": {
+      "parent": "minecraft:block/cube_all",
+      "textures": {
+        "all": "voltworks:block/insulated_gold_cable"
+      }
+    },
+    "assets/voltworks/models/block/insulated_gold_cable_arm_down.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            0,
+            6
+          ],
+          "to": [
+            10,
+            6,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/insulated_gold_cable"
+      }
+    },
+    "assets/voltworks/models/block/insulated_gold_cable_arm_east.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            10,
+            6,
+            6
+          ],
+          "to": [
+            16,
+            10,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/insulated_gold_cable"
+      }
+    },
+    "assets/voltworks/models/block/insulated_gold_cable_arm_north.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            6,
+            0
+          ],
+          "to": [
+            10,
+            10,
+            6
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/insulated_gold_cable"
+      }
+    },
+    "assets/voltworks/models/block/insulated_gold_cable_arm_south.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            6,
+            10
+          ],
+          "to": [
+            10,
+            10,
+            16
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/insulated_gold_cable"
+      }
+    },
+    "assets/voltworks/models/block/insulated_gold_cable_arm_up.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            10,
+            6
+          ],
+          "to": [
+            10,
+            16,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/insulated_gold_cable"
+      }
+    },
+    "assets/voltworks/models/block/insulated_gold_cable_arm_west.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            0,
+            6,
+            6
+          ],
+          "to": [
+            6,
+            10,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/insulated_gold_cable"
+      }
+    },
+    "assets/voltworks/models/block/insulated_gold_cable_core.json": {
+      "elements": [
+        {
+          "faces": {
+            "down": {
+              "texture": "#wire"
+            },
+            "east": {
+              "texture": "#wire"
+            },
+            "north": {
+              "texture": "#wire"
+            },
+            "south": {
+              "texture": "#wire"
+            },
+            "up": {
+              "texture": "#wire"
+            },
+            "west": {
+              "texture": "#wire"
+            }
+          },
+          "from": [
+            6,
+            6,
+            6
+          ],
+          "to": [
+            10,
+            10,
+            10
+          ]
+        }
+      ],
+      "textures": {
+        "wire": "voltworks:block/insulated_gold_cable"
+      }
+    },
     "assets/voltworks/models/block/macerator_front_off.json": {
       "parent": "minecraft:block/cube",
       "textures": {
@@ -1870,6 +2550,10 @@
         "layer0": "voltworks:block/gelwood_sapling"
       }
     },
+    "assets/voltworks/models/item/gold_cable.json": {
+      "parent": "voltworks:block/gold_cable",
+      "textures": {}
+    },
     "assets/voltworks/models/item/gold_dust.json": {
       "parent": "minecraft:item/generated",
       "textures": {
@@ -1884,6 +2568,10 @@
     },
     "assets/voltworks/models/item/insulated_cable.json": {
       "parent": "voltworks:block/insulated_cable",
+      "textures": {}
+    },
+    "assets/voltworks/models/item/insulated_gold_cable.json": {
+      "parent": "voltworks:block/insulated_gold_cable",
       "textures": {}
     },
     "assets/voltworks/models/item/invar_dust.json": {
@@ -2679,6 +3367,25 @@
       ],
       "type": "minecraft:block"
     },
+    "data/voltworks/loot_tables/blocks/gold_cable.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:gold_cable",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
     "data/voltworks/loot_tables/blocks/insulated_cable.json": {
       "pools": [
         {
@@ -2690,6 +3397,25 @@
           "entries": [
             {
               "name": "voltworks:insulated_cable",
+              "type": "minecraft:item"
+            }
+          ],
+          "rolls": 1.0
+        }
+      ],
+      "type": "minecraft:block"
+    },
+    "data/voltworks/loot_tables/blocks/insulated_gold_cable.json": {
+      "pools": [
+        {
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            }
+          ],
+          "entries": [
+            {
+              "name": "voltworks:insulated_gold_cable",
               "type": "minecraft:item"
             }
           ],
@@ -3452,6 +4178,21 @@
       "time": 120,
       "type": "voltworks:extractor"
     },
+    "data/voltworks/recipes/gold_cable.json": {
+      "key": {
+        "G": {
+          "item": "minecraft:gold_ingot"
+        }
+      },
+      "pattern": [
+        "GGG"
+      ],
+      "result": {
+        "count": 6,
+        "item": "voltworks:gold_cable"
+      },
+      "type": "minecraft:crafting_shaped"
+    },
     "data/voltworks/recipes/gold_wire.json": {
       "ingredients": [
         {
@@ -3476,6 +4217,23 @@
       "result": {
         "count": 2,
         "item": "voltworks:insulated_cable"
+      },
+      "type": "minecraft:crafting_shapeless"
+    },
+    "data/voltworks/recipes/insulated_gold_cable.json": {
+      "ingredients": [
+        {
+          "item": "voltworks:gold_cable"
+        },
+        {
+          "item": "voltworks:rubber"
+        },
+        {
+          "item": "voltworks:rubber"
+        }
+      ],
+      "result": {
+        "item": "voltworks:insulated_gold_cable"
       },
       "type": "minecraft:crafting_shapeless"
     },

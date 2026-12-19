@@ -102,6 +102,26 @@ def duotone(image: Image.Image, dark: str, light: str) -> Image.Image:
     return output
 
 
+def draw_cable(dark: str, base: str, light: str) -> Image.Image:
+    """Original16x16 wire texture: diagonal strand weave with a highlight.
+
+    Used for the MV gold cable (warm brass palette per the MV style rule);
+    the LV copper cables keep their sourced IC2 textures."""
+    def hexrgb(s: str) -> tuple[int, int, int]:
+        return tuple(int(s[i:i + 2], 16) for i in (1, 3, 5))  # type: ignore[return-value]
+    d, b, l = hexrgb(dark), hexrgb(base), hexrgb(light)
+    img = Image.new("RGBA", (16, 16), d + (255,))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            band = (x + y * 2) % 10
+            c = l if band < 3 else b if band < 7 else d
+            n = (_noise(x, y, 7) - 128) // 16
+            px[x, y] = (max(0, min(255, c[0] + n)), max(0, min(255, c[1] + n)),
+                        max(0, min(255, c[2] + n)), 255)
+    return img
+
+
 def make_block_textures() -> None:
     direct = {
         "tin_ore": "mekanism/block/tin_ore.png",
@@ -131,6 +151,10 @@ def make_block_textures() -> None:
         ("insulated_cable", "ic2/block/wiring/copper_cable_1_white.png"),
     ):
         save(frame16(load_src(source)), "block", name)
+    # MV gold cable: original procedural art (warm brass conductor, orange
+    # rubber double insulation) — the MV palette rule forbids reusing art.
+    save(draw_cable("#6E5312", "#C99A34", "#F0D07A"), "block", "gold_cable")
+    save(draw_cable("#8A4E14", "#D98A33", "#F4BC72"), "block", "insulated_gold_cable")
     # Machine fronts: IC2 processing/generator faces with their active
     # variants — the same machine lineup this mod implements.
     fronts = {
@@ -826,7 +850,7 @@ def make_models_and_states() -> None:
     dump("assets/voltworks/models/item/gelwood_sapling.json", model("minecraft:item/generated", {"layer0": "voltworks:block/gelwood_sapling"}))
     # Thin wires: cube_all model stays for the item icon; the block itself is
     # a multipart core + per-face arms (see CableBlock).
-    for name in ("copper_cable", "insulated_cable"):
+    for name in ("copper_cable", "insulated_cable", "gold_cable", "insulated_gold_cable"):
         texture = f"voltworks:block/{name}"
         dump(f"assets/voltworks/models/block/{name}.json", model("minecraft:block/cube_all", {"all": texture}))
         dump(f"assets/voltworks/models/item/{name}.json", model(f"voltworks:block/{name}", {}))
@@ -868,7 +892,8 @@ def make_models_and_states() -> None:
 EN = {
     "tin_ore": "Tin Ore", "deepslate_tin_ore": "Deepslate Tin Ore", "tin_block": "Block of Tin", "bronze_block": "Block of Bronze", "coal_block": "Block of Coal",
     "basic_machine_casing": "Basic Machine Casing", "gelwood_sapling": "Gelwood Sapling", "gelwood_log": "Gelwood Log", "gelwood_leaves": "Gelwood Leaves",
-    "copper_cable": "Copper Cable (Uninsulated)", "insulated_cable": "Insulated Copper Cable", "solid_fuel_generator": "Solid Fuel Generator", "batbox": "LV BatBox",
+    "copper_cable": "Copper Cable (Uninsulated)", "insulated_cable": "Insulated Copper Cable",
+    "gold_cable": "Gold Cable (Uninsulated)", "insulated_gold_cable": "Insulated Gold Cable", "solid_fuel_generator": "Solid Fuel Generator", "batbox": "LV BatBox",
     "electric_furnace": "Electric Furnace", "macerator": "Macerator", "extractor": "Extractor", "compressor": "Compressor", "raw_tin": "Raw Tin", "tin_ingot": "Tin Ingot",
     "bronze_ingot": "Bronze Ingot", "rubber": "Rubber", "sticky_resin": "Sticky Resin", "copper_dust": "Copper Dust", "tin_dust": "Tin Dust", "iron_dust": "Iron Dust",
     "gold_dust": "Gold Dust", "bronze_dust": "Bronze Dust", "coal_dust": "Coal Dust", "iron_plate": "Iron Plate", "copper_plate": "Copper Plate", "tin_plate": "Tin Plate",
@@ -892,7 +917,8 @@ EN = {
 RU = {
     "tin_ore": "Оловянная руда", "deepslate_tin_ore": "Глубокосланцевая оловянная руда", "tin_block": "Блок олова", "bronze_block": "Блок бронзы", "coal_block": "Блок угля",
     "basic_machine_casing": "Базовый корпус механизма", "gelwood_sapling": "Саженец гевеи", "gelwood_log": "Древесина гевеи", "gelwood_leaves": "Листва гевеи",
-    "copper_cable": "Медный кабель (неизолированный)", "insulated_cable": "Изолированный медный кабель", "solid_fuel_generator": "Генератор на твёрдом топливе", "batbox": "LV BatBox",
+    "copper_cable": "Медный кабель (неизолированный)", "insulated_cable": "Изолированный медный кабель",
+    "gold_cable": "Золотой кабель (неизолированный)", "insulated_gold_cable": "Изолированный золотой кабель", "solid_fuel_generator": "Генератор на твёрдом топливе", "batbox": "LV BatBox",
     "electric_furnace": "Электропечь", "macerator": "Дробитель", "extractor": "Экстрактор", "compressor": "Компрессор", "raw_tin": "Сырое олово", "tin_ingot": "Оловянный слиток",
     "bronze_ingot": "Бронзовый слиток", "rubber": "Резина", "sticky_resin": "Липкая смола", "copper_dust": "Медная пыль", "tin_dust": "Оловянная пыль", "iron_dust": "Железная пыль",
     "gold_dust": "Золотая пыль", "bronze_dust": "Бронзовая пыль", "coal_dust": "Угольная пыль", "iron_plate": "Железная пластина", "copper_plate": "Медная пластина", "tin_plate": "Оловянная пластина",
@@ -1096,6 +1122,10 @@ def make_recipes() -> None:
     dump("data/voltworks/recipes/bronze_ingot.json", shapeless("bronze_ingot", ["minecraft:copper_ingot", "voltworks:tin_ingot"], 2))
     dump("data/voltworks/recipes/copper_cable.json", shaped("copper_cable", ["CCC"], {"C": "minecraft:copper_ingot"}, 6))
     dump("data/voltworks/recipes/insulated_cable.json", shapeless("insulated_cable", ["voltworks:copper_cable", "voltworks:rubber"], 2))
+    dump("data/voltworks/recipes/gold_cable.json", shaped("gold_cable", ["GGG"], {"G": "minecraft:gold_ingot"}, 6))
+    # Double rubber insulation: two rubber per cable, one insulated output.
+    dump("data/voltworks/recipes/insulated_gold_cable.json",
+         shapeless("insulated_gold_cable", ["voltworks:gold_cable", "voltworks:rubber", "voltworks:rubber"], 1))
     dump("data/voltworks/recipes/basic_machine_casing.json", shaped("basic_machine_casing", ["PPP", "P P", "PPP"], {"P": "voltworks:iron_plate"}))
     dump("data/voltworks/recipes/electronic_circuit.json", shaped("electronic_circuit", [" C ", "RPR", " C "], {"C": "voltworks:copper_cable", "R": "minecraft:redstone", "P": "voltworks:iron_plate"}))
     dump("data/voltworks/recipes/re_battery.json", shaped("re_battery", ["PCP", "R R", "PPP"], {"P": "voltworks:iron_plate", "C": "voltworks:copper_cable", "R": "voltworks:rubber"}))
@@ -1220,7 +1250,7 @@ def loot(name: str, drop: str | None = None) -> None:
 
 
 def make_loot_and_tags() -> None:
-    blocks = ["tin_ore", "deepslate_tin_ore", "tin_block", "bronze_block", "coal_block", "basic_machine_casing", "gelwood_sapling", "gelwood_log", "gelwood_leaves", "copper_cable", "insulated_cable", "solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor",
+    blocks = ["tin_ore", "deepslate_tin_ore", "tin_block", "bronze_block", "coal_block", "basic_machine_casing", "gelwood_sapling", "gelwood_log", "gelwood_leaves", "copper_cable", "insulated_cable", "gold_cable", "insulated_gold_cable", "solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor",
               "nickel_ore", "deepslate_nickel_ore", "aluminum_ore", "steel_block", "aluminum_block", "mv_machine_casing", "cupronickel_heating_coil"]
     for name in blocks:
         drop = "voltworks:raw_tin" if name in ("tin_ore", "deepslate_tin_ore") else "voltworks:raw_nickel" if name in ("nickel_ore", "deepslate_nickel_ore") else "voltworks:raw_aluminum" if name == "aluminum_ore" else "voltworks:basic_machine_casing" if name in ("solid_fuel_generator", "batbox", "electric_furnace", "macerator", "extractor", "compressor") else None

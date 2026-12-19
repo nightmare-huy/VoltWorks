@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "voltworks:gold_cable"
+    },
+    {
+      "item": "voltworks:rubber"
+    },
+    {
+      "item": "voltworks:rubber"
+    }
+  ],
+  "result": {
+    "item": "voltworks:insulated_gold_cable"
+  }
+}

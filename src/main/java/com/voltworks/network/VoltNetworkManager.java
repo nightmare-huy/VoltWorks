@@ -158,9 +158,9 @@ public final class VoltNetworkManager {
             VoltNetwork.TransferResult result = VoltNetwork.transferTiered(
                     new ArrayList<>(endpoints.values()), networkTier, networkTier.getMaxPacketVU());
             if (networkTier.ordinal() > VoltageTier.LV.ordinal()) {
-                burnCables(network);
-                explodeOverloadedMachines(result.overloaded());
-                return;
+                // Under-rated wires short out; wires rated for this tier
+                // (gold at MV) survive and keep carrying the network.
+                burnCables(network, networkTier);
             }
             if (result.isOverloaded()) {
                 explodeOverloadedMachines(result.overloaded());
@@ -176,10 +176,13 @@ public final class VoltNetworkManager {
             }
         }
 
-        /** LV-rated wires short out and burn when MV is applied. */
-        private void burnCables(Set<BlockPos> network) {
+        /** Wires rated below the network tier short out and burn. */
+        private void burnCables(Set<BlockPos> network, VoltageTier networkTier) {
             for (BlockPos cablePos : network) {
-                if (!(level.getBlockState(cablePos).getBlock() instanceof CableBlock)) {
+                if (!(level.getBlockState(cablePos).getBlock() instanceof CableBlock cable)) {
+                    continue;
+                }
+                if (cable.getRating().ordinal() >= networkTier.ordinal()) {
                     continue;
                 }
                 level.destroyBlock(cablePos, false);

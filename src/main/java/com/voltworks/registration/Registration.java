@@ -87,6 +87,10 @@ public final class Registration {
             () -> new CableBlock(false, cableProperties()));
     public static final RegistryObject<Block> INSULATED_CABLE = block("insulated_cable",
             () -> new CableBlock(true, cableProperties()));
+    public static final RegistryObject<Block> GOLD_CABLE = block("gold_cable",
+            () -> new CableBlock(false, VoltageTier.MV, cableProperties()));
+    public static final RegistryObject<Block> INSULATED_GOLD_CABLE = block("insulated_gold_cable",
+            () -> new CableBlock(true, VoltageTier.MV, cableProperties()));
 
     public static final RegistryObject<Block> GENERATOR = machine("solid_fuel_generator", MachineType.GENERATOR);
     public static final RegistryObject<Block> BATBOX = machine("batbox", MachineType.BATBOX);
@@ -205,6 +209,8 @@ public final class Registration {
     public static final RegistryObject<Item> GELWOOD_LEAVES_ITEM = blockItem("gelwood_leaves", GELWOOD_LEAVES);
     public static final RegistryObject<Item> COPPER_CABLE_ITEM = blockItem("copper_cable", COPPER_CABLE);
     public static final RegistryObject<Item> INSULATED_CABLE_ITEM = blockItem("insulated_cable", INSULATED_CABLE);
+    public static final RegistryObject<Item> GOLD_CABLE_ITEM = blockItem("gold_cable", GOLD_CABLE);
+    public static final RegistryObject<Item> INSULATED_GOLD_CABLE_ITEM = blockItem("insulated_gold_cable", INSULATED_GOLD_CABLE);
     public static final RegistryObject<Item> GENERATOR_ITEM = blockItem("solid_fuel_generator", GENERATOR);
     public static final RegistryObject<Item> BATBOX_ITEM = blockItem("batbox", BATBOX);
     public static final RegistryObject<Item> ELECTRIC_FURNACE_ITEM = blockItem("electric_furnace", ELECTRIC_FURNACE);
@@ -218,7 +224,8 @@ public final class Registration {
                     COMPRESSOR.get()).build(null));
     public static final RegistryObject<BlockEntityType<CableBlockEntity>> CABLE_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("cable", () -> BlockEntityType.Builder.of(CableBlockEntity::new,
-                    COPPER_CABLE.get(), INSULATED_CABLE.get()).build(null));
+                    COPPER_CABLE.get(), INSULATED_CABLE.get(), GOLD_CABLE.get(),
+                    INSULATED_GOLD_CABLE.get()).build(null));
 
     public static final RegistryObject<MenuType<MachineMenu>> MACHINE_MENU = MENUS.register("machine",
             () -> IForgeMenuType.create(MachineMenu::createClient));
@@ -271,7 +278,7 @@ public final class Registration {
                 COPPER_DUST, TIN_DUST, IRON_DUST, GOLD_DUST, BRONZE_DUST, COAL_DUST,
                 IRON_PLATE, COPPER_PLATE, TIN_PLATE, BRONZE_PLATE,
                 ELECTRONIC_CIRCUIT, RE_BATTERY,
-                COPPER_CABLE_ITEM, INSULATED_CABLE_ITEM,
+                COPPER_CABLE_ITEM, INSULATED_CABLE_ITEM, GOLD_CABLE_ITEM, INSULATED_GOLD_CABLE_ITEM,
                 GENERATOR_ITEM, BATBOX_ITEM,
                 ELECTRIC_FURNACE_ITEM, MACERATOR_ITEM, EXTRACTOR_ITEM, COMPRESSOR_ITEM,
                 OVERCLOCKER_UPGRADE, ENERGY_UPGRADE,

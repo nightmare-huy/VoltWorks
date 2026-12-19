@@ -1,6 +1,7 @@
 package com.voltworks.block;
 
 import com.voltworks.energy.VUCapability;
+import com.voltworks.energy.VoltageTier;
 import com.voltworks.network.CableBlockEntity;
 import com.voltworks.network.VoltNetworkManager;
 import net.minecraft.core.BlockPos;
@@ -59,10 +60,17 @@ public final class CableBlock extends BaseEntityBlock {
     private static final Map<Integer, VoxelShape> SHAPE_CACHE = new HashMap<>();
 
     private final boolean insulated;
+    /** Highest network tier this wire survives; below it the wire burns. */
+    private final VoltageTier rating;
 
     public CableBlock(boolean insulated, Properties properties) {
+        this(insulated, VoltageTier.LV, properties);
+    }
+
+    public CableBlock(boolean insulated, VoltageTier rating, Properties properties) {
         super(properties);
         this.insulated = insulated;
+        this.rating = java.util.Objects.requireNonNull(rating, "rating");
         registerDefaultState(stateDefinition.any()
                 .setValue(PROP_NORTH, CableConnection.NONE)
                 .setValue(PROP_SOUTH, CableConnection.NONE)
@@ -74,6 +82,10 @@ public final class CableBlock extends BaseEntityBlock {
 
     public boolean isInsulated() {
         return insulated;
+    }
+
+    public VoltageTier getRating() {
+        return rating;
     }
 
     @Override
@@ -228,7 +240,9 @@ public final class CableBlock extends BaseEntityBlock {
         super.entityInside(state, level, pos, entity);
         if (!insulated && !level.isClientSide && entity instanceof LivingEntity living
                 && level.getBlockEntity(pos) instanceof CableBlockEntity cable && cable.isEnergized()) {
-            living.hurt(level.damageSources().generic(), 1.0F);
+            // A bare MV wire hits markedly harder than a bare LV one.
+            float shock = 1.0F + 3.0F * (rating.ordinal() - VoltageTier.LV.ordinal());
+            living.hurt(level.damageSources().generic(), shock);
         }
     }
 
