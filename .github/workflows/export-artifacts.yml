@@ -94,3 +94,23 @@ jobs:
           done
           echo "::error::Failed to push ci-artifacts after3 attempts"
           exit 1
+
+      - name: Attach jar to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          REPO="${{ github.repository }}"
+          TAG="v0.1.0"
+          JAR="$(find ci-artifacts/jar -type f -name '*.jar' | head -1)"
+          if [ -z "$JAR" ]; then
+            echo "::error::No jar to attach"
+            exit 1
+          fi
+          if ! gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$REPO" --target "${{ github.ref_name }}" \
+              --title "VoltWorks ${TAG#v}" \
+              --notes "Minecraft 1.20.1 / Forge 47.4.0 / Java 17. Jar attached automatically from the latest green CI run."
+          fi
+          gh release upload "$TAG" "$JAR" -R "$REPO" --clobber
+          echo "Attached $JAR to $TAG"
